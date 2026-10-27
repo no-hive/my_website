@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>no-hive — Alien Solidity Engineer</title>
+<meta name="description" content="no-hive — Alien Solidity Engineer building fully onchain applications, protocols and systems. DAOs, governance, Solidity, Noir.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="no-hive — Alien Solidity Engineer">
+<meta property="og:description" content="Alien Solidity Engineer building fully onchain applications, protocols and systems. DAOs, governance, Solidity, Noir.">
+<meta property="og:image" content="share_image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="no-hive — Alien Solidity Engineer">
+<meta name="twitter:description" content="Alien Solidity Engineer building fully onchain applications, protocols and systems. DAOs, governance, Solidity, Noir.">
+<meta name="twitter:image" content="share_image.png">
+<meta name="twitter:site" content="@no__hive">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+
+  :root {
+    --bg: #000000;
+    --text: #ffffff;
+    --text-dim: #999999;
+    --line: #333333;
+    --sep: #444444;
+    --glow: rgba(255, 255, 255, 0.14);
+    --accent: #3478f6;
+    --accent-glow: rgba(52, 120, 246, 0.28);
+    --fs-heading: 16.5px;
+    --fs-body: 14.3px;
+  }
+
+  html.light {
+    --bg: #ffffff;
+    --text: #000000;
+    --text-dim: #555555;
+    --line: #cccccc;
+    --sep: #bbbbbb;
+    --glow: rgba(0, 0, 0, 0.12);
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Roboto', Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  body {
+    padding: 44px 26px;
+    padding-top: 10vh;
+    padding-bottom: calc(10vh + 44px);
+    position: relative;
+  }
+
+  .theme-toggle {
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--text);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+  }
+
+  .theme-toggle:hover {
+    opacity: 1;
+    background: var(--accent);
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 572px;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 29px;
+  }
+
+  .avatar {
+    flex-shrink: 0;
+    width: 110px;
+    height: 110px;
+    background-color: #111111;
+    background-image: url("avatar.png");
+    background-size: cover;
+    background-position: center;
+  }
+
+  html.light .avatar {
+    background-image: url("avatar-light.png");
+  }
+
+  .name-heading {
+    font-size: var(--fs-heading);
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .name-sub {
+    font-size: var(--fs-heading);
+    color: var(--text);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .heading-line {
+    font-size: var(--fs-heading);
+    line-height: 1.6;
+    color: var(--text-dim);
+  }
+
+  b {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  p {
+    line-height: 1.65;
+    font-size: var(--fs-body);
+    color: var(--text-dim);
+    margin: 0 0 20px;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 0 0 18px;
+  }
+
+  .links-hr {
+    margin-top: 22px;
+  }
+
+  .status-line {
+    font-size: var(--fs-body);
+    line-height: 1.7;
+    color: var(--text-dim);
+    margin-bottom: 13px;
+  }
+
+  .status-line:last-child {
+    margin-bottom: 0;
+  }
+
+  .status {
+    margin-bottom: 29px;
+  }
+
+  .links {
+    font-size: var(--fs-body);
+    letter-spacing: 0.3px;
+    color: var(--text-dim);
+  }
+
+  .links a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .links a {
+    transition: color 0.2s ease;
+  }
+
+  .links a:hover {
+    color: var(--accent);
+  }
+
+  .links .sep {
+    color: var(--sep);
+    margin: 0 9px;
+  }
+
+  .about-text { margin-bottom: 29px; }
+
+  .skills { margin: 0; }
+
+  .radar { display: block; width: 100%; height: auto; overflow: visible; }
+  .radar .grid { fill: none; stroke: var(--text); stroke-width: 1; stroke-dasharray: 2 4; }
+  .radar .outer, .radar .axis { fill: none; stroke: var(--text); stroke-width: 1; }
+  .radar .data { fill: var(--accent); fill-opacity: 0.3; stroke: var(--text); stroke-width: 2.5; stroke-linejoin: round; }
+  .radar .dot { fill: var(--text); stroke: transparent; stroke-width: 2; transition: r 0.15s ease, fill 0.15s ease, stroke 0.15s ease; }
+  .radar .dot.active { fill: var(--accent); stroke: var(--text); r: 7px; }
+  .radar .label { fill: var(--text); font: 400 var(--fs-body) 'Roboto', Arial, sans-serif; }
+  .radar .label { transition: fill 0.15s ease; pointer-events: none; }
+  .radar .hit { fill: transparent; cursor: default; }
+  .radar .label.active { fill: var(--accent); }
+  .radar .big { font: 500 56px 'Roboto', Arial, sans-serif; fill: var(--accent); pointer-events: none; }
+  .radar .big .max { font-size: 20px; font-weight: 400; fill: var(--text-dim); }
+
+  .radar .grid, .radar .outer, .radar .axis, .radar .data, .radar .dot, .radar .label { transition: opacity 0.15s ease, fill 0.15s ease; }
+  .radar.has-active .grid,
+  .radar.has-active .outer,
+  .radar.has-active .axis,
+  .radar.has-active .data,
+  .radar.has-active .dot:not(.active),
+  .radar.has-active .label:not(.active) { opacity: 0.4; }
+
+  .tabs {
+    display: flex;
+    gap: 26px;
+    margin-bottom: 20px;
+  }
+
+  .tab {
+    background: none;
+    border: none;
+    border-bottom: 1px solid transparent;
+    padding: 0 0 5px;
+    font-family: inherit;
+    font-size: var(--fs-heading);
+    font-weight: 500;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .tab:hover { color: var(--accent); }
+
+  .tab.active {
+    color: var(--text);
+    border-bottom-color: var(--text);
+  }
+
+  [hidden] { display: none !important; }
+
+  .section-gap { margin-top: 15px; }
+
+  /* Projects */
+
+  .projects {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .project-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    border: 1px solid var(--line);
+    padding: 18px;
+    padding-right: 35px;
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .project-card::after {
+    content: "↗";
+    position: absolute;
+    top: 13px;
+    right: 15px;
+    font-size: 14.3px;
+    line-height: 1;
+    color: var(--text-dim);
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .project-card:hover::after {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 24px var(--accent-glow);
+    transform: translateY(-2px);
+  }
+
+  .project-icon {
+    flex-shrink: 0;
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    background: var(--text);
+    filter: grayscale(100%) contrast(1.05);
+  }
+
+  .project-body {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .project-name {
+    font-size: var(--fs-heading);
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .project-name { transition: color 0.2s ease; }
+  .project-desc, .project-cta, .project-year { transition: color 0.2s ease; }
+  .project-card:hover .project-name,
+  .project-card:hover .project-desc,
+  .project-card:hover .project-cta,
+  .project-card:hover .project-year { color: var(--accent); }
+
+  .project-year {
+    position: absolute;
+    right: 15px;
+    bottom: 13px;
+    font-size: var(--fs-body);
+    line-height: 1.5;
+    color: var(--text);
+    opacity: 0.5;
+  }
+
+  .project-card:has(.project-year) { padding-bottom: 40px; }
+
+  .project-desc {
+    font-size: var(--fs-body);
+    line-height: 1.6;
+    color: var(--text-dim);
+    margin: 0;
+  }
+
+  .project-cta {
+    font-size: var(--fs-body);
+    line-height: 1.5;
+    color: var(--text-dim);
+    margin: 0;
+  }
+
+  .project-card--center {
+    align-items: center;
+  }
+
+  .bottom-block {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 10vh;
+    background: var(--bg);
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .bottom-fade {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 10vh;
+    height: 25vh;
+    background: linear-gradient(to bottom, transparent, var(--bg));
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  @media (max-width: 506px) {
+    .row {
+      flex-direction: column;
+      text-align: center;
+      gap: 18px;
+    }
+    .links { text-align: center; }
+    .links .sep { display: none; }
+    .links a { display: block; margin: 7px 0; }
+
+    .project-card { gap: 14px; padding-right: 32px; }
+    .project-icon { width: 80px; height: 80px; }
+
+    /* radar labels: keep them ~14px on screen after the SVG scales down */
+    .radar .label { font-size: 25px; }
+    .radar .hit { transform-box: fill-box; transform-origin: center; transform: scale(1.7, 1.15); }
+  }
+</style>
+</head>
+<body>
+
+  <button class="theme-toggle" aria-label="Toggle theme" onclick="document.documentElement.classList.toggle('light'); updateProjectIcons();"></button>
+
+  <div class="wrap">
+
+    <div class="row">
+      <div class="avatar" role="img" aria-label="Avatar photo of no-hive"></div>
+      <div>
+        <div class="name-heading">no-hive</div>
+        <div class="name-sub">22, Alien, Solidity Engineer</div>
+      </div>
+    </div>
+
+    <p class="about-text">
+      <b>About Me:</b> I work, live and study on-chain. I came for DAOs, and they are the reason I stayed. The way we can
+      now handle governance in a decentralized way is a space opera, and an answer to the cyberpunk
+      that humanity is sliding into. My protocols and papers tell that story.
+    </p>
+
+
+
+    <hr>
+
+    <nav class="links">
+      <a href="https://github.com/no-hive" target="_blank" rel="noopener">Github</a><span class="sep">/</span>
+      <a href="https://medium.com/@no__hive" target="_blank" rel="noopener">Medium</a><span class="sep">/</span>
+      <a href="https://x.com/no__hive" target="_blank" rel="noopener">X</a><span class="sep">/</span>
+      <a href="https://t.me/no_hive" target="_blank" rel="noopener">Telegram</a><span class="sep">/</span>
+      <a href="mailto:no-hive@tutamail.com">no-hive@tutamail.com</a>
+    </nav>
+
+    <hr class="links-hr">
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" role="tab" id="tab-projects" aria-selected="true" aria-controls="panel-projects" data-tab="projects" data-title="OPEN FOR JOB" data-cta="I bring production experience to build from day zero.">Projects</button>
+      <button class="tab" role="tab" id="tab-papers" aria-selected="false" aria-controls="panel-papers" data-tab="papers" data-title="OPEN FOR RESEARCH" data-cta="Non-commercial proposals are greatly welcome.">Papers</button>
+      <button class="tab" role="tab" id="tab-interests" aria-selected="false" aria-controls="panel-interests" data-tab="interests" data-title="OPEN FOR INTERNSHIPS" data-cta="Take me in if we share the same vision.">Interests</button>
+    </div>
+
+    <div class="projects" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects">
+      <a class="project-card" href="https://noirname.mintlify.site" target="_blank" rel="noopener">
+        <img class="project-icon" src="noirname.png" data-dark="noirname.png" data-light="noirname-light.png" alt="" width="110" height="110">
+        <div class="project-body">
+          <span class="project-name">NoirName</span>
+          <p class="project-desc">Privacy Infrastructure. Private ownership proofs of ENS names, built for Aztec dApps on native Aztec L1-L2 messaging.</p>
+        </div>
+        <span class="project-year">s. 2026</span>
+      </a>
+
+
+      <a class="project-card" href="https://pulse-hook.mintlify.site" target="_blank" rel="noopener">
+        <img class="project-icon" src="pulse-hook.png" data-dark="pulse-hook.png" data-light="pulse-hook-light.png" alt="" width="110" height="110">
+        <div class="project-body">
+          <span class="project-name">Pulse Hook</span>
+          <p class="project-desc">Uniswap Hook Incubator Capstone Project. Makes MEV attacks unprofitable with pure on-chain math.</p>
+        </div>
+        <span class="project-year">s. 2026</span>
+      </a>
+
+
+      <a class="project-card" href="https://cape4labs.gitbook.io/audata-docs" target="_blank" rel="noopener">
+        <img class="project-icon" src="audatadao.png" data-dark="audatadao.png" data-light="audatadao-light.png" alt="" width="110" height="110">
+        <div class="project-body">
+          <span class="project-name">AudataDAO</span>
+          <p class="project-desc">DAO. Monetizes Telegram voice messages for AI. 300+ members, 5000+ verified minutes of speech collected.</p>
+        </div>
+        <span class="project-year">2024 - 2026</span>
+      </a>
+    </div>
+
+    <div class="projects" role="tabpanel" id="panel-papers" aria-labelledby="tab-papers" hidden>
+      <a class="project-card" href="https://no-hive.github.io/liquid_dao_v1" target="_blank" rel="noopener">
+        <img class="project-icon" src="liquid-dao.png" data-dark="liquid-dao.png" data-light="liquid-dao-light.png" alt="" width="110" height="110">
+        <div class="project-body">
+          <span class="project-name">Liquid DAO whitepaper</span>
+          <p class="project-desc">Whitepaper. A design for seamless, organic power inheritance between DAOs, fully on-chain.</p>
+        </div>
+        <span class="project-year">2026</span>
+      </a>
+
+      <a class="project-card" href="https://medium.com/coinsbench/what-if-we-built-a-100-on-chain-go-game-on-ethereum-p-1-3aeb21ecc3dd" target="_blank" rel="noopener">
+        <img class="project-icon" src="go-game.png" data-dark="go-game.png" data-light="go-game-light.png" alt="" width="110" height="110">
+        <div class="project-body">
+          <span class="project-name">How to bring Go Game on Ethereum</span>
+          <p class="project-desc">Research. A fully on-chain game of Go in Solidity, testing the limits of on-chain systems.</p>
+        </div>
+        <span class="project-year">2026</span>
+      </a>
+    </div>
+
+    <div role="tabpanel" id="panel-interests" aria-labelledby="tab-interests" hidden>
+      <div class="skills">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 58.5 572 444.0" class="radar" role="img" aria-label="Skills radar: DAOs, DeFi, Privacy, Funding, PayFi, Identity, DePIN, Assets">
+        <text class="big" x="572" y="72.5" text-anchor="end" dominant-baseline="hanging"></text>
+        <polygon class="grid" points="286.0,243.0 312.5,254.0 323.5,280.5 312.5,307.0 286.0,318.0 259.5,307.0 248.5,280.5 259.5,254.0"/>
+        <polygon class="grid" points="286.0,205.5 339.0,227.5 361.0,280.5 339.0,333.5 286.0,355.5 233.0,333.5 211.0,280.5 233.0,227.5"/>
+        <polygon class="grid" points="286.0,168.0 365.5,201.0 398.5,280.5 365.5,360.0 286.0,393.0 206.5,360.0 173.5,280.5 206.5,201.0"/>
+        <polygon class="outer" points="286.0,130.5 392.1,174.4 436.0,280.5 392.1,386.6 286.0,430.5 179.9,386.6 136.0,280.5 179.9,174.4"/>
+        <line class="axis" x1="286" y1="280.5" x2="286.0" y2="130.5"/>
+        <line class="axis" x1="286" y1="280.5" x2="392.1" y2="174.4"/>
+        <line class="axis" x1="286" y1="280.5" x2="436.0" y2="280.5"/>
+        <line class="axis" x1="286" y1="280.5" x2="392.1" y2="386.6"/>
+        <line class="axis" x1="286" y1="280.5" x2="286.0" y2="430.5"/>
+        <line class="axis" x1="286" y1="280.5" x2="179.9" y2="386.6"/>
+        <line class="axis" x1="286" y1="280.5" x2="136.0" y2="280.5"/>
+        <line class="axis" x1="286" y1="280.5" x2="179.9" y2="174.4"/>
+        <polygon class="data" points="286.0,205.5 317.8,248.7 301.0,280.5 307.2,301.7 286.0,340.5 233.0,333.5 196.0,280.5 201.1,195.6"/>
+        <circle class="dot" data-i="0" cx="286.0" cy="205.5" r="5"/>
+        <circle class="dot" data-i="1" cx="317.8" cy="248.7" r="5"/>
+        <circle class="dot" data-i="2" cx="301.0" cy="280.5" r="5"/>
+        <circle class="dot" data-i="3" cx="307.2" cy="301.7" r="5"/>
+        <circle class="dot" data-i="4" cx="286.0" cy="340.5" r="5"/>
+        <circle class="dot" data-i="5" cx="233.0" cy="333.5" r="5"/>
+        <circle class="dot" data-i="6" cx="196.0" cy="280.5" r="5"/>
+        <circle class="dot" data-i="7" cx="201.1" cy="195.6" r="5"/>
+        <rect class="hit" data-i="0" x="251.6" y="80.5" width="68.8" height="44"/>
+        <rect class="hit" data-i="1" x="393.9" y="132.6" width="77.0" height="44"/>
+        <rect class="hit" data-i="2" x="446.0" y="258.5" width="85.2" height="44"/>
+        <rect class="hit" data-i="3" x="393.9" y="384.4" width="77.0" height="44"/>
+        <rect class="hit" data-i="4" x="239.3" y="436.5" width="93.4" height="44"/>
+        <rect class="hit" data-i="5" x="76.5" y="384.4" width="101.6" height="44"/>
+        <rect class="hit" data-i="6" x="32.6" y="258.5" width="93.4" height="44"/>
+        <rect class="hit" data-i="7" x="109.3" y="132.6" width="68.8" height="44"/>
+        <text class="label" data-i="0" data-value="5" x="286.0" y="102.5" text-anchor="middle" dominant-baseline="middle">DeFi</text>
+        <text class="label" data-i="1" data-value="3" x="411.9" y="154.6" text-anchor="start" dominant-baseline="middle">PayFi</text>
+        <text class="label" data-i="2" data-value="1" x="464.0" y="280.5" text-anchor="start" dominant-baseline="middle">Assets</text>
+        <text class="label" data-i="3" data-value="2" x="411.9" y="406.4" text-anchor="start" dominant-baseline="middle">DePIN</text>
+        <text class="label" data-i="4" data-value="4" x="286.0" y="458.5" text-anchor="middle" dominant-baseline="middle">Privacy</text>
+        <text class="label" data-i="5" data-value="5" x="160.1" y="406.4" text-anchor="end" dominant-baseline="middle">Identity</text>
+        <text class="label" data-i="6" data-value="6" x="108.0" y="280.5" text-anchor="end" dominant-baseline="middle">Funding</text>
+        <text class="label" data-i="7" data-value="8" x="160.1" y="154.6" text-anchor="end" dominant-baseline="middle">DAOs</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="projects section-gap">
+      <a class="project-card project-card--center" href="https://t.me/no_hive" target="_blank" rel="noopener">
+        <img class="project-icon" src="open-for-job.png" data-dark="open-for-job.png" data-light="open-for-job-light.png" alt="" width="110" height="110">
+        <div class="project-body">
+          <span class="project-name" id="job-title">OPEN FOR JOB</span>
+          <p class="project-cta" id="job-cta">I bring production experience to build from day zero.</p>
+        </div>
+      </a>
+    </div>
+
+  </div>
+
+  <div class="bottom-fade" aria-hidden="true"></div>
+  <div class="bottom-block" aria-hidden="true"></div>
+
+  <script>
+    function updateProjectIcons() {
+      const isLight = document.documentElement.classList.contains('light');
+      document.querySelectorAll('.project-icon').forEach(function (img) {
+        const target = isLight ? img.dataset.light : img.dataset.dark;
+        if (target && img.getAttribute('src') !== target) {
+          img.setAttribute('src', target);
+        }
+      });
+    }
+    updateProjectIcons();
+    (function () {
+      const tabs = document.querySelectorAll('.tab');
+      const names = Array.prototype.map.call(tabs, function (t) { return t.dataset.tab; });
+      function selectTab(name) {
+        tabs.forEach(function (t) {
+          const on = t.dataset.tab === name;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          document.getElementById('panel-' + t.dataset.tab).hidden = !on;
+          if (on) {
+            document.getElementById('job-title').textContent = t.dataset.title;
+            document.getElementById('job-cta').textContent = t.dataset.cta;
+          }
+        });
+      }
+      function updateUrl(name) {
+        try {
+          const url = new URL(window.location.href);
+          if (name === names[0]) url.searchParams.delete('tab');
+          else url.searchParams.set('tab', name);
+          history.replaceState(null, '', url);
+        } catch (e) { /* e.g. restricted file:// context */ }
+      }
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectTab(btn.dataset.tab);
+          updateUrl(btn.dataset.tab);
+        });
+      });
+      const initial = new URLSearchParams(window.location.search).get('tab');
+      if (initial && names.indexOf(initial) !== -1) selectTab(initial);
+    })();
+
+    (function () {
+      const radar = document.querySelector('.radar');
+      if (!radar) return;
+      const labels = radar.querySelectorAll('.label');
+      const dots = radar.querySelectorAll('.dot');
+      const big = radar.querySelector('.big');
+      function clear() {
+        radar.classList.remove('has-active');
+        labels.forEach(function (l) { l.classList.remove('active'); });
+        dots.forEach(function (d) { d.classList.remove('active'); });
+        big.textContent = '';
+      }
+      function activate(i) {
+        clear();
+        const l = radar.querySelector('.label[data-i="' + i + '"]');
+        const d = radar.querySelector('.dot[data-i="' + i + '"]');
+        if (!l || !d) return;
+        radar.classList.add('has-active');
+        l.classList.add('active');
+        d.classList.add('active');
+        const ns = 'http://www.w3.org/2000/svg';
+        const num = document.createElementNS(ns, 'tspan');
+        num.textContent = l.dataset.value;
+        const max = document.createElementNS(ns, 'tspan');
+        max.setAttribute('class', 'max');
+        max.setAttribute('dx', '4');
+        max.textContent = '/10';
+        big.appendChild(num);
+        big.appendChild(max);
+      }
+      radar.querySelectorAll('.hit, .dot').forEach(function (el) {
+        el.addEventListener('pointerenter', function (e) {
+          if (e.pointerType !== 'touch') activate(el.dataset.i);
+        });
+        el.addEventListener('pointerleave', function (e) {
+          if (e.pointerType !== 'touch') clear();
+        });
+        el.addEventListener('click', function (e) {
+          if (e.pointerType === 'touch' || e.detail === 0) activate(el.dataset.i);
+        });
+      });
+      document.addEventListener('click', function (e) {
+        if (!radar.contains(e.target)) clear();
+      });
+    })();
+  </script>
+</body>
+</html>
