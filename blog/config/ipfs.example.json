@@ -1,0 +1,6 @@
+{
+  "provider": "filebase",
+  "bucket": "no-hive-blog",
+  "ipnsName": "",
+  "gateway": ""
+}
