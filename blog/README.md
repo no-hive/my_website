@@ -1,0 +1,2 @@
+# Interactive Research Blog — foundation
+Status: planning only (2026-12-16). Start with ARCHITECTURE.md, PUBLISHING.md and ROADMAP.md. The goal is an independently published blog with interactive research, simulations and demos on no-hive's existing static website. No production integration, credentials, dependencies or active workflows are included yet.
