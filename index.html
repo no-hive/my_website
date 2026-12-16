@@ -247,108 +247,6 @@
 
   .section-gap { margin-top: 15px; }
 
-  /* Projects */
-
-  .projects {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .project-card {
-    display: flex;
-    align-items: flex-start;
-    gap: 18px;
-    border: 1px solid var(--line);
-    padding: 18px;
-    padding-right: 35px;
-    position: relative;
-    text-decoration: none;
-    color: inherit;
-    transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-  }
-
-  .project-card::after {
-    content: "↗";
-    position: absolute;
-    top: 13px;
-    right: 15px;
-    font-size: 14.3px;
-    line-height: 1;
-    color: var(--text-dim);
-    transition: color 0.2s ease, transform 0.2s ease;
-  }
-
-  .project-card:hover::after {
-    color: var(--accent);
-    transform: translate(2px, -2px);
-  }
-
-  .project-card:hover {
-    border-color: var(--accent);
-    box-shadow: 0 0 24px var(--accent-glow);
-    transform: translateY(-2px);
-  }
-
-  .project-icon {
-    flex-shrink: 0;
-    width: 110px;
-    height: 110px;
-    object-fit: cover;
-    background: var(--text);
-    filter: grayscale(100%) contrast(1.05);
-  }
-
-  .project-body {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    min-width: 0;
-  }
-
-  .project-name {
-    font-size: var(--fs-heading);
-    font-weight: 500;
-    color: var(--text);
-  }
-
-  .project-name { transition: color 0.2s ease; }
-  .project-desc, .project-cta, .project-year { transition: color 0.2s ease; }
-  .project-card:hover .project-name,
-  .project-card:hover .project-desc,
-  .project-card:hover .project-cta,
-  .project-card:hover .project-year { color: var(--accent); }
-
-  .project-year {
-    position: absolute;
-    right: 15px;
-    bottom: 13px;
-    font-size: var(--fs-body);
-    line-height: 1.5;
-    color: var(--text);
-    opacity: 0.5;
-  }
-
-  .project-card:has(.project-year) { padding-bottom: 40px; }
-
-  .project-desc {
-    font-size: var(--fs-body);
-    line-height: 1.6;
-    color: var(--text-dim);
-    margin: 0;
-  }
-
-  .project-cta {
-    font-size: var(--fs-body);
-    line-height: 1.5;
-    color: var(--text-dim);
-    margin: 0;
-  }
-
-  .project-card--center {
-    align-items: center;
-  }
-
   .bottom-block {
     position: fixed;
     left: 0;
@@ -381,8 +279,6 @@
     .links .sep { display: none; }
     .links a { display: block; margin: 7px 0; }
 
-    .project-card { gap: 14px; padding-right: 32px; }
-    .project-icon { width: 80px; height: 80px; }
 
     /* radar labels: keep them ~14px on screen after the SVG scales down */
     .radar .label { font-size: 25px; }
@@ -409,6 +305,7 @@
   .theme-toggle { z-index:20; }
   @media(max-width:720px) { .site-layout { grid-template-columns:minmax(0,572px); gap:30px; } .side-menu { position:static; flex-direction:row; flex-wrap:wrap; gap:6px; } .menu-link { font-size:16px; } .menu-dot { width:25px; } .menu-dot::after { width:10px;height:10px; } .menu-label { padding:7px 8px; } }
 </style>
+<link rel="stylesheet" href="components/content-card/style.css">
 </head>
 <body>
 
