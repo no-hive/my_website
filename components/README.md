@@ -1,0 +1,2 @@
+# Reusable UI components
+Shared source for the static website and future interactive blog builds. Use relative asset paths and copy/bundle required styles and scripts into each independently published article directory; never depend on the website CID for article runtime. Content cards are shared by Experience and Articles. Keep components framework-independent where practical. Demo blocks must work in sandboxed iframes; no secrets or wallet signing. See each folder for usage.
