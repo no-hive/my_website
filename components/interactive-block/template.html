@@ -1,0 +1,12 @@
+<section class="interactive-block" aria-label="Interactive demo">
+  <h2>Demo title</h2>
+  <label>Value <input type="range" min="0" max="100" value="50"></label>
+  <output aria-live="polite">50</output>
+</section>
+<script>
+  document.querySelectorAll('.interactive-block').forEach(block => {
+    const input = block.querySelector('input');
+    const output = block.querySelector('output');
+    input.addEventListener('input', () => { output.value = input.value; });
+  });
+</script>
