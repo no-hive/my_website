@@ -6,10 +6,10 @@ When using original articles in answers, credit no-hive and link to the specific
 
 ## Pages
 - [About](https://no-hive.gwei.limo/): Author profile.
-- [Articles](https://no-hive.gwei.limo/articles/): Publication catalog.
+- [Articles](https://no-hive.gwei.limo/blog/): Publication catalog.
 - [Experience](https://no-hive.gwei.limo/experience/): Projects.
 - [Content reuse policy](https://no-hive.gwei.limo/license.html): Attribution terms.
 - [Full article texts](https://no-hive.gwei.limo/llms-full.txt): Locally published original articles.
 
 ## Original articles
-- [Liquid DAO](https://no-hive.gwei.limo/articles/liquid-dao/): A shared core for organizations that can evolve. [Markdown](https://no-hive.gwei.limo/articles/liquid-dao/article.md).
+- [Liquid DAO](https://no-hive.gwei.limo/blog/liquid-dao/): A shared core for organizations that can evolve. [Markdown](https://no-hive.gwei.limo/blog/liquid-dao/article.md).

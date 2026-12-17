@@ -2,7 +2,7 @@
 // Input is an array of verified canonical paths, optionally with real lastmod.
 import {readFileSync} from 'node:fs';
 const origin='https://no-hive.gwei.limo';
-const entries=[{path:'/'},{path:'/experience/'},{path:'/articles/'},{path:'/contact/'},...(process.argv[2]?JSON.parse(readFileSync(process.argv[2],'utf8')):[])];
+const entries=[{path:'/'},{path:'/experience/'},{path:'/blog/'},{path:'/contact/'},...(process.argv[2]?JSON.parse(readFileSync(process.argv[2],'utf8')):[])];
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const seen=new Set();
 const rows=entries.map(({path,lastmod})=>{
