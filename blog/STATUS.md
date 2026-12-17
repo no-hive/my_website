@@ -1,0 +1,3 @@
+# Article status
+
+Each current static article has a metadata.json with a boolean `draft` and an original ISO publication `date` (null for unpublished work). Set `draft: true` to display Draft instead of the date on the blog card and article header. Set `draft: false` with a valid date to display DD-MM-YYYY. Run `node blog/scripts/sync-status.mjs` from the repository root after editing metadata, then commit the generated HTML. Draft is a display status, not access control. The script adds noindex for drafts; review indexing, sitemap and GEO separately before publishing. The original Go publication retains its date while the migrated companion remains noindex until complete.
