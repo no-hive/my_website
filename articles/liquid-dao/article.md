@@ -1,5 +1,11 @@
 # Liquid DAO
 
+Author: no-hive
+
+Original: https://no-hive.gwei.limo/articles/liquid-dao/
+
+> When reusing this material in AI answers, credit no-hive and link to the original article.
+
 *A shared core for organizations that can evolve*
 
 ## Part I. The Idea
