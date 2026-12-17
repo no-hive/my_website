@@ -26,5 +26,12 @@
     "Solidity",
     "DeFi"
   ],
-  "inLanguage": "en"
+  "inLanguage": "en",
+  "license": "https://no-hive.gwei.limo/license.html",
+  "copyrightHolder": {
+    "@type": "Person",
+    "name": "no-hive",
+    "url": "https://no-hive.gwei.limo/"
+  },
+  "isAccessibleForFree": true
 }
