@@ -1,19 +1,19 @@
 :root{--bg:#000;--text:#fff;--text-dim:#999;--line:#333;--accent:#3478f6;color-scheme:dark}
 
 body{margin:0;background:var(--bg);color:var(--text);font-family:Roboto,Arial,sans-serif}
-.article-page{box-sizing:border-box;width:min(100%, 624px);margin:0 auto;padding:10vh 26px 64px}
-.article-header{padding-bottom:28px;margin-bottom:32px;border-bottom:1px solid var(--line)}
-.article-breadcrumb{font-size:14.3px;margin-bottom:30px}
+.article-page{box-sizing:border-box;width:min(100%, calc(var(--content-width) + 2 * var(--space-4)));margin:0 auto;padding:10vh var(--space-4) 64px}
+.article-header{padding-bottom:var(--space-5);margin-bottom:var(--space-5);border-bottom:1px solid var(--line)}
+.article-breadcrumb{font-size:14.3px;margin-bottom:var(--space-5)}
 .article-header a,.article-footer a{color:var(--text-dim);text-decoration:none;transition:color .2s}
 .article-header a:hover,.article-footer a:hover{color:var(--accent)}
-.article-meta{display:flex;flex-wrap:wrap;gap:8px;color:var(--text-dim);font-size:14.3px;margin-bottom:14px}
-.article-header h1{font-size:clamp(26px,4vw,36px);line-height:1.15;font-weight:500;margin:0 0 14px;overflow-wrap:anywhere}
+.article-meta{display:flex;flex-wrap:wrap;gap:var(--space-2);color:var(--text-dim);font-size:14.3px;margin-bottom:var(--space-3)}
+.article-header h1{font-size:clamp(var(--space-4),4vw,36px);line-height:1.15;font-weight:500;margin:0 0 var(--space-3);overflow-wrap:anywhere}
 .article-summary{font-size:16px;line-height:1.6;color:var(--text-dim);margin:0}
 .article-content{min-width:0;line-height:1.65;overflow-wrap:anywhere}
 .article-content img,.article-content video{max-width:100%;height:auto}
-.article-footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:14px;color:var(--text-dim)}
+.article-footer{border-top:1px solid var(--line);margin-top:var(--space-5);padding-top:var(--space-4);font-size:14px;color:var(--text-dim)}
 
 
 @media(max-width:506px){.article-page{padding-top:72px}.article-header{margin-bottom:24px}}
-.article-toc{position:fixed;top:10vh;right:calc(50% + 312px + 24px);width:190px;max-height:80vh;overflow:auto;font-size:14px;color:var(--text-dim)}
-.article-toc[hidden]{display:none}.toc-title{font-weight:500;color:var(--text);margin-bottom:16px}.article-toc ol{list-style:none;padding:0;margin:0;border-left:1px solid var(--line)}.article-toc li a{display:block;padding:7px 10px;color:var(--text-dim);text-decoration:none;line-height:1.4;overflow-wrap:anywhere}.article-toc a:hover,.article-toc a[aria-current]{color:var(--accent)}.article-toc a[aria-current]{box-shadow:inset 2px 0 var(--accent)}.article-content h2,.article-content h3{scroll-margin-top:32px}@media(min-width:1050px){html{scroll-behavior:smooth}}@media(max-width:1049px){.article-toc{position:static;box-sizing:border-box;width:min(100%,624px);max-height:none;margin:0 auto;padding:24px 26px 0}.article-toc:not([hidden])+.article-page{padding-top:32px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.article-toc{position:fixed;top:10vh;right:calc(50% + var(--content-width)/2 + var(--sidebar-gap));width:190px;max-height:80vh;overflow:auto;font-size:14px;color:var(--text-dim)}
+.article-toc[hidden]{display:none}.toc-title{font-weight:500;color:var(--text);margin-bottom:16px}.article-toc ol{list-style:none;padding:0;margin:0;border-left:1px solid var(--line)}.article-toc li a{display:block;padding:7px 10px;color:var(--text-dim);text-decoration:none;line-height:1.4;overflow-wrap:anywhere}.article-toc a:hover,.article-toc a[aria-current]{color:var(--accent)}.article-toc a[aria-current]{box-shadow:inset 2px 0 var(--accent)}.article-content h2,.article-content h3{scroll-margin-top:32px}@media(min-width:1050px){html{scroll-behavior:smooth}}@media(max-width:1049px){.article-toc{position:static;box-sizing:border-box;width:min(100%,calc(var(--content-width) + 2 * var(--space-4)));max-height:none;margin:0 auto;padding:24px var(--space-4) 0}.article-toc:not([hidden])+.article-page{padding-top:32px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
