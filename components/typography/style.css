@@ -1,0 +1,14 @@
+@import url('https://api.fontshare.com/v2/css?f[]=switzer@400,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400;1,700&family=Space+Mono:wght@400;700&display=swap');
+:root{--font-heading:'Switzer','Roboto',Arial,sans-serif;--font-body:'Roboto',Arial,sans-serif;--font-mono:'Space Mono',monospace}
+body{font-family:var(--font-body)}
+h1,h2,h3,h4,.name-heading,.menu-link,.project-name,.toc-title{font-family:var(--font-heading);font-weight:600}
+.menu-link{font-weight:600}
+.project-name{font-size:21px;line-height:1.15;letter-spacing:-.025em;font-weight:600;color:#000}
+.project-desc,.project-cta{font-family:var(--font-body);font-size:13px;line-height:1.45;color:#000}
+.project-year{font-family:var(--font-mono);font-size:11px;color:#000}
+.project-card::after{color:#000}
+.article-header h1{font-family:var(--font-heading);font-weight:600;letter-spacing:-.025em}
+.article-content{font-family:var(--font-body);font-size:17px;line-height:1.65}
+.article-meta time,code,pre{font-family:var(--font-mono)}
+.article-toc{font-family:var(--font-heading)}
