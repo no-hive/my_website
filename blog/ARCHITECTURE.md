@@ -11,3 +11,6 @@ Validate registry schema and slugs, resolve article CID, embed in sandboxed ifra
 Filebase is preferred MVP provider, not a protocol dependency. Keep provider adapter replaceable and control/export IPNS signing key securely where supported. Alternative: Kubo node plus independent pinning. Keep old registry and article versions pinned for rollback. GitHub is source of truth, not a runtime dependency. No backend required for local demos; external APIs may introduce dependencies.
 ## Non-goals
 No production changes in this foundation; no CMS UI, wallet transactions, comments, analytics or server-side rendering. Exact gateway, provider API and key custody remain to be verified.
+
+## SEO architecture decision required
+See ../seo/README.md. The fixed shell CID and hash/iframe-only approach cannot provide new crawlable same-origin paths or a mutable root sitemap. Prefer stable domain pointing to IPNS with full static release updates, or separate IPNS article hostname if shell CID must remain fixed. Resolve before implementation; article HTML must contain readable prose and metadata without JavaScript.
