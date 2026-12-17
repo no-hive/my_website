@@ -22,7 +22,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<script>try { if(localStorage.getItem('no-hive-theme') === 'light') document.documentElement.classList.add('light'); } catch(e) {}</script>
+
 <style>
   * { box-sizing: border-box; }
 
@@ -67,28 +67,10 @@
     position: relative;
   }
 
-  .theme-toggle {
-    position: fixed;
-    top: 22px;
-    right: 22px;
-    width: 34px;
-    height: 34px;
-    transform: scale(var(--theme-scale, 1));
-    transform-origin: top right;
-    border-radius: 50%;
-    background: var(--text);
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    opacity: 0.6;
-    transition: opacity 0.2s ease;
-  }
+  
 
 
-  .theme-toggle:hover {
-    opacity: 1;
-    background: var(--accent);
-  }
+  
 
   .wrap {
     width: 100%;
@@ -307,7 +289,7 @@
   .wrap { min-width:0; }
   h1,h2 { font-size:var(--fs-heading); font-weight:500; margin:0 0 20px; }
   .blog-note { margin-top:24px; }
-  .theme-toggle { z-index:20; }
+  
   @media(max-width:720px) { .site-layout { grid-template-columns:minmax(0,572px); gap:30px; } .side-menu { position:static; flex-direction:row; flex-wrap:wrap; gap:6px; } .menu-link { font-size:16px; } .menu-dot { width:25px; } .menu-dot::after { width:10px;height:10px; } .menu-label { padding:7px 8px; } }
   .visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
   @media(min-width:1100px) {
@@ -329,7 +311,7 @@
 </head>
 <body>
 
-  <button class="theme-toggle" aria-label="Toggle theme" onclick="document.documentElement.classList.toggle('light'); try { localStorage.setItem('no-hive-theme', document.documentElement.classList.contains('light') ? 'light' : 'dark'); } catch(e) {} updateProjectIcons();"></button>
+  
 
   <div class="site-layout">
     <nav class="side-menu" aria-label="Main navigation">
@@ -341,8 +323,8 @@
     <main class="wrap">
       
       <section id="page-experience"><h1 class="visually-hidden">Experience</h1>    <div class="projects" >
-      <a class="project-card" href="https://noirname.mintlify.site" target="_blank" rel="noopener">
-        <img class="project-icon" src="images/noirname.png" data-dark="images/noirname.png" data-light="images/noirname-light.png" alt="" width="110" height="110">
+      <a class="project-card" style="--cover-color:#b8a6ef" href="https://noirname.mintlify.site" target="_blank" rel="noopener">
+        <img class="project-icon" src="images/noirname.png" alt="" width="110" height="110">
         <div class="project-body">
           <span class="project-name">NoirName</span>
           <p class="project-desc">Privacy Infrastructure. Private ownership proofs of ENS names, built for Aztec dApps on native Aztec L1-L2 messaging.</p>
@@ -351,8 +333,8 @@
       </a>
 
 
-      <a class="project-card" href="https://pulse-hook.mintlify.site" target="_blank" rel="noopener">
-        <img class="project-icon" src="images/pulse-hook.png" data-dark="images/pulse-hook.png" data-light="images/pulse-hook-light.png" alt="" width="110" height="110">
+      <a class="project-card" style="--cover-color:#efa0ed" href="https://pulse-hook.mintlify.site" target="_blank" rel="noopener">
+        <img class="project-icon" src="images/pulse-hook.png" alt="" width="110" height="110">
         <div class="project-body">
           <span class="project-name">Pulse Hook</span>
           <p class="project-desc">Uniswap Hook Incubator Capstone Project. Makes MEV attacks unprofitable with pure on-chain math.</p>
@@ -361,8 +343,8 @@
       </a>
 
 
-      <a class="project-card" href="https://cape4labs.gitbook.io/audata-docs" target="_blank" rel="noopener">
-        <img class="project-icon" src="images/audatadao.png" data-dark="images/audatadao.png" data-light="images/audatadao-light.png" alt="" width="110" height="110">
+      <a class="project-card" style="--cover-color:#91bb36" href="https://cape4labs.gitbook.io/audata-docs" target="_blank" rel="noopener">
+        <img class="project-icon" src="images/audatadao.png" alt="" width="110" height="110">
         <div class="project-body">
           <span class="project-name">AudataDAO</span>
           <p class="project-desc">DAO. Monetizes Telegram voice messages for AI. 300+ members, 5000+ verified minutes of speech collected.</p>
@@ -372,8 +354,8 @@
     </div>
 
     <div class="projects section-gap">
-      <a class="project-card project-card--center" href="https://t.me/no_hive" target="_blank" rel="noopener">
-        <img class="project-icon" src="images/open-for-job.png" data-dark="images/open-for-job.png" data-light="images/open-for-job-light.png" alt="" width="110" height="110">
+      <a class="project-card project-card--center" style="--cover-color:#ff9955" href="https://t.me/no_hive" target="_blank" rel="noopener">
+        <img class="project-icon" src="images/open-for-job.png" alt="" width="110" height="110">
         <div class="project-body">
           <span class="project-name" id="job-title">OPEN FOR JOB</span>
           <p class="project-cta" id="job-cta">I bring production experience to build from day zero.</p>
@@ -386,30 +368,7 @@
     </main>
   </div>
   <script>
-    function updateProjectIcons() {
-      const isLight = document.documentElement.classList.contains('light');
-      document.querySelectorAll('.project-icon').forEach(function (img) {
-        const target = isLight ? img.dataset.light : img.dataset.dark;
-        if (target && img.getAttribute('src') !== target) {
-          img.setAttribute('src', target);
-        }
-      });
-    }
-    updateProjectIcons();
-    (function () {
-      const toggle = document.querySelector('.theme-toggle');
-      let pending = false;
-      function update() {
-        pending = false;
-        const scale = Math.max(0.36, 1 - 0.64 * Math.max(0, window.scrollY) / 240);
-        toggle.style.setProperty('--theme-scale', String(scale));
-      }
-      window.addEventListener('scroll', function () {
-        if (!pending) { pending = true; requestAnimationFrame(update); }
-      }, { passive: true });
-      window.addEventListener('pageshow', update);
-      update();
-    })();
+    
     (function () {
       const radar = document.querySelector('.radar');
       if (!radar) return;
