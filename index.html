@@ -81,19 +81,7 @@
     margin-bottom: 29px;
   }
 
-  .avatar {
-    flex-shrink: 0;
-    width: 110px;
-    height: 110px;
-    background-color: #111111;
-    background-image: url("images/avatar.png");
-    background-size: cover;
-    background-position: center;
-  }
 
-  html.light .avatar {
-    background-image: url("images/avatar-light.png");
-  }
 
   .name-heading {
     font-size: var(--fs-heading);
@@ -307,6 +295,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://no-hive.gwei.limo/#author","name":"no-hive","url":"https://no-hive.gwei.limo/","sameAs":["https://github.com/no-hive","https://x.com/no__hive","https://medium.com/@no__hive"],"jobTitle":"Solidity Engineer"},{"@type":"WebSite","@id":"https://no-hive.gwei.limo/#website","url":"https://no-hive.gwei.limo/","name":"no-hive","publisher":{"@id":"https://no-hive.gwei.limo/#author"}},{"@type":"ProfilePage","@id":"https://no-hive.gwei.limo/#page","url":"https://no-hive.gwei.limo/","name":"no-hive — Solidity Engineer & Onchain Research","description":"Independent Solidity engineer exploring DeFi, DAOs, governance and fully onchain applications.","isPartOf":{"@id":"https://no-hive.gwei.limo/#website"},"mainEntity":{"@id":"https://no-hive.gwei.limo/#author"}}]}</script>
 <link rel="stylesheet" href="components/typography/style.css">
 <link rel="stylesheet" href="components/profile-sidebar/style.css">
+<link rel="stylesheet" href="components/about/style.css">
 </head>
 <body>
 
@@ -320,23 +309,13 @@
       <a class="menu-link menu-3" href="contact/"><span class="menu-dot" aria-hidden="true"></span><span class="menu-label">Contact</span></a>
     </nav>
     <main class="wrap">
-      <section id="page-about">    <div class="row">
-      <div class="avatar" role="img" aria-label="Avatar photo of no-hive"></div>
-      <div>
-        <h1 class="name-heading" style="margin:0">no-hive</h1>
-        <div class="name-sub">22, Alien, Solidity Engineer</div>
-      </div>
-    </div>
-
-    <p class="about-text">
-      <b>About Me:</b> I work, live and study on-chain. I came for DAOs, and they are the reason I stayed. The way we can
+      <section id="page-about">
+<div class="about-intro"><p class="about-meta">22 / Alien</p><h1>Solidity Engineer</h1><p class="about-text">
+      I work, live and study on-chain. I came for DAOs, and they are the reason I stayed. The way we can
       now handle governance in a decentralized way is a space opera, and an answer to the cyberpunk
       that humanity is sliding into. My protocols and papers tell that story.
-    </p>
-
-
-
-<h2>Interests</h2>    <div >
+    </p></div>
+<div class="about-interests"><h2>Interests</h2>
       <div class="skills">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 58.5 572 444.0" class="radar" role="img" aria-label="Skills radar: DAOs, DeFi, Privacy, Funding, PayFi, Identity, DePIN, Assets">
         <text class="big" x="572" y="72.5" text-anchor="end" dominant-baseline="hanging"></text>
@@ -386,7 +365,7 @@
       
       
     </main>
-<aside class="profile-sidebar" aria-label="Profile"><img src="images/avatar-sidebar.webp" onerror="this.onerror=null;this.src='images/avatar.png'" alt="no-hive" width="180" height="180"><a class="profile-label" href="./">no-hive</a></aside>
+<aside class="profile-sidebar" aria-label="Profile"><img src="images/avatar-sidebar.webp" alt="no-hive" width="180" height="180"><a class="profile-label" href="./">no-hive</a></aside>
   </div>
   <script>
     const oldRoute = location.hash.match(/^#\/(experience|articles|contact|blog)(?:\/|$)/);
