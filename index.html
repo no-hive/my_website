@@ -69,8 +69,10 @@
     position: fixed;
     top: 22px;
     right: 22px;
-    width: 24px;
-    height: 24px;
+    width: 34px;
+    height: 34px;
+    transform: scale(var(--theme-scale, 1));
+    transform-origin: top right;
     border-radius: 50%;
     background: var(--text);
     border: none;
@@ -79,6 +81,8 @@
     opacity: 0.6;
     transition: opacity 0.2s ease;
   }
+
+  .theme-toggle:disabled { visibility: hidden; pointer-events: none; }
 
   .theme-toggle:hover {
     opacity: 1;
@@ -465,6 +469,21 @@
       });
     }
     updateProjectIcons();
+    (function () {
+      const toggle = document.querySelector('.theme-toggle');
+      let pending = false;
+      function update() {
+        pending = false;
+        const scale = Math.max(0, 1 - Math.max(0, window.scrollY) / 240);
+        toggle.style.setProperty('--theme-scale', String(scale));
+        toggle.disabled = scale === 0;
+      }
+      window.addEventListener('scroll', function () {
+        if (!pending) { pending = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      window.addEventListener('pageshow', update);
+      update();
+    })();
     (function () {
       const names = ['about','experience','articles','contact'];
       function route() {
