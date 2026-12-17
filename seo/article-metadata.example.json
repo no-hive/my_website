@@ -1,0 +1,17 @@
+{
+  "slug": "example-research",
+  "title": "Example research title",
+  "description": "Unique summary of the research.",
+  "author": {
+    "name": "no-hive",
+    "url": "https://no-hive.gwei.limo/"
+  },
+  "datePublished": null,
+  "dateModified": null,
+  "keywords": [
+    "Solidity",
+    "DeFi"
+  ],
+  "image": null,
+  "draft": true
+}
