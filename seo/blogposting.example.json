@@ -1,0 +1,30 @@
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "{{title}}",
+  "description": "{{description}}",
+  "image": [
+    "{{image}}"
+  ],
+  "datePublished": "{{datePublished}}",
+  "dateModified": "{{dateModified}}",
+  "author": {
+    "@type": "Person",
+    "name": "no-hive",
+    "url": "https://no-hive.gwei.limo/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "no-hive",
+    "url": "https://no-hive.gwei.limo/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{canonical}}"
+  },
+  "keywords": [
+    "Solidity",
+    "DeFi"
+  ],
+  "inLanguage": "en"
+}
