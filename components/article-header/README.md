@@ -1,2 +1,4 @@
 # Article header
 Required for every article: back link to Articles, author link, publication date (ISO datetime plus readable label), H1 title, short description. No cover image in the header; retain image metadata for cards and social sharing. The SEO article template is the full-page reference; keep its header synchronized with this component or inject this fragment at build time. Article body is independent and may contain arbitrary reviewed HTML and interactive demos. Scope custom styles to article-content; do not override shared header. Theme uses the same no-hive-theme localStorage key as the main site. Build-time integration is pending.
+
+Article pages have no main colored menu. A generated table of contents uses H2/H3 from article-content, stable existing IDs or generated unique anchors, active section highlighting, and an inline fallback on narrow screens. No headings means no TOC. Build-time static TOC generation remains a future improvement.
