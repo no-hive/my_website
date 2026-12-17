@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | no-hive</title>
+<meta name="description" content="Contact no-hive for Solidity engineering, Web3 research and project collaborations.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact | no-hive">
+<meta property="og:description" content="Contact no-hive for Solidity engineering, Web3 research and project collaborations.">
+<meta property="og:image" content="https://no-hive.gwei.limo/images/share_image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contact | no-hive">
+<meta name="twitter:description" content="Contact no-hive for Solidity engineering, Web3 research and project collaborations.">
+<meta name="twitter:image" content="https://no-hive.gwei.limo/images/share_image.png">
+<meta name="twitter:site" content="@no__hive">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+
+  :root {
+    --bg: #000000;
+    --text: #ffffff;
+    --text-dim: #999999;
+    --line: #333333;
+    --sep: #444444;
+    --glow: rgba(255, 255, 255, 0.14);
+    --accent: #3478f6;
+    --accent-glow: rgba(52, 120, 246, 0.28);
+    --fs-heading: 16.5px;
+    --fs-body: 14.3px;
+  }
+
+  html.light {
+    --bg: #ffffff;
+    --text: #000000;
+    --text-dim: #555555;
+    --line: #cccccc;
+    --sep: #bbbbbb;
+    --glow: rgba(0, 0, 0, 0.12);
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Roboto', Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  body {
+    padding: 44px 26px;
+    padding-top: 10vh;
+    padding-bottom: calc(10vh + 44px);
+    position: relative;
+  }
+
+  .theme-toggle {
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    width: 34px;
+    height: 34px;
+    transform: scale(var(--theme-scale, 1));
+    transform-origin: top right;
+    border-radius: 50%;
+    background: var(--text);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+  }
+
+  .theme-toggle:disabled { visibility: hidden; pointer-events: none; }
+
+  .theme-toggle:hover {
+    opacity: 1;
+    background: var(--accent);
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 572px;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 29px;
+  }
+
+  .avatar {
+    flex-shrink: 0;
+    width: 110px;
+    height: 110px;
+    background-color: #111111;
+    background-image: url("images/avatar.png");
+    background-size: cover;
+    background-position: center;
+  }
+
+  html.light .avatar {
+    background-image: url("images/avatar-light.png");
+  }
+
+  .name-heading {
+    font-size: var(--fs-heading);
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .name-sub {
+    font-size: var(--fs-heading);
+    color: var(--text);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .heading-line {
+    font-size: var(--fs-heading);
+    line-height: 1.6;
+    color: var(--text-dim);
+  }
+
+  b {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  p {
+    line-height: 1.65;
+    font-size: var(--fs-body);
+    color: var(--text-dim);
+    margin: 0 0 20px;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 0 0 18px;
+  }
+
+  .links-hr {
+    margin-top: 22px;
+  }
+
+  .status-line {
+    font-size: var(--fs-body);
+    line-height: 1.7;
+    color: var(--text-dim);
+    margin-bottom: 13px;
+  }
+
+  .status-line:last-child {
+    margin-bottom: 0;
+  }
+
+  .status {
+    margin-bottom: 29px;
+  }
+
+  .links {
+    font-size: var(--fs-body);
+    letter-spacing: 0.3px;
+    color: var(--text-dim);
+  }
+
+  .links a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .links a {
+    transition: color 0.2s ease;
+  }
+
+  .links a:hover {
+    color: var(--accent);
+  }
+
+  .links .sep {
+    color: var(--sep);
+    margin: 0 9px;
+  }
+
+  .about-text { margin-bottom: 29px; }
+
+  .skills { margin: 0; }
+
+  .radar { display: block; width: 100%; height: auto; overflow: visible; }
+  .radar .grid { fill: none; stroke: var(--text); stroke-width: 1; stroke-dasharray: 2 4; }
+  .radar .outer, .radar .axis { fill: none; stroke: var(--text); stroke-width: 1; }
+  .radar .data { fill: var(--accent); fill-opacity: 0.3; stroke: var(--text); stroke-width: 2.5; stroke-linejoin: round; }
+  .radar .dot { fill: var(--text); stroke: transparent; stroke-width: 2; transition: r 0.15s ease, fill 0.15s ease, stroke 0.15s ease; }
+  .radar .dot.active { fill: var(--accent); stroke: var(--text); r: 7px; }
+  .radar .label { fill: var(--text); font: 400 var(--fs-body) 'Roboto', Arial, sans-serif; }
+  .radar .label { transition: fill 0.15s ease; pointer-events: none; }
+  .radar .hit { fill: transparent; cursor: default; }
+  .radar .label.active { fill: var(--accent); }
+  .radar .big { font: 500 56px 'Roboto', Arial, sans-serif; fill: var(--accent); pointer-events: none; }
+  .radar .big .max { font-size: 20px; font-weight: 400; fill: var(--text-dim); }
+
+  .radar .grid, .radar .outer, .radar .axis, .radar .data, .radar .dot, .radar .label { transition: opacity 0.15s ease, fill 0.15s ease; }
+  .radar.has-active .grid,
+  .radar.has-active .outer,
+  .radar.has-active .axis,
+  .radar.has-active .data,
+  .radar.has-active .dot:not(.active),
+  .radar.has-active .label:not(.active) { opacity: 0.4; }
+
+  .tabs {
+    display: flex;
+    gap: 26px;
+    margin-bottom: 20px;
+  }
+
+  .tab {
+    background: none;
+    border: none;
+    border-bottom: 1px solid transparent;
+    padding: 0 0 5px;
+    font-family: inherit;
+    font-size: var(--fs-heading);
+    font-weight: 500;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .tab:hover { color: var(--accent); }
+
+  .tab.active {
+    color: var(--text);
+    border-bottom-color: var(--text);
+  }
+
+  [hidden] { display: none !important; }
+
+  .section-gap { margin-top: 15px; }
+
+  .bottom-block {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 10vh;
+    background: var(--bg);
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .bottom-fade {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 10vh;
+    height: 25vh;
+    background: linear-gradient(to bottom, transparent, var(--bg));
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  @media (max-width: 506px) {
+    .row {
+      flex-direction: column;
+      text-align: center;
+      gap: 18px;
+    }
+    .links { text-align: center; }
+    .links .sep { display: none; }
+    .links a { display: block; margin: 7px 0; }
+
+
+    /* radar labels: keep them ~14px on screen after the SVG scales down */
+    .radar .label { font-size: 25px; }
+    .radar .hit { transform-box: fill-box; transform-origin: center; transform: scale(1.7, 1.15); }
+  }
+  /* Reference-inspired navigation */
+  .site-layout { display:grid; grid-template-columns: 180px minmax(0,572px); gap:48px; width:min(100%,800px); align-items:start; }
+  .side-menu { position:sticky; top:10vh; display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+  .menu-link { display:inline-flex; align-items:stretch; text-decoration:none; color:#111; font-size:22px; font-weight:500; line-height:1.2; }
+  .menu-dot { width:40px; flex:none; background:var(--menu-color); display:grid; place-items:center; }
+  .menu-dot::after { content:""; width:14px; height:14px; border-radius:50%; background:var(--menu-dark); }
+  .menu-label { padding:8px 12px; background:#eee; }
+  .menu-0 { --menu-color:#ff6900; --menu-dark:#821c32; }
+  .menu-1 { --menu-color:#efa0ed; --menu-dark:#861b48; }
+  .menu-2 { --menu-color:#ffce00; --menu-dark:#5c4700; }
+  .menu-3 { --menu-color:#91bb36; --menu-dark:#355600; }
+  .menu-link:hover .menu-label, .menu-link[aria-current="page"] .menu-label { background:var(--menu-color); }
+  .menu-link:hover .menu-dot, .menu-link[aria-current="page"] .menu-dot { background:var(--menu-dark); }
+  .menu-link:hover .menu-dot::after, .menu-link[aria-current="page"] .menu-dot::after { background:var(--menu-color); }
+  .menu-link:focus-visible { outline:2px solid var(--text); outline-offset:4px; }
+  .wrap { min-width:0; }
+  h1,h2 { font-size:var(--fs-heading); font-weight:500; margin:0 0 20px; }
+  .blog-note { margin-top:24px; }
+  .theme-toggle { z-index:20; }
+  @media(max-width:720px) { .site-layout { grid-template-columns:minmax(0,572px); gap:30px; } .side-menu { position:static; flex-direction:row; flex-wrap:wrap; gap:6px; } .menu-link { font-size:16px; } .menu-dot { width:25px; } .menu-dot::after { width:10px;height:10px; } .menu-label { padding:7px 8px; } }
+</style>
+<link rel="stylesheet" href="components/content-card/style.css">
+<base href="../">
+<link rel="canonical" href="https://no-hive.gwei.limo/contact/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:url" content="https://no-hive.gwei.limo/contact/">
+<meta property="og:site_name" content="no-hive">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://no-hive.gwei.limo/#author","name":"no-hive","url":"https://no-hive.gwei.limo/","sameAs":["https://github.com/no-hive","https://x.com/no__hive","https://medium.com/@no__hive"],"jobTitle":"Solidity Engineer"},{"@type":"WebSite","@id":"https://no-hive.gwei.limo/#website","url":"https://no-hive.gwei.limo/","name":"no-hive","publisher":{"@id":"https://no-hive.gwei.limo/#author"}},{"@type":"ContactPage","@id":"https://no-hive.gwei.limo/contact/#page","url":"https://no-hive.gwei.limo/contact/","name":"Contact | no-hive","description":"Contact no-hive for Solidity engineering, Web3 research and project collaborations.","isPartOf":{"@id":"https://no-hive.gwei.limo/#website"}}]}</script>
+</head>
+<body>
+
+  <button class="theme-toggle" aria-label="Toggle theme" onclick="document.documentElement.classList.toggle('light'); updateProjectIcons();"></button>
+
+  <div class="site-layout">
+    <nav class="side-menu" aria-label="Main navigation">
+      <a class="menu-link menu-0" href="./"><span class="menu-dot" aria-hidden="true"></span><span class="menu-label">About</span></a>
+      <a class="menu-link menu-1" href="experience/"><span class="menu-dot" aria-hidden="true"></span><span class="menu-label">Experience</span></a>
+      <a class="menu-link menu-2" href="articles/"><span class="menu-dot" aria-hidden="true"></span><span class="menu-label">Articles</span></a>
+      <a class="menu-link menu-3" href="contact/" aria-current="page"><span class="menu-dot" aria-hidden="true"></span><span class="menu-label">Contact</span></a>
+    </nav>
+    <main class="wrap">
+      
+      
+      
+      <section id="page-contact"><h1>Contact</h1>    <nav class="links">
+      <a href="https://github.com/no-hive" target="_blank" rel="noopener">Github</a><span class="sep">/</span>
+      <a href="https://medium.com/@no__hive" target="_blank" rel="noopener">Medium</a><span class="sep">/</span>
+      <a href="https://x.com/no__hive" target="_blank" rel="noopener">X</a><span class="sep">/</span>
+      <a href="https://t.me/no_hive" target="_blank" rel="noopener">Telegram</a><span class="sep">/</span>
+      <a href="mailto:no-hive@tutamail.com">no-hive@tutamail.com</a>
+    </nav>
+
+</section>
+    </main>
+  </div>
+  <script>
+    function updateProjectIcons() {
+      const isLight = document.documentElement.classList.contains('light');
+      document.querySelectorAll('.project-icon').forEach(function (img) {
+        const target = isLight ? img.dataset.light : img.dataset.dark;
+        if (target && img.getAttribute('src') !== target) {
+          img.setAttribute('src', target);
+        }
+      });
+    }
+    updateProjectIcons();
+    (function () {
+      const toggle = document.querySelector('.theme-toggle');
+      let pending = false;
+      function update() {
+        pending = false;
+        const scale = Math.max(0, 1 - Math.max(0, window.scrollY) / 240);
+        toggle.style.setProperty('--theme-scale', String(scale));
+        toggle.disabled = scale === 0;
+      }
+      window.addEventListener('scroll', function () {
+        if (!pending) { pending = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      window.addEventListener('pageshow', update);
+      update();
+    })();
+    (function () {
+      const radar = document.querySelector('.radar');
+      if (!radar) return;
+      const labels = radar.querySelectorAll('.label');
+      const dots = radar.querySelectorAll('.dot');
+      const big = radar.querySelector('.big');
+      function clear() {
+        radar.classList.remove('has-active');
+        labels.forEach(function (l) { l.classList.remove('active'); });
+        dots.forEach(function (d) { d.classList.remove('active'); });
+        big.textContent = '';
+      }
+      function activate(i) {
+        clear();
+        const l = radar.querySelector('.label[data-i="' + i + '"]');
+        const d = radar.querySelector('.dot[data-i="' + i + '"]');
+        if (!l || !d) return;
+        radar.classList.add('has-active');
+        l.classList.add('active');
+        d.classList.add('active');
+        const ns = 'http://www.w3.org/2000/svg';
+        const num = document.createElementNS(ns, 'tspan');
+        num.textContent = l.dataset.value;
+        const max = document.createElementNS(ns, 'tspan');
+        max.setAttribute('class', 'max');
+        max.setAttribute('dx', '4');
+        max.textContent = '/10';
+        big.appendChild(num);
+        big.appendChild(max);
+      }
+      radar.querySelectorAll('.hit, .dot').forEach(function (el) {
+        el.addEventListener('pointerenter', function (e) {
+          if (e.pointerType !== 'touch') activate(el.dataset.i);
+        });
+        el.addEventListener('pointerleave', function (e) {
+          if (e.pointerType !== 'touch') clear();
+        });
+        el.addEventListener('click', function (e) {
+          if (e.pointerType === 'touch' || e.detail === 0) activate(el.dataset.i);
+        });
+      });
+      document.addEventListener('click', function (e) {
+        if (!radar.contains(e.target)) clear();
+      });
+    })();
+  </script>
+</body>
+</html>
