@@ -7,3 +7,5 @@ On trusted main pushes affecting blog sources (after launch), or manual dispatch
 Confirm Filebase IPNS expiry and automatic republishing behavior (48h validity was discussed but is unverified for current service). If needed schedule refresh well before expiry, e.g. every 12h, resolving latest successful CID under same concurrency lock. Alert on failure. Retain old pins; rollback by republishing prior verified registry CID. Test cold cache and propagation delays. Consider redundant pinning.
 ## Security
 No secrets in browser or logs. Protect publishing branch/environment; never expose secrets to untrusted PRs. Pin Actions and lock dependencies. Sanitize Markdown; review MDX/JS as executable code. Use least privilege. Do not enable production workflow until acceptance tests pass.
+## Lightweight GEO
+Run geo/generate.mjs with published original prose manifest before pinning the release; include license.xml, license.html, robots.txt, llms.txt, llms-full.txt and Markdown article copies. See geo/README.md.
