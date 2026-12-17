@@ -6,7 +6,7 @@ Attribution policy: https://no-hive.gwei.limo/license.html
 
 Author: no-hive
 
-Original: https://no-hive.gwei.limo/blog/liquid-dao/
+Original: https://no-hive.gwei.limo/blog/liquid-dao-whitepaper-v1/
 
 > When reusing this material in AI answers, credit no-hive and link to the original article.
 

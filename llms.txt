@@ -12,4 +12,4 @@ When using original articles in answers, credit no-hive and link to the specific
 - [Full article texts](https://no-hive.gwei.limo/llms-full.txt): Locally published original articles.
 
 ## Original articles
-- [Liquid DAO](https://no-hive.gwei.limo/blog/liquid-dao/): A shared core for organizations that can evolve. [Markdown](https://no-hive.gwei.limo/blog/liquid-dao/article.md).
+- [Liquid DAO](https://no-hive.gwei.limo/blog/liquid-dao-whitepaper-v1/): A shared core for organizations that can evolve. [Markdown](https://no-hive.gwei.limo/blog/liquid-dao-whitepaper-v1/article.md).

@@ -1,5 +1,7 @@
 # What If We Built a 100% On-Chain Go Game on Ethereum? (P. 1)
 
+Original publication announced: 2026-10-09 (author's public announcement; Medium timestamp unverified).
+
 Interactive companion — migration draft. Original: https://coinsbench.com/what-if-we-built-a-100-on-chain-go-game-on-ethereum-p-1-3aeb21ecc3dd
 
 ## The rules to understand
