@@ -9,7 +9,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"I Roasted My Own Uniswap Anti-MEV Hook","description":"Scrub through five recorded Pulse Hook stress tests and inspect swap fees block by block.","author":{"@type":"Person","name":"no-hive"},"mainEntityOfPage":"https://no-hive.gwei.limo/blog/pulse-hook-testing/","inLanguage":"en"}</script><link rel="license" href="https://no-hive.gwei.limo/license.html"><link rel="license" type="application/rsl+xml" href="https://no-hive.gwei.limo/license.xml"><link rel="alternate" type="text/markdown" href="article.md"><link rel="stylesheet" href="../../components/article-header/style.css?v=themes"><link rel="stylesheet" href="../../components/content-card/style.css">
 <link rel="stylesheet" href="../../components/typography/style.css">
 <link rel="stylesheet" href="../../components/design-system/tokens.css">
-<link rel="stylesheet" href="replay.css?v=wide">
+<link rel="stylesheet" href="replay.css?v=column">
 <script src="replay.js?v=events" defer></script>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -47,7 +47,7 @@
 <h2>The curve I started with</h2>
 <p>Start with the pool fee. Say you press <strong>Fast</strong> in your wallet. You’re happy to tip more because you want the swap to go through sooner. I wanted to give you some room to do that.</p>
 <p>So the first part of the curve is flat. Up to <strong>2.7 times</strong> Pulse’s typical tip, you pay the usual <strong>0.1%</strong> pool fee. Then the extra fee starts small and climbs faster. At <strong>10 times</strong> the typical tip, the extra fee reaches its <strong>10%</strong> limit. That’s <strong>10.1%</strong> in total.</p>
-<p class="pulse-curve"><img src="penalty-curve.png?v=curve" alt="Pulse Hook’s extra pool fee, zero through 2.7× the typical tip and capped at 10% from 10×" width="900" height="480" /></p>
+<p><img src="penalty-curve.png?v=curve" alt="Pulse Hook’s extra pool fee, zero through 2.7× the typical tip and capped at 10% from 10×" width="900" height="480" /></p>
 <p><em>The curve I started with. Across the bottom, you can see how many times the typical tip you’re offering. Up the side, you can see the extra pool fee. Add the usual 0.1% to get the total.</em></p>
 <p>Coming up with a typical tip is the awkward part. All the pools using Pulse share the same number. I want it to hold steady when a few people tip much more than usual and to move when everyone starts tipping more. Pulse has to figure that out from the trades it sees. <a href="https://pulse-hook.mintlify.site/introduction">Pulse Hook docs</a> · <a href="https://pulse-hook.mintlify.site/math/penalty-curve">Penalty curve</a></p>
 <h2>What I wanted to see on a fork</h2>
