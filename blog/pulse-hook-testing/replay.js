@@ -40,7 +40,7 @@ function mountReplay(replay, { width, height, grid, durations }) {
 
   const framesPerSheet = grid * grid;
   const sheets = new Map();
-  const base = "frames/" + replay.dataset.run;
+  const sheetURL = new URL(poster.src);
   let version = 0;
   let playing = false;
   let timer;
@@ -48,8 +48,13 @@ function mountReplay(replay, { width, height, grid, durations }) {
   function loadSheet(index) {
     if (sheets.has(index)) return sheets.get(index);
     const image = new Image();
-    image.src = base + "-" + index + ".webp";
-    const decoded = image.decode().then(() => image, error => {
+    const url = new URL(sheetURL);
+    url.pathname = url.pathname.replace(/-poster\.webp$/, "-" + index + ".webp");
+    const decoded = new Promise((resolve, reject) => {
+      image.onload = () => resolve(image);
+      image.onerror = reject;
+      image.src = url.href;
+    }).catch(error => {
       if (sheets.get(index) === decoded) sheets.delete(index);
       throw error;
     });
@@ -101,7 +106,8 @@ function mountReplay(replay, { width, height, grid, durations }) {
     } else {
       playing = true;
       button.textContent = "Pause";
-      show(slider.valueAsNumber);
+      const current = slider.valueAsNumber;
+      show(current === durations.length - 1 ? 0 : current);
     }
   });
   slider.addEventListener("input", () => {
