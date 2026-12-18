@@ -18,7 +18,7 @@
   --article-link-hover: #ffd0fd;
   --article-nav-accent: var(--article-accent);
   --article-table-heading: #24212a;
-  --article-related-surface: #1e1e24;
+  --article-related-surface: var(--article-paper);
   --article-related-text: var(--text);
   --article-related-muted: var(--text-dim);
 

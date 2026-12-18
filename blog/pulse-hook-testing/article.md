@@ -36,9 +36,9 @@ Start with the pool fee. Say you press **Fast** in your wallet. You’re happy t
 
 So the first part of the curve is flat. Up to **2.7 times** Pulse’s typical tip, you pay the usual **0.1%** pool fee. Then the extra fee starts small and climbs faster. At **10 times** the typical tip, the extra fee reaches its **10%** limit. That’s **10.1%** in total.
 
-![Original Pulse Hook penalty curve, flat until 2.7× and capped at 10%](penalty-curve.png)
+![Pulse Hook’s extra pool fee, zero through 2.7× the typical tip and capped at 10% from 10×](penalty-curve.png)
 
-*My original curve. Across the bottom, you can see how many times the typical tip you’re offering. Up the side, you can see the extra pool fee. Add the usual 0.1% to get the total.*
+*The curve I started with. Across the bottom, you can see how many times the typical tip you’re offering. Up the side, you can see the extra pool fee. Add the usual 0.1% to get the total.*
 
 Coming up with a typical tip is the awkward part. All the pools using Pulse share the same number. I want it to hold steady when a few people tip much more than usual and to move when everyone starts tipping more. Pulse has to figure that out from the trades it sees. [Pulse Hook docs](https://pulse-hook.mintlify.site/introduction) · [Penalty curve](https://pulse-hook.mintlify.site/math/penalty-curve)
 
