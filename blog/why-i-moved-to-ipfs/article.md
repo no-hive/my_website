@@ -1,6 +1,48 @@
-# Why I Moved 100% of My Writing to a Personal Blog on IPFS
+# How and Why I Completely Moved to a Personal Blog on IPFS
 
-Building a publishing system around content-addressed storage, static pages, and interactive research.
+Independent publishing in the age of AI-generated content, and the architecture of a personal blog on IPFS.
+
+## AI Slop Is Not Disappearing
+
+AI slop is getting harder to notice. And that is a much more interesting problem than AI slop itself.
+
+For the past few years, we have been learning how to recognize AI-generated content. But what we were actually learning was how to recognize bad AI-generated content. As models improve, the distinction becomes increasingly difficult to make.
+
+The internet is not necessarily becoming more human. We are simply becoming less capable of telling the difference.
+
+And I don't think social media platforms have much incentive to solve this problem. As long as content keeps people engaged, does it really matter to an algorithm who or what produced it?
+
+The cost of producing content is approaching zero. The amount of human attention available, however, remains pretty much the same.
+
+## I Don't Want to Play This Game
+
+I am not against AI-generated content. I use AI myself, and I don't think the absence of AI automatically makes someone's work valuable.
+
+But I don't want the way I create things to be determined by the environment in which I publish them.
+
+I don't want to think about how often I should publish, how to structure my writing to maximize engagement, or how to make an algorithm believe that my work deserves attention.
+
+I want to play a different game.
+
+Instead of trying to produce more content, I want to spend more time on every piece of work I publish. I want to experiment with how ideas can be communicated, build interactive experiences around my research, and revisit things I wrote months or even years ago.
+
+**I don't want to compete in the production of content. I want to aim for the top 1% in terms of its quality.**
+
+Whether I ever get there is another question. But I would rather optimize for that.
+
+## Owning the Entire Experience
+
+At some point, I realized that I wanted more than just a place to publish my writing.
+
+I wanted to control how my work is presented, how it can be accessed, what can be integrated into it, and how it evolves over time.
+
+If I write about a smart contract, I want to let the reader interact with its logic. If I publish research, I want to build tools around it. If I discover something new a year later, I want to be able to return to the original article and make it better.
+
+I want every article to be a small independent project rather than another piece of content in someone's feed.
+
+Social media can still be a great distribution channel. But I no longer want it to be the home of my work.
+
+And that is what brought me to IPFS.
 
 ## The architecture
 
