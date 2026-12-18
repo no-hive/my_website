@@ -11,7 +11,7 @@
 .project-desc,.project-cta{font-size:var(--fs-body);line-height:1.5;color:#444;margin:0}
 .project-year{position:absolute;right:var(--space-3);bottom:var(--space-2);margin:0;font-size:var(--fs-body);color:#555;pointer-events:none}
 
-@media(max-width:506px){.project-card{--card-size:var(--card-height)}.project-body{padding:var(--space-3) var(--space-5) var(--space-4) var(--space-3);gap:var(--space-1)}.project-year{right:var(--space-2);bottom:var(--space-1)}}
+@media(max-width:556px){.project-card{--card-size:var(--card-height)}.project-body{padding:var(--space-3) var(--space-5) var(--space-4) var(--space-3);gap:var(--space-1)}.project-year{right:var(--space-2);bottom:var(--space-1)}}
 @media(prefers-reduced-motion:reduce){.project-card{transition:none}}
 
 .project-card:hover :is(.project-name,.project-desc,.project-cta,.project-year),.project-card:focus-visible :is(.project-name,.project-desc,.project-cta,.project-year){color:var(--hover-text,#111)}

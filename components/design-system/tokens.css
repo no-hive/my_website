@@ -1,5 +1,5 @@
 :root{--brand-orange:#ff6900;--brand-warm:#F3E5D5;--space-1:5px;--space-2:8px;--space-3:13px;--space-4:21px;--space-5:34px;--space-6:55px;--space-7:89px;--content-width:576px;--sidebar-width:180px;--sidebar-gap:var(--space-6);--card-height:160px;--card-gap:var(--space-4);--card-corner:21px;--menu-height:42px;--menu-gap:var(--space-2);--avatar-gap:var(--space-2)}
-@media(max-width:506px){:root{--card-height:clamp(132px,40vw,160px);--card-gap:var(--space-3);--card-corner:18px}}
+@media(max-width:556px){:root{--card-height:clamp(132px,40vw,160px);--card-gap:var(--space-3);--card-corner:18px}}
 
 /* The reading column starts one Fibonacci step above the sidebars. */
 :root{--content-top:var(--space-5);--sidebar-top:10vh}

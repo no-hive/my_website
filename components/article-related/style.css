@@ -20,6 +20,6 @@
   margin: 0 0 var(--space-4);
 }
 .related-articles .project-name { overflow-wrap: anywhere; }
-@media (max-width: 506px) {
+@media (max-width: 556px) {
   .related-articles { padding: var(--space-5) var(--space-4) var(--space-6); }
 }
