@@ -1,61 +1,33 @@
 :root { --content-width: 690px; }
-.article-header .article-meta { margin: var(--space-3) 0 0; }
 .article-content h2 { line-height: 1.25; margin-top: var(--space-6); }
 .article-content a { color: #95baff; }
 .article-content table { width: 100%; border-collapse: collapse; font-size: .9em; }
 .article-content th, .article-content td { border-bottom: 1px solid var(--line); padding: 8px 6px; }
 .article-content th:first-child, .article-content td:first-child { text-align: left; }
-.pulse-replay:empty { display: none; }
-.pulse-replay {
-  --plot-fg: #d5d9e4;
-  --plot-grid: #303747;
-  --ordinary: #79a7ff;
-  --lower-tip: #f3bc64;
-  --high-tip: #ff7c93;
-  --base-fee: #c5a0ff;
-  background: #11151d;
-  color: #f3f5fa;
-  border: 1px solid #303747;
-  border-radius: 16px;
-  padding: clamp(10px, 3vw, 20px);
-  margin: 24px 0;
-  font: 14px/1.45 system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
+.pulse-replay { position: relative; margin: 24px 0; }
+.pulse-poster, .pulse-chart { display: block; width: 100%; height: auto; background: #fff; }
+.pulse-chart { position: absolute; inset: 0 auto auto 0; }
+.pulse-chart[hidden], .pulse-error[hidden] { display: none; }
+.pulse-controls { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.pulse-controls button {
+  min-width: 72px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  cursor: pointer;
 }
-.pulse-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px 16px;
-  margin: 0 0 8px;
-  padding: 0;
-  list-style: none;
-  color: var(--plot-fg);
-  font-size: 12px;
+.pulse-controls input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  min-height: 36px;
+  accent-color: #91b8ff;
+  cursor: ew-resize;
 }
-.pulse-legend li { display: inline-flex; align-items: center; gap: 6px; }
-.pulse-key { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--key); }
-.pulse-key.line { height: 2px; width: 14px; border-radius: 0; }
-.pulse-key.diamond { border: 1px solid currentColor; background: transparent; transform: rotate(45deg); border-radius: 0; }
-.pulse-chart { display: block; width: 100%; height: 225px; }
-.pulse-replay[data-run="congestion"] .pulse-chart { height: 320px; }
-.pulse-controls { display: grid; gap: 6px; margin-top: 6px; }
-.pulse-controls > label:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
-.pulse-controls output { font-weight: 650; }
-.pulse-controls input { accent-color: #91b8ff; }
-.pulse-controls input[type="range"] { width: 100%; margin: 0; min-height: 34px; cursor: ew-resize; }
 .pulse-controls :focus-visible { outline: 2px solid #a7c9ff; outline-offset: 3px; }
-.pulse-early { color: var(--plot-fg); font-size: 12px; }
-.pulse-readout {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
-  gap: 10px;
-  margin: 12px 0 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--plot-grid);
-}
-.pulse-readout dt { color: var(--plot-fg); font-size: 11px; }
-.pulse-readout dd { margin: 2px 0 0; font-size: 14px; font-weight: 600; }
-@media (max-width: 420px) {
-  .pulse-replay { margin-inline: -7px; }
-  .pulse-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+.pulse-error { font-size: .875rem; }
