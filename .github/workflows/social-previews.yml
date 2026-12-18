@@ -2,7 +2,7 @@ name: Social previews
 on:
   push:
     branches: [feature/interactive-blog, main]
-    paths: ['**/*.html', 'images/**', 'seo/generate-previews.py', '.github/workflows/social-previews.yml']
+    paths: ['**/*.html', 'images/**', 'seo/generate-previews.py', 'blog/scripts/sync-related.py', '.github/workflows/social-previews.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,6 +15,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install Pillow==11.3.0
+      - run: python blog/scripts/sync-related.py
       - run: python seo/generate-previews.py
       - run: |
           git config user.name "github-actions[bot]"
