@@ -1,6 +1,5 @@
 :root { --content-width: 690px; }
 .article-content h2 { line-height: 1.25; margin-top: var(--space-6); }
-.article-content a { color: #95baff; }
 .article-content table { width: 100%; border-collapse: collapse; font-size: .9em; }
 .article-content th, .article-content td { border-bottom: 1px solid var(--line); padding: 8px 6px; }
 .article-content th:first-child, .article-content td:first-child { text-align: left; }
