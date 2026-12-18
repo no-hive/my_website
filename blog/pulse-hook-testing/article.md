@@ -48,13 +48,20 @@ My earlier tests told me the fee math worked and that swaps went through. The bi
 
 ## What we’ll do
 
-Here’s a small example of what to look for. Start with two ordinary swaps per block. Then one block gets busy, so the blue dot gets bigger. Next comes a single high-tip test swap. Finally, both kinds of swaps come through in the same blocks.
+### Chart legend
+
+- **Axes and cursor.** Time runs from left to right. Dot height is the total pool fee, including the usual 0.1%. The vertical line marks the current block. The counters show the block and how many swaps have appeared so far.
+- **Dot colours.** Blue means an ordinary swap. Red means a high-tip test swap. When there are two high-tip groups, yellow marks the group that tipped less.
+- **Dot size and shape.** A larger dot groups more swaps that paid the same fee in one block. Different groups at the same fee sit side by side. The diamond in the dust test marks the final large swap.
+- **Shaded areas.** These highlight the cold start in the first chart or the blocks where a burst is in progress.
+- **Gas panel.** In the congestion test, the purple line shows Ethereum’s base fee and the blue line shows the median tip on ordinary swaps. Both are in gwei.
+- **Timeline controls.** Press Play or drag the slider. Below the chart, pink markers flag bursts, yellow markers flag changes, and blue markers flag a return to ordinary fees or traffic. Select a marker to jump to that frame.
+
+The picture below uses made-up data to show what these patterns look like. The first three blocks each have two ordinary swaps. Then one busy block groups 16 ordinary swaps into a single large blue dot, one high-tip swap appears on its own, and the final blocks mix both kinds of swaps. The recorded runs begin in the next section.
 
 ![Illustrative timeline with two ordinary swaps per block, one busy block, one high-tip swap, and mixed traffic](timeline-example.png)
 
-*Illustration of how to read the charts.*
-
-Press Play, drag the timeline, or select a coloured marker to jump to a key moment. The counters above the chart show the blocks and swaps so far. Blue is ordinary trading. Red and yellow are high-tip test swaps. The height of each dot shows the total fee the pool charged. A bigger dot means more swaps paid that fee in the same block. If two groups land in the same spot, I put their dots side by side so you can see both colours.
+*Illustrative timeline with made-up swaps.*
 
 I started with three short bursts in one pool, then increased the share of high-tip swaps. After that I looked at what happened when those trades were tiny, and finally when the network’s base fee went up. I left the cold start on the first chart. The other charts start after Pulse has had time to learn.
 
