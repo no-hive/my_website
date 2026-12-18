@@ -53,15 +53,8 @@
 <h2>What I wanted to see on a fork</h2>
 <p>My earlier tests told me the fee math worked and that swaps went through. The bigger question was what happened to the typical tip, and to ordinary traders, when the mix of trades changed. I used AI to help set up a local Ethereum fork in Anvil, starting from a real block. I used a shallow pool and a deep pool for each pair, <strong>USDC/WETH</strong> and <strong>DAI/USDC</strong>. Across all five tests I sent <strong>49,240 swaps</strong>, including the time before and after each burst. Ordinary swaps kept coming the whole time.</p>
 <h2>What we’ll do</h2>
-<h3>Chart legend</h3>
-<ul>
-<li><strong>Axes and cursor.</strong> Time runs from left to right. Dot height is the total pool fee, including the usual 0.1%. The vertical line marks the current block. The counters show the block and how many swaps have appeared so far.</li>
-<li><strong>Dot colours.</strong> Blue means an ordinary swap. Red means a high-tip test swap. When there are two high-tip groups, yellow marks the group that tipped less.</li>
-<li><strong>Dot size and shape.</strong> A larger dot groups more swaps that paid the same fee in one block. Different groups at the same fee sit side by side. The diamond in the dust test marks the final large swap.</li>
-<li><strong>Shaded areas.</strong> These highlight the cold start in the first chart or the blocks where a burst is in progress.</li>
-<li><strong>Gas panel.</strong> In the congestion test, the purple line shows Ethereum’s base fee and the blue line shows the median tip on ordinary swaps. Both are in gwei.</li>
-<li><strong>Timeline controls.</strong> Press Play or drag the slider. Below the chart, pink markers flag bursts, yellow markers flag changes, and blue markers highlight ordinary traffic or a return to it. Select a marker to jump to that frame.</li>
-</ul>
+<p>Read each run from left to right. The height of a dot is the total pool fee, including the usual 0.1%. A bigger dot groups more swaps that paid the same fee in that block. The cursor marks the current block, and the counters show how many swaps have appeared so far.</p>
+<figure class="diagram"><picture><source media="(max-width: 600px)" srcset="chart-legend-mobile.png" width="960" height="1280"><img src="chart-legend.png" alt="Chart legend. Blue dots show ordinary swaps, red dots show high-tip test swaps, and yellow dots show the lower-tip test group. A larger dot groups swaps. An outlined diamond marks the final large swap in the dust test. Shading highlights a cold start or burst. Purple and blue lines in the gas panel show the network base fee and median ordinary tip. Pink, yellow, and blue marks on the timeline flag a burst, a change, and ordinary traffic." width="1800" height="730"></picture></figure>
 <p>This practice replay uses made-up swaps. Watch two ordinary swaps per block turn into one large blue dot for a busy block with 16 swaps. Then a single high-tip swap appears before the flow becomes mixed.</p>
 <p><strong>Try it.</strong> Press Play, pause at the busy block, then drag the slider back. Select the pink marker to jump straight to the single high-tip swap, or the last marker to see ordinary and high-tip swaps together. The recorded runs begin just below.</p>
 <div class="pulse-replay" data-run="tutorial"><img class="pulse-poster" src="frames/tutorial-poster.webp" alt="Illustrative timeline with two ordinary swaps per block, one busy block, one high-tip swap, and mixed traffic" width="1800" height="840" loading="lazy" decoding="async"></div>

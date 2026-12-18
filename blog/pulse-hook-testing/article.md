@@ -48,14 +48,9 @@ My earlier tests told me the fee math worked and that swaps went through. The bi
 
 ## What we’ll do
 
-### Chart legend
+Read each run from left to right. The height of a dot is the total pool fee, including the usual 0.1%. A bigger dot groups more swaps that paid the same fee in that block. The cursor marks the current block, and the counters show how many swaps have appeared so far.
 
-- **Axes and cursor.** Time runs from left to right. Dot height is the total pool fee, including the usual 0.1%. The vertical line marks the current block. The counters show the block and how many swaps have appeared so far.
-- **Dot colours.** Blue means an ordinary swap. Red means a high-tip test swap. When there are two high-tip groups, yellow marks the group that tipped less.
-- **Dot size and shape.** A larger dot groups more swaps that paid the same fee in one block. Different groups at the same fee sit side by side. The diamond in the dust test marks the final large swap.
-- **Shaded areas.** These highlight the cold start in the first chart or the blocks where a burst is in progress.
-- **Gas panel.** In the congestion test, the purple line shows Ethereum’s base fee and the blue line shows the median tip on ordinary swaps. Both are in gwei.
-- **Timeline controls.** Press Play or drag the slider. Below the chart, pink markers flag bursts, yellow markers flag changes, and blue markers highlight ordinary traffic or a return to it. Select a marker to jump to that frame.
+![Chart legend. Blue dots show ordinary swaps, red dots show high-tip test swaps, and yellow dots show the lower-tip test group. A larger dot groups swaps. An outlined diamond marks the final large swap in the dust test. Shading highlights a cold start or burst. Purple and blue lines in the gas panel show the network base fee and median ordinary tip. Pink, yellow, and blue marks on the timeline flag a burst, a change, and ordinary traffic.](chart-legend.png)
 
 This practice replay uses made-up swaps. Watch two ordinary swaps per block turn into one large blue dot for a busy block with 16 swaps. Then a single high-tip swap appears before the flow becomes mixed.
 
