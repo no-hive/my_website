@@ -55,9 +55,13 @@ My earlier tests told me the fee math worked and that swaps went through. The bi
 - **Dot size and shape.** A larger dot groups more swaps that paid the same fee in one block. Different groups at the same fee sit side by side. The diamond in the dust test marks the final large swap.
 - **Shaded areas.** These highlight the cold start in the first chart or the blocks where a burst is in progress.
 - **Gas panel.** In the congestion test, the purple line shows Ethereum’s base fee and the blue line shows the median tip on ordinary swaps. Both are in gwei.
-- **Timeline controls.** Press Play or drag the slider. Below the chart, pink markers flag bursts, yellow markers flag changes, and blue markers flag a return to ordinary fees or traffic. Select a marker to jump to that frame.
+- **Timeline controls.** Press Play or drag the slider. Below the chart, pink markers flag bursts, yellow markers flag changes, and blue markers highlight ordinary traffic or a return to it. Select a marker to jump to that frame.
 
-The picture below uses made-up data to show what these patterns look like. The first three blocks each have two ordinary swaps. Then one busy block groups 16 ordinary swaps into a single large blue dot, one high-tip swap appears on its own, and the final blocks mix both kinds of swaps. The recorded runs begin in the next section.
+This practice replay uses made-up swaps. Watch two ordinary swaps per block turn into one large blue dot for a busy block with 16 swaps. Then a single high-tip swap appears before the flow becomes mixed.
+
+**Try it.** Press Play, pause at the busy block, then drag the slider back. Select the pink marker to jump straight to the single high-tip swap, or the last marker to see ordinary and high-tip swaps together. The recorded runs begin just below.
+
+[Open the practice replay](./#timeline-tutorial)
 
 ![Illustrative timeline with two ordinary swaps per block, one busy block, one high-tip swap, and mixed traffic](timeline-example.png)
 
