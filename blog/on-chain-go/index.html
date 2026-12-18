@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Build-time template only. Escape all substitutions; serialize JSON-LD safely. -->
-<title>no-hive - What If We Built a 100% On-Chain Go Game on Ethereum? (P. 1)</title><meta property="article:published_time" content="2026-10-09"><meta name="description" content="Interactive research companion: Go rules, board indexing, liberties, captures, ko and scoring.">
+<title>no-hive - What If We Built a 100% On-Chain Go Game on Ethereum? (P. 1)</title><meta property="article:published_time" content="2026-10-09"><meta name="description" content="Exploring how to implement the rules of Go entirely in a smart contract, with interactive examples.">
 <link rel="canonical" href="https://no-hive.gwei.limo/blog/on-chain-go/"><meta name="robots" content="noindex,follow">
-<meta property="og:type" content="article"><meta property="og:title" content="no-hive - What If We Built a 100% On-Chain Go Game on Ethereum? (P. 1)"><meta property="og:description" content="Interactive research companion: Go rules, board indexing, liberties, captures, ko and scoring."><meta property="og:url" content="https://no-hive.gwei.limo/blog/on-chain-go/"><meta property="og:image" content="https://no-hive.gwei.limo/images/previews/on-chain-go.png">
+<meta property="og:type" content="article"><meta property="og:title" content="no-hive - What If We Built a 100% On-Chain Go Game on Ethereum? (P. 1)"><meta property="og:description" content="Exploring how to implement the rules of Go entirely in a smart contract, with interactive examples."><meta property="og:url" content="https://no-hive.gwei.limo/blog/on-chain-go/"><meta property="og:image" content="https://no-hive.gwei.limo/images/previews/on-chain-go.png">
 
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="no-hive - What If We Built a 100% On-Chain Go Game on Ethereum? (P. 1)"><meta name="twitter:description" content="Interactive research companion: Go rules, board indexing, liberties, captures, ko and scoring."><meta name="twitter:image" content="https://no-hive.gwei.limo/images/previews/on-chain-go.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"What If We Built a 100% On-Chain Go Game on Ethereum? (P. 1)","description":"Interactive research companion: Go rules, board indexing, liberties, captures, ko and scoring.","author":{"@type":"Person","name":"no-hive"},"mainEntityOfPage":"https://no-hive.gwei.limo/blog/on-chain-go/","inLanguage":"en","datePublished":"2026-10-09"}</script><link rel="license" href="https://no-hive.gwei.limo/license.html"><link rel="license" type="application/rsl+xml" href="https://no-hive.gwei.limo/license.xml"><link rel="alternate" type="text/markdown" href="article.md"><link rel="stylesheet" href="../../components/article-header/style.css"><link rel="stylesheet" href="../../components/content-card/style.css">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="no-hive - What If We Built a 100% On-Chain Go Game on Ethereum? (P. 1)"><meta name="twitter:description" content="Exploring how to implement the rules of Go entirely in a smart contract, with interactive examples."><meta name="twitter:image" content="https://no-hive.gwei.limo/images/previews/on-chain-go.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"What If We Built a 100% On-Chain Go Game on Ethereum? (P. 1)","description":"Exploring how to implement the rules of Go entirely in a smart contract, with interactive examples.","author":{"@type":"Person","name":"no-hive"},"mainEntityOfPage":"https://no-hive.gwei.limo/blog/on-chain-go/","inLanguage":"en","datePublished":"2026-10-09"}</script><link rel="license" href="https://no-hive.gwei.limo/license.html"><link rel="license" type="application/rsl+xml" href="https://no-hive.gwei.limo/license.xml"><link rel="alternate" type="text/markdown" href="article.md"><link rel="stylesheet" href="../../components/article-header/style.css"><link rel="stylesheet" href="../../components/content-card/style.css">
 <link rel="stylesheet" href="../../components/typography/style.css">
 <link rel="stylesheet" href="../../components/design-system/tokens.css">
 <link rel="stylesheet" href="demos.css"><meta property="og:image:width" content="1200">
@@ -21,16 +21,108 @@
 <nav class="article-toc" aria-label="Article contents" hidden><div class="toc-title">On this page</div><ol></ol></nav><main class="article-page"><article>
 <header class="article-header">
   <h1>What If We Built a 100% On-Chain Go Game on Ethereum? (P. 1)</h1>
-  <p class="article-summary">Interactive research companion: Go rules, board indexing, liberties, captures, ko and scoring.</p>
+  <p class="article-summary">Exploring how to implement the rules of Go entirely in a smart contract, with interactive examples.</p>
 </header>
-<div class="article-content"><p><strong>Interactive companion — migration draft.</strong> <a href="https://coinsbench.com/what-if-we-built-a-100-on-chain-go-game-on-ethereum-p-1-3aeb21ecc3dd">Read the original article on CoinsBench.</a> The blocks below are local educational simulations, not Solidity execution or measured gas results.</p><h2>The rules to understand</h2><p>A Go implementation must account for legal placement, connected groups, distinct liberties, capture, suicide, repetition and the end of play. The original research considers a 19 × 19 board and a provisional stone-count scoring rule.</p>
-<h2>Board and turns</h2><p>The original proposal computes neighboring point indices arithmetically rather than looking them up in storage. Select an intersection to inspect its index, row, column and valid neighbors.</p><div class="go-demo" data-go-demo="neighbors"><h3>Explore neighbors</h3><p>Click any point on the 19 × 19 board.</p></div>
-<h2>Groups and liberties</h2><p>A group is a connected set of same-color stones. Its liberties are unique adjacent empty intersections, not a sum that counts shared points twice.</p><div class="go-demo" data-go-demo="merge"><h3>Merge groups</h3><p>Blue points show unique liberties. Select C3 or use the button.</p></div>
-<h2>Captures and suicide</h2><p>A move can connect friendly groups and remove an opposing group in the same operation. The resulting board must be checked for liberties after captures.</p><div class="go-demo" data-go-demo="capture"><h3>Capture and merge</h3><p>Play the connecting move at C3.</p></div>
-<h2>Gas Efficiency of the move</h2><p>The article proposes simulating a move with eth_call before submitting a transaction, while keeping the contract responsible for validating the actual transaction. The demos here do not measure gas.</p>
-<h2>Ko</h2><p>The simple-ko rule compares the candidate board with the position immediately before the opponent's last action.</p><div class="go-demo" data-go-demo="ko"><h3>Simple ko</h3><p>Capture, then try the immediate recapture.</p></div>
-<h2>Passing and scoring</h2><p>The research distinguishes provisional stone counting from area scoring. Compare the two totals on a small sample board.</p><div class="go-demo" data-go-demo="score"><h3>Scoring sandbox</h3><p>Play or pass. Compare stone count with area scoring; no komi.</p></div>
-<h2>What’s next</h2><p>The next stage of the research is a complete Solidity implementation and measured gas benchmarks.</p></div><footer class="article-footer">By no-hive. <a href="https://no-hive.gwei.limo/license.html">Reuse with attribution</a> · <a href="https://no-hive.gwei.limo/blog/on-chain-go/article.md">Markdown version</a></footer></article></main>
+<div class="article-content">
+<p>I want to build a Go game whose state and rules live entirely in a smart contract on Ethereum. Every move, capture, and final score should be checked by the contract itself.</p>
+<p>The idea comes from a frustration with how often blockchain applications move their actual computation elsewhere. Ethereum IS a world computer. Is it really so hard just to build the systems on-chain? I wanted to find out.</p>
+<p>Go looks inviting at first. However, the scale of computation makes it a great example of a complex system with variable gas consumption. So what exactly are the rules of Go that we’ll need to implement on-chain?</p>
+<h2>The rules to understand</h2>
+<p>Board and turns. Go is played on the intersections of a grid. The standard board is 19 × 19. Black and White alternate turns, with Black moving first. A player can place a stone on an empty point or pass.</p>
+<p>Groups and liberties. Stones of the same color connected horizontally or vertically form a group. Diagonal contact does not count. A liberty is an empty point horizontally or vertically adjacent to a stone in the group. Each point counts once, even if it touches several stones in the group.</p>
+<p>Captures and suicide. When a move removes an opposing group’s last liberty, its stones are removed from the board. In my version, the moving player’s resulting group must have at least one liberty after any captures. Otherwise, the move is suicide and is rejected.</p>
+<p>Ko. A move cannot restore the board position that existed immediately before the opponent’s last action. This prevents immediate capture and recapture from cycling between two positions. Some rulesets impose stricter repetition rules, but I will use this rule because it is the one I am used to.</p>
+<p>Passing and scoring. Two consecutive passes end play. Area scoring counts a player’s stones and controlled empty points. My on-chain version counts only stones, which changes the game’s objective.</p>
+<h2>Board and turns</h2>
+<p>The contract needs to track whose turn it is and reject placements on occupied points. To evaluate a placement, it also needs to identify the point’s neighbors. That was the first challenge I tackled.</p>
+<p>My first idea was a hardcoded table listing every point’s neighbors. I expected embedding the table in contract code instead of keeping it in persistent storage to save gas.</p>
+<p>But the table would still need a lookup mechanism, and I could not declare it as the immutable array I initially imagined: Solidity supports immutable value types, but not arrays.</p>
+<p>Eventually, I realized that arithmetic offered a simpler approach. Number the points from 0 to 360, row by row. For an index i, its row is i / 19 using integer division, and its column is i % 19. A point has up to four neighbors, depending on whether it is in the interior, on an edge, or at a corner.</p>
+<pre><code>// Solidity Code
+uint16 constant SIZE = 19;
+uint16 constant POINTS = SIZE * SIZE;
+function neighbors(uint16 index)
+ internal pure
+ returns (uint16[4] memory n, uint8 count)
+{
+ require(index &lt; POINTS, &quot;Outside board&quot;);
+ uint16 row = index / SIZE;
+ uint16 col = index % SIZE;
+if (col &gt; 0) n[count++] = index - 1;
+ if (col + 1 &lt; SIZE) n[count++] = index + 1;
+ if (row &gt; 0) n[count++] = index - SIZE;
+ if (row + 1 &lt; SIZE) n[count++] = index + SIZE;
+}</code></pre>
+<p>The column checks prevent the last point in one row from becoming a neighbor of the first point in the next. The row checks handle the top and bottom. The initial check rejects an index outside the board entirely.</p>
+<p>An interior point has 4 neighbors, an edge point 3, and a corner 2. Blue circles mark neighboring points.</p>
+<section class="go-demo" data-go-demo="neighbors" aria-label="Explore neighbors"><div class="go-demo-label">INTERACTIVE EXAMPLE</div><h3>Explore neighbors</h3><p>Select any intersection to see its index and neighbors.</p><noscript>Enable JavaScript to explore this example.</noscript></section>
+<p>This method requires no storage reads for neighbor discovery. I would still benchmark it against a concrete alternative before claiming a gas saving. For now, its appeal is that it is small, easy to check, and independent of a generated table.</p>
+<h2>Groups and liberties</h2>
+<p>The board needs to answer two different questions: what color occupies this point, and which group does its stone belong to?</p>
+<p>A group also needs a way to enumerate its stones. When it is captured, the contract must clear every member from the board. A cached liberty count alone cannot tell it which points to remove.</p>
+<p>The starting model I am considering keeps a color at each board point, a mapping from occupied points to group IDs, and a member list for each group. Group ID zero can be reserved for empty points.</p>
+<pre><code>// Solidity Code
+enum Color { Empty, Black, White }
+struct Group {
+ Color color;
+ uint16[] stones;
+ uint256 libertiesLow;
+ uint256 libertiesHigh;
+}
+Color[361] board;
+mapping(uint16 =&gt; uint16) groupOf;
+mapping(uint16 =&gt; Group) groups;</code></pre>
+<p>The two liberty fields describe one candidate representation: a bitmap. Each board point gets one bit. A set bit means that point is a liberty of the group.</p>
+<p>This would let the contract remove a played point from a liberty set and combine two sets with bitwise operations. It also makes the essential distinction visible: liberties are a set of board points, not a sum of local empty neighbors.</p>
+<p>Suppose two black groups each have six liberties. They share two of those points. Together they have ten distinct liberties, not twelve. If Black joins them by playing on one shared point, that point stops being a liberty. Any newly adjacent empty points must then be added.</p>
+<p>Groups A and B share C3 and C4 as liberties. After C3 connects them, C4 counts once and C2 becomes a liberty. Blue circles on the right mark all 10 liberties; green marks the new stone.</p>
+<section class="go-demo" data-go-demo="merge" aria-label="Groups and liberties"><div class="go-demo-label">INTERACTIVE EXAMPLE</div><h3>Groups and liberties</h3><p>Play C3 to connect the groups. Blue points mark distinct liberties.</p><noscript>Enable JavaScript to explore this example.</noscript></section>
+<p>A bitmap is a proposal to test, not a settled optimization. It adds stored data that must remain consistent with the board. An alternative is to discover a group’s stones and liberties by traversal when needed, reducing persistent bookkeeping at the cost of repeated reads.</p>
+<p>Even with bitmaps, merging groups has a separate cost. With the direct groupOf mapping above, stones from the absorbed group need their group IDs updated. One candidate is to absorb the smaller member list into the larger one. The one thing to know here is that this merging is not constant-cost.</p>
+<h2>Captures and suicide</h2>
+<p>Consider Black playing at C3 in the position below. The black stones at B3 and B4 form group A. Those at D3 and D4 form group B. White’s stone at C4 has one remaining liberty, C3, because its other neighbors are black.</p>
+<p>Playing C3 connects groups A and B and captures White at C4. The cleared point becomes a liberty of the merged group and of the separate black stone at C5.</p>
+<section class="go-demo" data-go-demo="capture" aria-label="Capture and merge"><div class="go-demo-label">INTERACTIVE EXAMPLE</div><h3>Capture and merge</h3><p>Play C3 to capture White and join the black groups.</p><noscript>Enable JavaScript to explore this example.</noscript></section>
+<p>This one move joins A and B and captures White’s stone. The processing order matters.</p>
+<p>First, check the basic conditions: the game is active, it is Black’s turn, C3 is inside the board, and the point is empty.</p>
+<p>Next, inspect the neighboring points and collect distinct friendly and enemy group IDs. Distinct matters here. If the new stone touches two stones from the same enemy group, playing C3 removes one liberty from that group, not two.</p>
+<p>Then evaluate the captures. White’s group loses C3, its last liberty, so C4 becomes empty. That newly empty point becomes a liberty of the black groups beside it, including the separate black stone at C5.</p>
+<p>The friendly groups join through the new stone. Their combined liberty set excludes C3 and includes the newly emptied C4, as well as C2 below the new stone. Shared liberties count once. In this example, the resulting group has ten liberties.</p>
+<p>Now check the resulting friendly group for suicide. Looking only for an empty neighbor of the new stone would be insufficient: a stone can connect to a friendly group whose liberties are elsewhere. Captures must be reflected in this check too.</p>
+<p>Finally, check repetition. Capturing an enemy does not automatically make a move legal; an immediate recapture can still violate ko. Once every check passes, the contract commits the new state, resets the pass counter, and switches turns.</p>
+<h2>Gas Efficiency of the move</h2>
+<p>It is also useful to validate a proposed move before submitting it. The contract can revert a transaction if any rule is violated. This rolls back state changes, but the gas already consumed still has to be paid for.</p>
+<p>Before asking the player to sign a transaction, the client can simulate the move with eth_call, setting the from field to the player’s address. The node executes the call without creating a blockchain transaction. This lets the interface warn the player if the move would be rejected.</p>
+<p>The simulation uses a snapshot of the chain’s state. That state may change before the transaction is included, so the contract must run all checks again during execution. This improves the user experience while leaving the contract fully responsible for enforcing the rules.</p>
+<h2>Ko</h2>
+<p>Simple ko prevents a move from restoring the board position that existed immediately before the opponent’s last action. Imagine a position P becoming Q when Black captures one stone. White cannot immediately recapture and return to P.</p>
+<p>The hash comparison therefore needs P. Saving only Q after Black’s move would compare White’s candidate against the wrong position.</p>
+<section class="go-demo" data-go-demo="ko" aria-label="The ko rule"><div class="go-demo-label">INTERACTIVE EXAMPLE</div><h3>The ko rule</h3><p>Capture with Black, then try an immediate recapture with White.</p><noscript>Enable JavaScript to explore this example.</noscript></section>
+<p>One way to express the required update is this schematic helper:</p>
+<pre><code>// Solidity Code
+bytes32 public previousPositionHash;
+function checkKoAndAdvance(
+ bytes32 beforeHash,
+ bytes32 afterHash
+) internal {
+ require(afterHash != previousPositionHash, &quot;Ko&quot;);
+ previousPositionHash = beforeHash;
+}</code></pre>
+<p>Here, beforeHash represents the board before the current move, and afterHash represents the candidate board after placement and captures. Both must be computed from the contract’s board data using the same encoding. They are not hashes a player is allowed to supply as proof. At game creation, the stored hash should be initialized to the starting board’s hash.</p>
+<p>Passes need corresponding handling: a pass does not change the board, but it advances which prior position matters. For this simple-ko design, it should update previousPositionHash to the current board hash without applying the placement comparison.</p>
+<p>This handles immediate repetition only. Positional superko prohibits restoring any earlier board coloring, which requires a way to check a longer history. Tromp-Taylor, for example, uses positional superko.</p>
+<p>Keeping one historical hash is compact. Computing a hash from the entire board still requires reading and encoding that board. I need to measure that cost rather than describe the whole mechanism as cheap because its stored history fits in one slot.</p>
+<h2>Passing and scoring</h2>
+<p>For the prototype, two consecutive passes end play. A successful stone placement resets the pass counter. Once the game has ended, further moves and passes must be rejected.</p>
+<p>The difficult part is deciding what position gets scored and what scoring means. Different rulesets handle territory, dead stones, and disputes differently. Ending play and scoring need to be designed together.</p>
+<p>My initial scoring shortcut was to count the black and white stones still on the board. That is useful while testing placement and capture mechanics, but it changes the objective of the game. Players are rewarded for filling empty space they already control, as long as their groups retain liberties.</p>
+<p>It should be labeled provisional stone-count scoring. It is not Tromp-Taylor scoring: those rules count occupied points plus empty points that reach only one color.</p>
+<p>Area scoring looks like a reasonable next candidate to investigate. The contract could traverse each connected empty region and inspect the colors along its boundary. A region touching only Black contributes to Black’s score; one touching only White contributes to White’s. A region touching both, or neither, contributes to neither.</p>
+<p>That still leaves choices about the treatment of dead stones and the selected repetition rule. Komi, the compensation for Black moving first, also needs to be specified. I want the final ruleset to be internally consistent before calling the game complete.</p>
+<section class="go-demo" data-go-demo="score" aria-label="Compare scoring"><div class="go-demo-label">INTERACTIVE EXAMPLE</div><h3>Compare scoring</h3><p>Play or pass to compare stone count and area scoring. No komi is applied.</p><noscript>Enable JavaScript to explore this example.</noscript></section>
+<h2>What’s next</h2>
+<p>I’m moving on to the second part of this article and experiment. I will turn this design into a complete Solidity contract. Once the contract is working, the main question will be gas efficiency. Gas measurements will show whether the on-chain version is practical to play.</p>
+</div><footer class="article-footer">By no-hive. <a href="https://no-hive.gwei.limo/license.html">Reuse with attribution</a> · <a href="https://no-hive.gwei.limo/blog/on-chain-go/article.md">Markdown version</a></footer></article></main>
 <!-- related-articles:start -->
 <footer class="related-articles" aria-labelledby="related-articles-title">
   <div class="related-articles-inner">
