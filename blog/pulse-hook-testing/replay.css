@@ -2,6 +2,10 @@
 .article-content table { width: 100%; border-collapse: collapse; font-size: .9em; }
 .article-content th, .article-content td { border-bottom: 1px solid var(--line); padding: 8px 6px; }
 .article-content th:first-child, .article-content td:first-child { text-align: left; }
+.pulse-curve, .pulse-replay {
+  width: clamp(100%, calc(50vw + 50% - var(--space-5)), 150%);
+}
+.pulse-curve img { display: block; width: 100%; height: auto; }
 .pulse-replay { position: relative; margin: 24px 0; }
 .pulse-poster, .pulse-chart { display: block; width: 100%; height: auto; }
 .pulse-chart { position: absolute; inset: 0 auto auto 0; }
