@@ -5,7 +5,7 @@ document.querySelectorAll(".pulse-replay[data-run]").forEach(replay => {
   mountReplay(replay, replays[replay.dataset.run]);
 });
 
-function mountReplay(replay, { width, height, grid, durations }) {
+function mountReplay(replay, { width, height, grid, durations, events = [] }) {
   const poster = replay.querySelector("img");
   const canvas = document.createElement("canvas");
   canvas.className = "pulse-chart";
@@ -21,6 +21,7 @@ function mountReplay(replay, { width, height, grid, durations }) {
   controls.className = "pulse-controls";
   const button = document.createElement("button");
   button.type = "button";
+  button.className = "pulse-play";
   button.textContent = "Play";
   const slider = document.createElement("input");
   slider.id = "timeline-" + replay.dataset.run;
@@ -35,7 +36,33 @@ function mountReplay(replay, { width, height, grid, durations }) {
   error.className = "pulse-error";
   error.setAttribute("role", "status");
   error.hidden = true;
-  controls.append(button, slider);
+  const timelineControls = document.createElement("div");
+  timelineControls.className = "pulse-timeline";
+  const milestones = new Map();
+  if (events.length) {
+    const markers = document.createElement("div");
+    markers.className = "pulse-milestones";
+    markers.setAttribute("role", "group");
+    markers.setAttribute("aria-label", "Key moments");
+    for (const event of events) {
+      const marker = document.createElement("button");
+      marker.type = "button";
+      marker.className = "pulse-milestone";
+      marker.dataset.kind = event.kind;
+      marker.style.left = (event.frame / (durations.length - 1) * 100) + "%";
+      marker.title = event.label;
+      marker.setAttribute("aria-label", "Jump to " + event.label);
+      marker.addEventListener("click", () => {
+        pause();
+        show(event.frame);
+      });
+      markers.append(marker);
+      milestones.set(event.frame, marker);
+    }
+    timelineControls.append(markers);
+  }
+  timelineControls.append(slider);
+  controls.append(button, timelineControls);
   replay.append(controls, error);
 
   const framesPerSheet = grid * grid;
@@ -72,7 +99,13 @@ function mountReplay(replay, { width, height, grid, durations }) {
   async function show(index) {
     const currentVersion = ++version;
     slider.value = index;
-    slider.setAttribute("aria-valuetext", "Frame " + (index + 1) + " of " + durations.length);
+    const current = milestones.get(index);
+    const frameDescription = "Frame " + (index + 1) + " of " + durations.length;
+    slider.setAttribute("aria-valuetext", current ? current.title + ", " + frameDescription : frameDescription);
+    for (const marker of milestones.values()) {
+      if (marker === current) marker.setAttribute("aria-current", "step");
+      else marker.removeAttribute("aria-current");
+    }
     error.hidden = true;
     const sheetIndex = Math.floor(index / framesPerSheet);
 

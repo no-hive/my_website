@@ -46,7 +46,7 @@ Coming up with a typical tip is the awkward part. All the pools using Pulse shar
 
 My earlier tests told me the fee math worked and that swaps went through. The bigger question was what happened to the typical tip, and to ordinary traders, when the mix of trades changed. I used AI to help set up a local Ethereum fork in Anvil, starting from a real block. I used a shallow pool and a deep pool for each pair, **USDC/WETH** and **DAI/USDC**. Across all five tests I sent **49,240 swaps**, including the time before and after each burst. Ordinary swaps kept coming the whole time.
 
-Press Play or drag the timeline under any chart to inspect the run. The counters above the chart show the blocks and swaps so far. Blue is ordinary trading. Red and yellow are high-tip test swaps. The height of each dot shows the total fee the pool charged. A bigger dot means more swaps paid that fee in the same block. If two groups land in the same spot, I put their dots side by side so you can see both colours.
+Press Play, drag the timeline, or select a coloured marker to jump to a key moment. The counters above the chart show the blocks and swaps so far. Blue is ordinary trading. Red and yellow are high-tip test swaps. The height of each dot shows the total fee the pool charged. A bigger dot means more swaps paid that fee in the same block. If two groups land in the same spot, I put their dots side by side so you can see both colours.
 
 I started with three short bursts in one pool, then increased the share of high-tip swaps. After that I looked at what happened when those trades were tiny, and finally when the network’s base fee went up. I left the cold start on the first chart. The other charts start after Pulse has had time to learn.
 
@@ -96,7 +96,7 @@ I ran it again with regular-sized test swaps. I kept the starting block, tips, a
 
 [Explore the interactive chart](./#timeline-congestion)
 
-So far I’d changed the trades. This time I kept the high-tip swaps coming and changed the base fee directly in the test to see what a busier network would do to the pool fee. The top chart still shows the pool fee. Below it, the purple line is the base fee. It rises quickly, stays high for a while, then comes back down. The blue line shows the median tip on ordinary swaps. At each of the three changes, the moving line pauses for a second and a label points to the base fee for that block.
+So far I’d changed the trades. This time I kept the high-tip swaps coming and changed the base fee directly in the test to see what a busier network would do to the pool fee. The top chart still shows the pool fee. Below it, the purple line is the base fee. It rises quickly, stays high for a while, then comes back down. The blue line shows the median tip on ordinary swaps. At each of the three changes, the moving line pauses for nearly three seconds and a label points to the base fee for that block.
 
 If you were one of the blue dots, your gas bill went up even though you were still tipping about the same. All **5,376** ordinary swaps shown on the chart went through at **0.1%**, and the high-tip swaps shown still paid an extra pool fee.
 
