@@ -6,22 +6,26 @@
 <meta property="og:type" content="article"><meta property="og:title" content="no-hive - I Roasted My Own Uniswap Anti-MEV Hook"><meta property="og:description" content="Scrub through five recorded Pulse Hook stress tests and inspect swap fees block by block."><meta property="og:url" content="https://no-hive.gwei.limo/blog/pulse-hook-testing/"><meta property="og:image" content="https://no-hive.gwei.limo/images/previews/pulse-hook-testing.png">
 
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="no-hive - I Roasted My Own Uniswap Anti-MEV Hook"><meta name="twitter:description" content="Scrub through five recorded Pulse Hook stress tests and inspect swap fees block by block."><meta name="twitter:image" content="https://no-hive.gwei.limo/images/previews/pulse-hook-testing.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"I Roasted My Own Uniswap Anti-MEV Hook","description":"Scrub through five recorded Pulse Hook stress tests and inspect swap fees block by block.","author":{"@type":"Person","name":"no-hive"},"mainEntityOfPage":"https://no-hive.gwei.limo/blog/pulse-hook-testing/","inLanguage":"en"}</script><link rel="license" href="https://no-hive.gwei.limo/license.html"><link rel="license" type="application/rsl+xml" href="https://no-hive.gwei.limo/license.xml"><link rel="alternate" type="text/markdown" href="article.md"><link rel="stylesheet" href="../../components/article-header/style.css"><link rel="stylesheet" href="../../components/content-card/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"I Roasted My Own Uniswap Anti-MEV Hook","description":"Scrub through five recorded Pulse Hook stress tests and inspect swap fees block by block.","author":{"@type":"Person","name":"no-hive"},"mainEntityOfPage":"https://no-hive.gwei.limo/blog/pulse-hook-testing/","inLanguage":"en"}</script><link rel="license" href="https://no-hive.gwei.limo/license.html"><link rel="license" type="application/rsl+xml" href="https://no-hive.gwei.limo/license.xml"><link rel="alternate" type="text/markdown" href="article.md"><link rel="stylesheet" href="../../components/article-header/style.css?v=themes"><link rel="stylesheet" href="../../components/content-card/style.css">
 <link rel="stylesheet" href="../../components/typography/style.css">
 <link rel="stylesheet" href="../../components/design-system/tokens.css">
-<link rel="stylesheet" href="replay.css?v=compact">
+<link rel="stylesheet" href="replay.css?v=pulse">
 <script src="replay.js?v=compact" defer></script>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<link rel="stylesheet" href="../../components/article-related/style.css">
-</head><body>
+<link rel="stylesheet" href="../../components/article-related/style.css?v=themes">
+<meta name="theme-color" content="#141416">
+<link rel="stylesheet" href="theme.css?v=pulse">
+</head><body data-article-theme="pulse">
 <div class="article-topbar">
   <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="../">&lt; Blog</a></nav>
   <div class="article-meta"><a rel="author" href="../../">no-hive</a><span aria-hidden="true">·</span><span class="article-status">Draft</span></div>
 </div>
 <nav class="article-toc" aria-label="Article contents" hidden><div class="toc-title">On this page</div><ol></ol></nav><main class="article-page"><article>
 <header class="article-header">
+  <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="../">&lt; Blog</a></nav>
+  <div class="article-meta"><a rel="author" href="../../">no-hive</a><span aria-hidden="true">·</span><span class="article-status">Draft</span></div>
   <h1>I Roasted My Own Uniswap Anti-MEV Hook</h1>
   <p class="article-summary">And it held up better than I expected in the stress test.</p>
 </header>
@@ -44,7 +48,7 @@
 <h2>The curve I started with</h2>
 <p>Start with the pool fee. Say you press <strong>Fast</strong> in your wallet. You’re happy to tip more because you want the swap to go through sooner. I wanted to give you some room to do that.</p>
 <p>So the first part of the curve is flat. Up to <strong>2.7 times</strong> Pulse’s typical tip, you pay the usual <strong>0.1%</strong> pool fee. Then the extra fee starts small and climbs faster. At <strong>10 times</strong> the typical tip, the extra fee reaches its <strong>10%</strong> limit. That’s <strong>10.1%</strong> in total.</p>
-<p><img src="penalty-curve.png" alt="Original Pulse Hook penalty curve, flat until 2.7× and capped at 10%" /></p>
+<p><img src="penalty-curve.png?v=pulse" alt="Original Pulse Hook penalty curve, flat until 2.7× and capped at 10%" /></p>
 <p><em>My original curve. Across the bottom, you can see how many times the typical tip you’re offering. Up the side, you can see the extra pool fee. Add the usual 0.1% to get the total.</em></p>
 <p>Coming up with a typical tip is the awkward part. All the pools using Pulse share the same number. I want it to hold steady when a few people tip much more than usual and to move when everyone starts tipping more. Pulse has to figure that out from the trades it sees. <a href="https://pulse-hook.mintlify.site/introduction">Pulse Hook docs</a> · <a href="https://pulse-hook.mintlify.site/math/penalty-curve">Penalty curve</a></p>
 <h2>What I wanted to see on a fork</h2>
@@ -52,28 +56,28 @@
 <p>Press Play or drag the timeline under any chart to inspect the run. The counters above the chart show the blocks and swaps so far. Blue is ordinary trading. Red and yellow are high-tip test swaps. The height of each dot shows the total fee the pool charged. A bigger dot means more swaps paid that fee in the same block. If two groups land in the same spot, I put their dots side by side so you can see both colours.</p>
 <p>I started with three short bursts in one pool, then increased the share of high-tip swaps. After that I looked at what happened when those trades were tiny, and finally when the network’s base fee went up. I left the cold start on the first chart. The other charts start after Pulse has had time to learn.</p>
 <h2>1. Three bursts in one pool</h2>
-<div class="pulse-replay" data-run="targeted"><img class="pulse-poster" src="frames/targeted-poster.webp?v=compact" alt="Targeted high-tip bursts in shallow USDC/WETH, including the cold start" width="900" height="570" loading="lazy" decoding="async"></div>
+<div class="pulse-replay" data-run="targeted"><img class="pulse-poster" src="frames/targeted-poster.webp?v=pulse" alt="Targeted high-tip bursts in shallow USDC/WETH, including the cold start" width="900" height="570" loading="lazy" decoding="async"></div>
 <p>The three bursts were the plan. The first thing I saw was the blue dots on the left. Pulse starts with no tip history. To run on its own, it has to learn what a typical tip looks like from the trades coming in.</p>
 <p>Before Pulse has a typical tip, the pool charges <strong>0.1%</strong>. Then Pulse gets its first reading, and that number is tiny. Even a perfectly ordinary tip looks huge next to it. In this run, <strong>436 ordinary swaps</strong> paid an extra fee while the hook was learning. Some paid <strong>10.1%</strong> in total. That’s why the blue dots jump before any of the high-tip swaps show up.</p>
 <p>I’m fine with Pulse having to learn from scratch. I’d give it more time to learn before letting those early readings set the fee.</p>
 <p>Once Pulse had a history to work with, I added three short bursts in the shallow USDC/WETH pool. All <strong>24</strong> high-tip swaps paid an extra fee. Pulse skipped all 24 tips when it worked out its typical tip, and ordinary swaps stayed at <strong>0.1%</strong>.</p>
 <h2>2. What if high-tip swaps are about a quarter of the traffic?</h2>
-<div class="pulse-replay" data-run="mass_fixed"><img class="pulse-poster" src="frames/mass_fixed-poster.webp?v=compact" alt="Mass burst with about 27% high-tip traffic" width="900" height="570" loading="lazy" decoding="async"></div>
+<div class="pulse-replay" data-run="mass_fixed"><img class="pulse-poster" src="frames/mass_fixed-poster.webp?v=pulse" alt="Mass burst with about 27% high-tip traffic" width="900" height="570" loading="lazy" decoding="async"></div>
 <p>Three short bursts were a start. I also wanted to see what happened when high-tip swaps made up a sizeable share of the traffic. At the top of this chart, yellow and red sit along the same line. The yellow group tipped less, and both groups still paid the maximum pool fee.</p>
 <p>High-tip swaps made up <strong>27.3%</strong> of the trades during the burst. All <strong>576</strong> paid <strong>10.1%</strong>. The <strong>1,536</strong> ordinary trades all went through at <strong>0.1%</strong>. Once the pool fee hits its limit, a bigger tip only adds to your gas bill.</p>
 <h2>3. What if they just keep coming?</h2>
-<div class="pulse-replay" data-run="mass"><img class="pulse-poster" src="frames/mass-poster.webp?v=compact" alt="Sustained high-tip traffic across all four pools" width="900" height="570" loading="lazy" decoding="async"></div>
+<div class="pulse-replay" data-run="mass"><img class="pulse-poster" src="frames/mass-poster.webp?v=pulse" alt="Sustained high-tip traffic across all four pools" width="900" height="570" loading="lazy" decoding="async"></div>
 <p>In the heavier run, high-tip swaps made up <strong>75%</strong> of trades during the burst. Now look at the red dots down near the blue line. Pulse’s typical tip rose, so some big tips started to look ordinary. <strong>101 out of 4,608</strong> high-tip swaps paid the usual <strong>0.1%</strong>. Ordinary trades kept going through at that fee.</p>
 <p>Those two runs started at different blocks and used different tips, so there’s only so much I can put down to the share of high-tip trades. I set up the next comparison to change just one thing.</p>
 <h2>4. What if the swaps are dust?</h2>
-<div class="pulse-replay" data-run="mass_dust"><img class="pulse-poster" src="frames/mass_dust-poster.webp?v=compact" alt="Dust swaps at both tip levels, with a diamond marking the one large test swap" width="900" height="570" loading="lazy" decoding="async"></div>
+<div class="pulse-replay" data-run="mass_dust"><img class="pulse-poster" src="frames/mass_dust-poster.webp?v=pulse" alt="Dust swaps at both tip levels, with a diamond marking the one large test swap" width="900" height="570" loading="lazy" decoding="async"></div>
 <p>This time the question was whether the size of a trade mattered. A tiny swap can come with a huge tip. I wanted Pulse to leave that tip out when it learns what’s normal. The hard part was telling how much a trade mattered using the price the pool already had. This was where my on-chain rule made the design interesting.</p>
 <p>So Pulse looks at where the price is now and where it was the last time a tip counted. The number of ticks between them tells it how far the price moved.</p>
 <p>Small price changes can add up over several trades. How far the price needs to move depends on how much is available to trade at the current price. Once the price has moved far enough, the tip counts once, however big the trade was.</p>
 <p>High-tip test swaps made up <strong>75%</strong> of the burst again. <strong>4,607</strong> were tiny. The price stayed on the same tick through each of those swaps, and Pulse skipped all their tips. The diamond marks the one large swap. It moved the price far enough for its tip to count once. All <strong>1,536</strong> ordinary swaps went through at <strong>0.1%</strong>.</p>
 <p>I ran it again with regular-sized test swaps. I kept the starting block, tips, and order the same, and all four pools could feed tips into Pulse in both runs. At the end, Pulse’s typical tip was <strong>21.37 gwei</strong> with regular-sized swaps and <strong>1.01 gwei</strong> with tiny ones. The price check decides which tips Pulse learns from. The tiny trades still paid a pool fee.</p>
 <h2>5. Keep the pressure on while base fee jumps</h2>
-<div class="pulse-replay" data-run="congestion"><img class="pulse-poster" src="frames/congestion-poster.webp?v=compact" alt="Continuous high-tip traffic above the base fee ramp, plateau and decline" width="900" height="660" loading="lazy" decoding="async"></div>
+<div class="pulse-replay" data-run="congestion"><img class="pulse-poster" src="frames/congestion-poster.webp?v=pulse" alt="Continuous high-tip traffic above the base fee ramp, plateau and decline" width="900" height="660" loading="lazy" decoding="async"></div>
 <p>So far I’d changed the trades. This time I kept the high-tip swaps coming and changed the base fee directly in the test to see what a busier network would do to the pool fee. The top chart still shows the pool fee. Below it, the purple line is the base fee. It rises quickly, stays high for a while, then comes back down. The blue line shows the median tip on ordinary swaps. At each of the three changes, the moving line pauses for a second and a label points to the base fee for that block.</p>
 <p>If you were one of the blue dots, your gas bill went up even though you were still tipping about the same. All <strong>5,376</strong> ordinary swaps shown on the chart went through at <strong>0.1%</strong>, and the high-tip swaps shown still paid an extra pool fee.</p>
 <p>I ran the same swaps again with a fixed base fee. I matched each of the <strong>10,752 swaps</strong> with its counterpart in the other run, including the blocks before the chart starts. Every pool fee matched, the same trades went through, and Pulse’s typical tip followed the same path. Pulse uses the tips to set the pool fee, and those stayed the same in both runs. A network-wide rise in tips is still an open test.</p>
