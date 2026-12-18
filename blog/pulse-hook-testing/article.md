@@ -96,7 +96,7 @@ I ran it again with regular-sized test swaps. I kept the starting block, tips, a
 
 [Explore the interactive chart](./#timeline-congestion)
 
-So far I’d changed the trades. This time I kept the high-tip swaps coming and changed the base fee directly in the test to see what a busier network would do to the pool fee. The top chart still shows the pool fee. Below it, the purple line is the base fee. It rises quickly, stays high for a while, then comes back down. The blue line shows the median tip on ordinary swaps. At each of the three changes, the moving line pauses for nearly three seconds and a label points to the base fee for that block.
+So far I’d changed the trades. This time I kept the high-tip swaps coming and changed the base fee directly in the test to see what a busier network would do to the pool fee. The top chart still shows the pool fee. Below it, the purple line is the base fee. It rises quickly, stays high for a while, then comes back down. The blue line shows the median tip on ordinary swaps. At each of the three changes, the moving line pauses for 1.5 seconds and a label points to the base fee for that block.
 
 If you were one of the blue dots, your gas bill went up even though you were still tipping about the same. All **5,376** ordinary swaps shown on the chart went through at **0.1%**, and the high-tip swaps shown still paid an extra pool fee.
 
