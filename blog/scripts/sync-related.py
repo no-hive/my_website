@@ -46,7 +46,6 @@ def footer(cards, current):
     <div class="projects">
       {markup}
     </div>
-    <a class="related-articles-all" href="../">&lt; Blog</a>
   </div>
 </footer>
 {END}'''

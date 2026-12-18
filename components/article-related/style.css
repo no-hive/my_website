@@ -20,15 +20,6 @@
   margin: 0 0 var(--space-4);
 }
 .related-articles .project-name { overflow-wrap: anywhere; }
-.related-articles .related-articles-all {
-  display: inline-block;
-  margin-top: var(--space-4);
-  font-size: 14.3px;
-  color: var(--article-related-muted, #999);
-  text-decoration: none;
-}
-.related-articles .related-articles-all:hover,
-.related-articles .related-articles-all:focus-visible { color: var(--article-nav-accent, #ff6900); }
 @media (max-width: 506px) {
   .related-articles { padding: var(--space-5) var(--space-4) var(--space-6); }
 }
