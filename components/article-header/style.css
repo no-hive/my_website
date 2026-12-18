@@ -1,4 +1,4 @@
-:root{--bg:#000;--text:#fff;--text-dim:#999;--line:#333;--accent:#3478f6;color-scheme:dark}
+:root{--bg:#000;--text:#fff;--text-dim:#999;--line:#333;--accent:#ff6900;color-scheme:dark}
 
 body{margin:0;background:var(--bg);color:var(--text);font-family:Roboto,Arial,sans-serif}
 .article-page{box-sizing:border-box;width:min(100%, calc(var(--content-width) + 2 * var(--space-4)));margin:0 auto;padding:10vh var(--space-4) 64px}
