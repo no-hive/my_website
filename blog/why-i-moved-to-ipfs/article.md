@@ -56,6 +56,20 @@ And this isn't only about making my work unique. It's about making it the way I 
 
 [Author's note: add the Go game experiment here as another example of an article with interactive illustrations.]
 
+## Reason three: everything in one place
+
+This reason is less important than the first two, and I only fully appreciated it once I started making the move. Having everything in one place is simply convenient.
+
+When your work is scattered across different platforms, you have to keep connecting everything with links and remembering where they all are. Move a project to a new address, for example, and you may have to go back to a Medium article to change the link. Then you need to remember the other places where you shared it. Keeping track of all of that gets messy.
+
+Now my website and my projects live in GitHub repositories. The source for my articles, images, code, small games, experiments, and other work is there too. There is still hosting involved, of course, but GitHub is where I keep and maintain the source. Alongside that, I have my X account, where I share short ideas and connect with people. Those are the two main parts of my online presence.
+
+I like knowing that my work is within reach. If a project changes, I know where to go to update it and the links around it. With everything in repositories, I can ask an AI agent to help find and update those references instead of trying to remember every page myself.
+
+That's also why I'm less interested in those pages that collect links to all your other pages. I would rather keep my work as files and code I control, then present it wherever I need it. If I want to publish an article on another domain, or make a different version of it, I can start from the same source instead of rebuilding it on another platform. It still takes whatever setup and checks that destination requires, but the material itself is already mine to reuse.
+
+It may sound like a small thing. In practice, having a clear place for all of this saves me time and makes the whole collection easier to understand and maintain.
+
 ## The architecture
 
 I wanted my writing to live in a place that I could actually control. Not just a collection of links to platforms, but a personal library where the text, diagrams, tables, and interactive experiments belong to the same publication.
