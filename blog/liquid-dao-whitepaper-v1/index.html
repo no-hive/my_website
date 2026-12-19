@@ -234,7 +234,7 @@ SOFTWARE.
   </div>
 </footer>
 <!-- related-articles:end -->
-<script>(()=>{const nav=document.querySelector('.article-toc'),list=nav.querySelector('ol'),heads=[...document.querySelectorAll('.article-content h2')],used=new Set([...document.querySelectorAll('[id]')].map(e=>e.id));if(!heads.length)return;const links=heads.map((h,i)=>{if(!h.id){let base=h.textContent.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'section',id=base,n=2;while(used.has(id))id=base+'-'+n++;h.id=id;used.add(id)}const li=document.createElement('li'),a=document.createElement('a');a.href='#'+encodeURIComponent(h.id);a.textContent=h.textContent;li.append(a);list.append(li);return a});nav.hidden=false;function sync(){let active=0;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<=100)active=i});links.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}addEventListener('scroll',sync,{passive:true});sync()})();</script><dialog class="diagram-lightbox" aria-label="Diagram viewer">
+<script src="../../components/article-header/toc.js" defer></script><dialog class="diagram-lightbox" aria-label="Diagram viewer">
   <div class="diagram-lightbox-bar"><span>DIAGRAM</span><button type="button" class="diagram-lightbox-close" aria-label="Close diagram">Close <span aria-hidden="true">×</span></button></div>
   <div class="diagram-lightbox-image"><img alt=""></div>
 </dialog>

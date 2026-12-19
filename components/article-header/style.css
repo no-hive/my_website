@@ -36,3 +36,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Roboto,Arial,sa
 .article-attribution a { color:#eee; text-decoration:none; transition:color .2s; }
 .article-attribution a:hover,.article-attribution a:focus-visible { color:var(--article-nav-accent,var(--brand-orange,#ff6900)); }
 @media(max-width:506px) { .article-attribution { padding:var(--space-4) var(--space-4) 0; } }
+
+/* Nested section headings in article navigation. */
+.article-toc li ol { margin:2px 0 6px var(--space-3); padding:0; border-left:1px solid var(--line); }
+.article-toc li ol li a { padding:var(--space-1) var(--space-3); font-size:13px; }
