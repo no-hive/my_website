@@ -41,17 +41,14 @@
 <div class="article-content"><h2>Introduction</h2>
 <p>You are reading this article on my blog. Today, I want to tell you how and why we got here. If I have to explain it in 30 seconds: we are here so that I can make things like this:</p>
 <section class="ipfs-game" aria-label="Tic-tac-toe against the computer">
-  <div class="ipfs-game-head"><span>YOU / X</span><span>COMPUTER / O</span></div>
-  <div class="ipfs-game-board" role="group" aria-label="Tic-tac-toe board" hidden>
-    <svg class="ipfs-game-grid" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M99 8 C97 75 102 202 99 292 M201 8 C204 89 198 220 201 292 M8 99 C96 102 209 97 292 100 M8 201 C87 198 213 204 292 200"/>
-    </svg>
+  <div class="ipfs-game-board" role="group" aria-label="Tic-tac-toe board. You play X. After the game, select any square to play again." hidden>
+    <svg class="ipfs-game-grid" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><path d="M99 8 C94 50 103 104 98 148 S103 250 99 292 M201 8 C206 52 198 104 202 151 S197 247 201 292 M8 99 C57 104 105 95 149 100 S247 96 292 100 M8 201 C55 196 103 205 151 200 S248 204 292 200"/></svg>
     <button type="button" data-cell="0" aria-label="Top left, empty"></button><button type="button" data-cell="1" aria-label="Top middle, empty"></button><button type="button" data-cell="2" aria-label="Top right, empty"></button>
     <button type="button" data-cell="3" aria-label="Middle left, empty"></button><button type="button" data-cell="4" aria-label="Center, empty"></button><button type="button" data-cell="5" aria-label="Middle right, empty"></button>
     <button type="button" data-cell="6" aria-label="Bottom left, empty"></button><button type="button" data-cell="7" aria-label="Bottom middle, empty"></button><button type="button" data-cell="8" aria-label="Bottom right, empty"></button>
+    <svg class="ipfs-game-win" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg>
   </div>
-  <div class="ipfs-game-bottom" hidden><span class="ipfs-game-status" role="status" aria-live="polite">Your turn.</span><button type="button" class="ipfs-game-reset">Play again ↻</button></div>
-  <noscript><p>Enable JavaScript to play tic-tac-toe.</p></noscript>
+  <span class="ipfs-game-status" role="status" aria-live="polite"></span>
 </section>
 <p>For those of you willing to stay a little longer, let's start at the beginning. I've always written down my ideas, but for a long time I never published them. About two years ago, when I started working on my own projects, I realized that I needed to write about them. There were articles, Twitter posts, and copy for landing pages. The more projects I worked on, the more text I wrote, and little by little I was learning how to write.</p>
 <p>Around that time, I discovered Medium. I liked its minimalism and the fact that it was built around articles. I thought that if I wrote there, I would be more professional. In a way, that worked: at the very least, I started treating my work professionally. I can't say I published a lot. Over two years, I ended up with around ten pieces, from small and medium-sized ones to longer texts. But I hadn't yet made those complete, beautiful works I had imagined when I started.</p>
