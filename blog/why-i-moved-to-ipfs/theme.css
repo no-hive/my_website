@@ -46,3 +46,6 @@
   .ipfs-flow-steps b:nth-of-type(2) { display:none; }
   .ipfs-flow-steps span { font-size:11px; }
 }
+
+/* Visible reminders in this draft, to be replaced while editing. */
+.ipfs-article .ipfs-draft-note { border:1px dashed #477e76; padding:14px; color:#304b47; font:12px/1.6 "Courier New",Courier,monospace; }
