@@ -30,3 +30,9 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Roboto,Arial,sa
 @media(max-width:506px){.article-page{padding:var(--space-5) var(--space-4)}.article-content table{min-width:440px}.article-toc{padding:var(--space-4)}}
 
 @media(max-width:506px){.article-topbar{padding:var(--space-4);font-size:13px;gap:var(--space-2)}.article-topbar .article-meta{gap:var(--space-1)}}
+
+/* Shared attribution sits outside each article's custom reading surface. */
+.article-attribution { box-sizing:border-box; width:min(100%,calc(var(--content-width) + 2 * var(--space-5))); margin:0 auto; padding:var(--space-4) var(--space-5) 0; color:#999; background:#000; color-scheme:dark; font:14px/1.6 Roboto,Arial,sans-serif; }
+.article-attribution a { color:#eee; text-decoration:none; transition:color .2s; }
+.article-attribution a:hover,.article-attribution a:focus-visible { color:var(--article-nav-accent,var(--brand-orange,#ff6900)); }
+@media(max-width:506px) { .article-attribution { padding:var(--space-4) var(--space-4) 0; } }
