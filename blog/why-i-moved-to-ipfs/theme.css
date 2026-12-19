@@ -44,7 +44,7 @@
 .ipfs-article .article-content > h2:first-child { border-top:0; padding-top:0; }
 
 .ipfs-title-medium { color:#fff; background:#111; padding:.01em .12em .06em; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
-.ipfs-title-ipfs { color:#fff; background:#2455e8; padding:.01em .12em .06em; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.ipfs-title-ipfs { color:#fff; background:#145d97; padding:.01em .12em .06em; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
 
 /* Small hand-drawn game on the article's paper. */
 .ipfs-game { width:min(143px,100%); margin:var(--space-5) auto var(--space-6); color:#111; }
@@ -70,3 +70,6 @@
 .ipfs-game-board button[data-cell="6"] { grid-area:3 / 1; }
 .ipfs-game-board button[data-cell="7"] { grid-area:3 / 2; }
 .ipfs-game-board button[data-cell="8"] { grid-area:3 / 3; }
+
+/* Article navigation remains outside the reading surface. */
+body.ipfs-page { --article-nav-accent:#8ce5d7; }
