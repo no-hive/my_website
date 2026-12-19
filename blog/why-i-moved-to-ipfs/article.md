@@ -26,9 +26,19 @@ I don't want to play that game. I am not against AI-generated content. I use AI 
 
 [GIF idea: A small writer tries to keep up with an endlessly accelerating conveyor belt of articles. The writer steps off, and the conveyor keeps running without them.]
 
-I want to spend more time on each thing I make. I want to aim for that top 1% in quality, even if I never get there. And I want to make things for myself first, while giving people who are interested in my ideas a place where they can come and explore them. There is another part of this. I want to decide for myself how AI can access and use my content, rather than relying entirely on the rules of a platform. Having my own site lets me set and publish my own terms and technical preferences, although it doesn't guarantee that every crawler or model provider will respect them.
+I want to spend more time on each thing I make. I want to aim for that top 1% in quality, even if I never get there. And I want to make things for myself first, while giving people who are interested in my ideas a place where they can come and explore them.
 
-## Reason two: I want my work to look and work the way I imagine it
+## Reason two: who can access and use my work
+
+More and more, AI systems sit between people and the information they are looking for. I think we are moving toward a world where, especially when someone actively searches for an answer, an AI assistant may read and summarize the sources before the person ever sees them. As I said above, I don't want to compete with recommendation feeds and content factories. But search raises a different question: even if I have written the best answer to someone's question, how will that person find me if an AI gives them the answer?
+
+That made me think about who has access to my work and what they can do with it. Can an AI system read it? Can it use the content in an answer? Can a model be trained on it? When my work is on a platform, I can choose one whose rules I prefer, but I don't control those rules myself. I also don't necessarily know which outside services crawl the platform or whether every party follows its terms.
+
+With my own site, I can make those choices and take responsibility for them. I can publish my own terms, decide what access to permit where the infrastructure allows it, and test how different services treat my pages. The tradeoff is that I am also responsible for maintaining those settings and protecting my work. And a public site — especially content distributed through IPFS — cannot guarantee that everyone will obey a policy or prevent someone from making copies.
+
+For now, my position is simple: AI can use my work, but I want to be credited and linked to when it does. I've put that request in the site's reuse policy and discovery files. I don't expect it to work perfectly, and I don't know whether every system will follow it, but now I have a starting point that I can test and improve. If I find that something isn't working, I can experiment with my own response instead of waiting for a platform to make that decision for me.
+
+## Reason three: I want my work to look and work the way I imagine it
 
 After the Liquid DAO whitepaper, I came back to another project: Pulse Hook. Earlier in the year I had joined Uniswap Academy and built my own anti-MEV hook. I wanted to test it properly and create a beautiful demonstration of what it actually does, including the things that don't work the way I expected. The tests produced large charts with a lot happening over time. I wanted readers to be able to interact with them, explore the results, and see how the behavior changes instead of just looking at static pictures.
 
@@ -40,7 +50,7 @@ What makes this especially exciting is how quickly I can now build these things 
 
 [Author's note: add the Go game experiment here as another example of an article with interactive illustrations.]
 
-## Reason three: everything in one place
+## Reason four: everything in one place
 
 This reason is less important than the first two, and I only fully appreciated it once I started making the move. Having everything in one place is simply convenient. When your work is scattered across different platforms, you have to keep connecting everything with links and remembering where they all are. Move a project to a new address, for example, and you may have to go back to a Medium article to change the link. Then you need to remember the other places where you shared it. Keeping track of all of that gets messy.
 
