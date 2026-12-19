@@ -13,7 +13,8 @@
 .ipfs-masthead,.ipfs-flow,.ipfs-end { font-family:"Courier New",Courier,monospace; }
 .ipfs-masthead { display:flex; justify-content:space-between; gap:var(--space-2); border-top:2px solid #111; border-bottom:1px solid #111; padding:10px 0; font-size:11px; font-weight:bold; letter-spacing:.08em; }
 .ipfs-hero { margin-top:var(--space-5); }
-.ipfs-article .article-header h1 { max-width:100%; margin:0; font-family:"Roboto Slab",Georgia,serif; font-size:clamp(31px,6vw,48px); font-weight:800; letter-spacing:-.025em; line-height:1.2; overflow-wrap:normal; }
+.ipfs-article .article-header h1 { max-width:100%; margin:0; font-family:"Roboto Slab",Georgia,serif; font-size:clamp(12px,5vw,36px); font-weight:800; letter-spacing:-.025em; line-height:1.2; overflow-wrap:normal; }
+.ipfs-headline-line { display:block; white-space:nowrap; }
 .ipfs-article .article-summary { color:#304b47; font-size:14px; line-height:1.55; }
 .ipfs-article .article-content { counter-reset:section; }
 .ipfs-article .article-content h2 { counter-increment:section; border-top:1px solid #477e76; font-size:24px; letter-spacing:-.025em; }
@@ -31,7 +32,6 @@
 @media(max-width:506px) {
   .ipfs-masthead { font-size:10px; }
   .ipfs-hero { margin-top:var(--space-4); }
-  .ipfs-article .article-header h1 { font-size:clamp(30px,8.3vw,38px); }
   .ipfs-article .article-summary { font-size:12px; }
   .ipfs-flow-steps { display:grid; grid-template-columns:1fr auto 1fr; gap:12px 8px; }
   .ipfs-flow-steps b:nth-of-type(2) { display:none; }
