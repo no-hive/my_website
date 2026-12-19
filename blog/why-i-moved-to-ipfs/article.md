@@ -6,7 +6,7 @@ Independent publishing in the age of AI-generated content, and the architecture 
 
 You are reading this article on my blog. Today, I want to tell you how and why we got here. If I have to explain it in 30 seconds: we are here so that I can make things like this:
 
-[GIF placeholder: a superhero animation — exact idea to be decided.]
+[Interactive tic-tac-toe: play against the computer in the web version of this article.]
 
 For those of you willing to stay a little longer, let's start at the beginning. I've always written down my ideas, but for a long time I never published them. About two years ago, when I started working on my own projects, I realized that I needed to write about them. There were articles, Twitter posts, and copy for landing pages. The more projects I worked on, the more text I wrote, and little by little I was learning how to write.
 

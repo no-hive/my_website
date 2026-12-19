@@ -40,7 +40,19 @@
 </header>
 <div class="article-content"><h2>Introduction</h2>
 <p>You are reading this article on my blog. Today, I want to tell you how and why we got here. If I have to explain it in 30 seconds: we are here so that I can make things like this:</p>
-<p class="ipfs-draft-note">[GIF placeholder: a superhero animation — exact idea to be decided.]</p>
+<section class="ipfs-game" aria-label="Tic-tac-toe against the computer">
+  <div class="ipfs-game-head"><span>YOU / X</span><span>COMPUTER / O</span></div>
+  <div class="ipfs-game-board" role="group" aria-label="Tic-tac-toe board" hidden>
+    <svg class="ipfs-game-grid" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M99 8 C97 75 102 202 99 292 M201 8 C204 89 198 220 201 292 M8 99 C96 102 209 97 292 100 M8 201 C87 198 213 204 292 200"/>
+    </svg>
+    <button type="button" data-cell="0" aria-label="Top left, empty"></button><button type="button" data-cell="1" aria-label="Top middle, empty"></button><button type="button" data-cell="2" aria-label="Top right, empty"></button>
+    <button type="button" data-cell="3" aria-label="Middle left, empty"></button><button type="button" data-cell="4" aria-label="Center, empty"></button><button type="button" data-cell="5" aria-label="Middle right, empty"></button>
+    <button type="button" data-cell="6" aria-label="Bottom left, empty"></button><button type="button" data-cell="7" aria-label="Bottom middle, empty"></button><button type="button" data-cell="8" aria-label="Bottom right, empty"></button>
+  </div>
+  <div class="ipfs-game-bottom" hidden><span class="ipfs-game-status" role="status" aria-live="polite">Your turn.</span><button type="button" class="ipfs-game-reset">Play again ↻</button></div>
+  <noscript><p>Enable JavaScript to play tic-tac-toe.</p></noscript>
+</section>
 <p>For those of you willing to stay a little longer, let's start at the beginning. I've always written down my ideas, but for a long time I never published them. About two years ago, when I started working on my own projects, I realized that I needed to write about them. There were articles, Twitter posts, and copy for landing pages. The more projects I worked on, the more text I wrote, and little by little I was learning how to write.</p>
 <p>Around that time, I discovered Medium. I liked its minimalism and the fact that it was built around articles. I thought that if I wrote there, I would be more professional. In a way, that worked: at the very least, I started treating my work professionally. I can't say I published a lot. Over two years, I ended up with around ten pieces, from small and medium-sized ones to longer texts. But I hadn't yet made those complete, beautiful works I had imagined when I started.</p>
 <p>As 2026 came to an end, I started writing the bigger pieces I had always wanted to make. The first was the Liquid DAO whitepaper, a technical document about an idea for how we might think about DAOs. I realized that Medium wasn't the right format for it, so I published it on a separate single-page website. I kept publishing on Medium, but I was beginning to understand that the platform I had chosen for my writing might not be the place where I wanted all of it to live.</p>
@@ -127,4 +139,4 @@
   </div>
 </footer>
 <!-- related-articles:end -->
-<script>(()=>{const nav=document.querySelector('.article-toc'),list=nav.querySelector('ol'),heads=[...document.querySelectorAll('.article-content h2')],used=new Set([...document.querySelectorAll('[id]')].map(e=>e.id));if(!heads.length)return;const links=heads.map((h,i)=>{if(!h.id){let base=h.textContent.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'section',id=base,n=2;while(used.has(id))id=base+'-'+n++;h.id=id;used.add(id)}const li=document.createElement('li'),a=document.createElement('a');a.href='#'+encodeURIComponent(h.id);a.textContent=h.textContent;li.append(a);list.append(li);return a});nav.hidden=false;function sync(){let active=0;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<=100)active=i});links.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}addEventListener('scroll',sync,{passive:true});sync()})();</script><script src="globe.js" defer></script></body></html>
+<script>(()=>{const nav=document.querySelector('.article-toc'),list=nav.querySelector('ol'),heads=[...document.querySelectorAll('.article-content h2')],used=new Set([...document.querySelectorAll('[id]')].map(e=>e.id));if(!heads.length)return;const links=heads.map((h,i)=>{if(!h.id){let base=h.textContent.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'section',id=base,n=2;while(used.has(id))id=base+'-'+n++;h.id=id;used.add(id)}const li=document.createElement('li'),a=document.createElement('a');a.href='#'+encodeURIComponent(h.id);a.textContent=h.textContent;li.append(a);list.append(li);return a});nav.hidden=false;function sync(){let active=0;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<=100)active=i});links.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}addEventListener('scroll',sync,{passive:true});sync()})();</script><script src="globe.js" defer></script><script src="tic-tac-toe.js" defer></script></body></html>
