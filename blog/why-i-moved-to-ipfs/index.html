@@ -13,15 +13,20 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 <link rel="stylesheet" href="../../components/article-related/style.css">
+<link rel="stylesheet" href="theme.css">
 </head><body>
 <div class="article-topbar">
   <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="../">&lt; Blog</a></nav>
   <div class="article-meta"><a rel="author" href="../../">no-hive</a><span aria-hidden="true">·</span><span class="article-status">Draft</span></div>
 </div>
-<nav class="article-toc" aria-label="Article contents" hidden><div class="toc-title">On this page</div><ol></ol></nav><main class="article-page"><article>
+<nav class="article-toc" aria-label="Article contents" hidden><div class="toc-title">On this page</div><ol></ol></nav><main class="article-page ipfs-article"><article>
 <header class="article-header">
+  <div class="ipfs-masthead"><span>NO-HIVE / PERSONAL WEB</span><span>01 · ESSAY</span></div>
+  <div class="ipfs-header-art" aria-hidden="true"><img src="../../images/ipfs-blog.webp" alt="" width="1254" height="1254"></div>
+  <p class="ipfs-kicker">A PLACE OF MY OWN <span aria-hidden="true">↗</span></p>
   <h1>How and Why I Completely Moved to a Personal Blog on IPFS</h1>
   <p class="article-summary">Independent publishing in the age of AI-generated content, and the architecture of a personal blog on IPFS.</p>
+  <div class="ipfs-file-info"><span>AUTHOR / NO-HIVE</span><span>SUBJECT / INDEPENDENT WEB</span><span>FORMAT / ARTICLE</span></div>
 </header>
 <div class="article-content"><h2>AI Slop Is Not Disappearing</h2>
 <p>AI slop is getting harder to notice. And that is a much more interesting problem than AI slop itself.</p>
@@ -47,6 +52,11 @@
 <h2>The architecture</h2>
 <p>I wanted my writing to live in a place that I could actually control. Not just a collection of links to platforms, but a personal library where the text, diagrams, tables, and interactive experiments belong to the same publication.</p>
 <p>The first step was to separate the publishing system from the storage layer. GitHub is where I work on the source. The website is a collection of static HTML pages, CSS, JavaScript, and assets. IPFS is the intended distribution layer. Reading an article should not require a connection to GitHub, a database, or a proprietary publishing API.</p>
+<figure class="ipfs-flow" aria-label="Planned publishing path: GitHub, build, IPFS, reader">
+  <figcaption><span>FIG. 01 / PUBLISHING PATH</span><span>IN PROGRESS</span></figcaption>
+  <div class="ipfs-flow-steps"><span>GITHUB<small>SOURCE</small></span><b aria-hidden="true">→</b><span>BUILD<small>STATIC SITE</small></span><b aria-hidden="true">→</b><span>IPFS<small>DISTRIBUTION</small></span><b aria-hidden="true">→</b><span>READER<small>OPEN WEB</small></span></div>
+  <p>The intended route from source files to an independently hosted article.</p>
+</figure>
 <h2>A blog, not a collection of embeds</h2>
 <p>Every article has its own directory and URL under /blog/. The HTML contains the actual text, rather than loading it from an external platform or hiding it inside an iframe. Each article can also have its own Markdown version and local assets.</p>
 <p>Liquid DAO was the first real test. I moved the complete whitepaper, including its seven diagrams and table, into the website repository. The old decorative interface was replaced with a shared article layout: a white reading column, black margins, and a table of contents generated from the main headings. The original research remains intact.</p>
@@ -60,7 +70,7 @@
 <p>The alternative I am working toward is a stable domain resolving to an updated static release through IPNS or another compatible naming mechanism. Each release can have a new CID while the public article URLs remain stable. Old releases can be retained by pinning them. The exact gateway integration and naming setup still need to be verified.</p>
 <h2>What is working, and what comes next</h2>
 <p>The static article structure, shared design, first migrated whitepaper, and discovery metadata are already in the repository. The publishing pipeline is still a scaffold, not a production system. The next step is to automate building, pinning, verifying, and updating the stable name through GitHub Actions, with rollback to a previously verified release.</p>
-<p>This is the technical foundation of the migration. The goal is to make my own blog the canonical home for all of my writing, rather than to claim that every old publication has already been migrated.</p></div><footer class="article-footer">By no-hive. <a href="https://no-hive.gwei.limo/license.html">Reuse with attribution</a> · <a href="https://no-hive.gwei.limo/blog/why-i-moved-to-ipfs/article.md">Markdown version</a></footer></article></main>
+<p>This is the technical foundation of the migration. The goal is to make my own blog the canonical home for all of my writing, rather than to claim that every old publication has already been migrated.</p><div class="ipfs-end" aria-hidden="true"><span>✳</span><span>END OF FILE</span><span>✳</span></div></div><footer class="article-footer">By no-hive. <a href="https://no-hive.gwei.limo/license.html">Reuse with attribution</a> · <a href="https://no-hive.gwei.limo/blog/why-i-moved-to-ipfs/article.md">Markdown version</a></footer></article></main>
 <!-- related-articles:start -->
 <footer class="related-articles" aria-labelledby="related-articles-title">
   <div class="related-articles-inner">
