@@ -18,3 +18,21 @@
 .project-card:hover::after,.project-card:focus-visible::after{border-color:var(--cover-dark,#222)}
 
 @media(min-width:507px) and (max-width:556px){html:not(:has(.article-page)) .project-card{--card-size:var(--card-height)}html:not(:has(.article-page)) .project-body{padding:var(--space-3) var(--space-5) var(--space-4) var(--space-3);gap:var(--space-1)}html:not(:has(.article-page)) .project-year{right:var(--space-2);bottom:var(--space-1)}}
+
+/* Blend the MIT cover into its card when its hover color is visible. */
+.project-card[href$="/how-mit-license-became-the-super-power-of-crypto/"]::before {
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0 auto 0 calc(var(--card-size) * .72);
+  width:calc(var(--card-size) * .28);
+  background:linear-gradient(to right,transparent,var(--cover-color));
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease;
+}
+.project-card[href$="/how-mit-license-became-the-super-power-of-crypto/"]:hover::before,
+.project-card[href$="/how-mit-license-became-the-super-power-of-crypto/"]:focus-visible::before { opacity:1; }
+@media(prefers-reduced-motion:reduce) {
+  .project-card[href$="/how-mit-license-became-the-super-power-of-crypto/"]::before { transition:none; }
+}
