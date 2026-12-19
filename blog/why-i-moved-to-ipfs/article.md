@@ -4,7 +4,7 @@ Independent publishing in the age of AI-generated content, and the architecture 
 
 ## Introduction
 
-You are reading this article on my blog. Today, I want to tell you how and why we got here. If I have to explain it in 30 seconds: we are here so that I can make things like this.
+You are reading this article on my blog. Today, I want to tell you how and why we got here. If I have to explain it in 30 seconds: we are here so that I can make things like this:
 
 [GIF placeholder: a superhero animation — exact idea to be decided.]
 
