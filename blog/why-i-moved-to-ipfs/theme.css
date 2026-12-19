@@ -45,3 +45,6 @@
 .ipfs-article .ipfs-draft-note { border:1px dashed #477e76; padding:14px; color:#304b47; font:12px/1.6 "Courier New",Courier,monospace; }
 
 .ipfs-article .article-content > h2:first-child { border-top:0; padding-top:0; }
+
+.ipfs-title-medium { color:#b32c0b; }
+.ipfs-title-ipfs { color:#164ac4; }
