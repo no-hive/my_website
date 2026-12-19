@@ -50,14 +50,26 @@
 .ipfs-title-ipfs { color:#164ac4; }
 
 /* Small hand-drawn game on the article's paper. */
-.ipfs-game { width:min(110px,100%); margin:var(--space-5) auto var(--space-6); color:#111; }
-.ipfs-game-board { position:relative; display:grid; grid-template-columns:repeat(3,1fr); aspect-ratio:1; }
+.ipfs-game { width:min(143px,100%); margin:var(--space-5) auto var(--space-6); color:#111; }
+.ipfs-game-board { position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); aspect-ratio:1; }
 .ipfs-game-board[hidden] { display:none; }
 .ipfs-game-grid,.ipfs-game-win { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; fill:none; stroke:currentColor; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
 .ipfs-game-win { z-index:2; stroke-width:6; }
-.ipfs-game-board button { position:relative; display:grid; place-items:center; min-width:0; padding:14%; border:0; background:transparent; color:inherit; cursor:pointer; }
+.ipfs-game-board button { position:relative; display:grid; place-items:center; box-sizing:border-box; width:100%; height:100%; min-width:0; min-height:0; padding:14%; border:0; background:transparent; color:inherit; cursor:pointer; }
 .ipfs-game-board button:disabled { color:inherit; opacity:1; cursor:default; }
 .ipfs-game-board button:focus-visible { outline:2px solid #111; outline-offset:-4px; }
 .ipfs-game-mark { display:block; width:76%; height:76%; fill:none; stroke:currentColor; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
 .ipfs-game-status { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
-@media(max-width:506px) { .ipfs-game { width:min(93px,100%); } }
+@media(max-width:506px) { .ipfs-game { width:min(121px,100%); } }
+
+.ipfs-game-board button[data-mark="X"] .ipfs-game-mark { color:#08775a; }
+.ipfs-game-board button[data-mark="O"] .ipfs-game-mark { color:#111; }
+.ipfs-game-board button[data-cell="0"] { grid-area:1 / 1; }
+.ipfs-game-board button[data-cell="1"] { grid-area:1 / 2; }
+.ipfs-game-board button[data-cell="2"] { grid-area:1 / 3; }
+.ipfs-game-board button[data-cell="3"] { grid-area:2 / 1; }
+.ipfs-game-board button[data-cell="4"] { grid-area:2 / 2; }
+.ipfs-game-board button[data-cell="5"] { grid-area:2 / 3; }
+.ipfs-game-board button[data-cell="6"] { grid-area:3 / 1; }
+.ipfs-game-board button[data-cell="7"] { grid-area:3 / 2; }
+.ipfs-game-board button[data-cell="8"] { grid-area:3 / 3; }
