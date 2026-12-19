@@ -54,7 +54,7 @@
 .ipfs-game-board { position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); aspect-ratio:1; }
 .ipfs-game-board[hidden] { display:none; }
 .ipfs-game-grid,.ipfs-game-win { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; fill:none; stroke:currentColor; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
-.ipfs-game-win { z-index:2; stroke-width:6; }
+.ipfs-game-win { z-index:2; stroke:#df3030; stroke-width:6; }
 .ipfs-game-board button { position:relative; display:grid; place-items:center; box-sizing:border-box; width:100%; height:100%; min-width:0; min-height:0; padding:14%; border:0; background:transparent; color:inherit; cursor:pointer; }
 .ipfs-game-board button:disabled { color:inherit; opacity:1; cursor:default; }
 .ipfs-game-board button:focus-visible { outline:2px solid #111; outline-offset:-4px; }
