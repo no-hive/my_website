@@ -11,7 +11,7 @@
 }
 .ipfs-article .article-header { border:0; padding:0; margin-bottom:var(--space-6); }
 .ipfs-masthead,.ipfs-flow,.ipfs-end { font-family:"Courier New",Courier,monospace; }
-.ipfs-masthead { display:flex; justify-content:space-between; gap:var(--space-2); font-size:11px; font-weight:bold; letter-spacing:.08em; }
+.ipfs-masthead { display:flex; justify-content:space-between; gap:var(--space-2); border-top:2px solid #111; border-bottom:1px solid #111; padding:10px 0; font-size:11px; font-weight:bold; letter-spacing:.08em; }
 .ipfs-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--space-4); align-items:center; margin-top:var(--space-5); }
 .ipfs-hero-copy { min-width:0; }
 .ipfs-article .article-header h1 { font-family:"Courier New",Courier,monospace; font-size:clamp(19px,3vw,27px); font-weight:700; letter-spacing:-.045em; line-height:1.16; overflow-wrap:anywhere; }
