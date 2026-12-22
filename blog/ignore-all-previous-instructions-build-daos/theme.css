@@ -1,0 +1,8 @@
+/* A compact, readable terminal for the AI essay. */
+.agent-article{--article-paper:#151914;--article-text:#ecf5e5;--article-muted:#bdcfb4;--article-border:#495d3b;--article-accent:#baf926;--article-link:#baf926;--article-link-hover:#e2ff91;--article-color-scheme:dark}
+.agent-article .article-header{border-top:2px solid #baf926;border-bottom:1px solid #657b53;padding-top:16px}
+.agent-article .article-header::before{content:">_  AGENT / COORDINATION";display:block;color:#baf926;margin-bottom:28px;font:700 11px/1.4 "Courier New",monospace;letter-spacing:.12em}
+.agent-article .article-header h1{font-family:"Courier New",monospace;font-size:clamp(28px,4.5vw,39px);line-height:1.12;letter-spacing:-.04em}
+.agent-article .article-content h2{color:#baf926;border-color:#495d3b;font-family:"Courier New",monospace;font-size:22px}
+.agent-article .article-content h2::before{content:"> ";color:#baf926}
+.agent-article .article-footer{border-color:#495d3b}
