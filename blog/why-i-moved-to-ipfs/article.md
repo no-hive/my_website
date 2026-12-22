@@ -22,9 +22,7 @@ So here are the four reasons I finally decided to move away from Medium:
 
 I hoped Medium would help my original work find its readers. When AI slop first appeared, we all imagined the future split in two: cheap AI mass content on one side and distinctive, human-made premium work on the other. I thought I could stay in that second group simply by continuing to make good work and avoiding slop.
 
-Then I [saw](https://t.me/disruptors_official/4209) an interesting idea: the two worlds may not stay separate. Obvious, low-quality AI slop and content explicitly valued for being human-made may each occupy a relatively small niche, while the broad middle becomes a shared market for human and high-quality AI content. As AI-generated work becomes harder to recognize, both compete side by side for our attention.
-
-The chart below is my way of visualizing that idea.
+Then I [saw](https://t.me/disruptors_official/4209) an interesting idea: the two worlds may not stay separate. Obvious, low-quality AI slop and content explicitly valued for being human-made may each occupy a relatively small niche, while the broad middle becomes a shared market for human and high-quality AI content:
 
 [Interactive chart in the web version: Expectation shows 20% human-made premium and 80% obvious AI slop. Reality shows 1% human-made premium, 98% human and AI content side by side, and 1% obvious AI slop. These figures are illustrative.]
 
