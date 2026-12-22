@@ -179,6 +179,7 @@
   .radar .hit { fill: transparent; cursor: default; }
   .radar .label.active { fill: var(--accent); }
   .radar .big { font: 500 56px 'Roboto', Arial, sans-serif; fill: var(--accent); pointer-events: none; }
+  .radar .big.idle { fill: var(--text-dim); }
   .radar .big .max { font-size: 20px; font-weight: 400; fill: var(--text-dim); }
 
   .radar .grid, .radar .outer, .radar .axis, .radar .data, .radar .dot, .radar .label { transition: opacity 0.15s ease, fill 0.15s ease; }
@@ -316,7 +317,7 @@
 <div class="about-interests"><h2>Interests</h2>
       <div class="skills">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 58.5 572 444.0" class="radar" role="img" aria-label="Skills radar: DAOs, DeFi, Privacy, Funding, PayFi, Identity, DePIN, Assets">
-        <text class="big" x="572" y="72.5" text-anchor="end" dominant-baseline="hanging"></text>
+        <text class="big idle" x="572" y="72.5" text-anchor="end" dominant-baseline="hanging"><tspan>0</tspan><tspan class="max" dx="4">/10</tspan></text>
         <polygon class="grid" points="286.0,243.0 312.5,254.0 323.5,280.5 312.5,307.0 286.0,318.0 259.5,307.0 248.5,280.5 259.5,254.0"/>
         <polygon class="grid" points="286.0,205.5 339.0,227.5 361.0,280.5 339.0,333.5 286.0,355.5 233.0,333.5 211.0,280.5 233.0,227.5"/>
         <polygon class="grid" points="286.0,168.0 365.5,201.0 398.5,280.5 365.5,360.0 286.0,393.0 206.5,360.0 173.5,280.5 206.5,201.0"/>
@@ -379,7 +380,8 @@
         radar.classList.remove('has-active');
         labels.forEach(function (l) { l.classList.remove('active'); });
         dots.forEach(function (d) { d.classList.remove('active'); });
-        big.textContent = '';
+        big.classList.add('idle');
+        big.innerHTML = '<tspan>0</tspan><tspan class="max" dx="4">/10</tspan>';
       }
       function activate(i) {
         clear();
@@ -387,6 +389,8 @@
         const d = radar.querySelector('.dot[data-i="' + i + '"]');
         if (!l || !d) return;
         radar.classList.add('has-active');
+        big.classList.remove('idle');
+        big.textContent = '';
         l.classList.add('active');
         d.classList.add('active');
         const ns = 'http://www.w3.org/2000/svg';
