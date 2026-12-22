@@ -162,6 +162,7 @@ jobs:
           print('Test CID:', cid, flush=True)
           subprocess.run(['aws', '--endpoint-url', 'https://s3.filebase.com', 's3', 'cp', 'site.car', f's3://{bucket}/{object_key}', '--metadata', 'import=car', '--no-progress'], check=True)
           head = json.loads(subprocess.check_output(['aws', '--endpoint-url', 'https://s3.filebase.com', 's3api', 'head-object', '--bucket', bucket, '--key', object_key], text=True))
+          print('Filebase metadata:', json.dumps(head.get('Metadata', {})), flush=True)
           if head.get('Metadata', {}).get('cid') != cid: raise RuntimeError('Filebase CID does not match CAR root')
           paths = ['index.html', 'blog/index.html', 'sitemap.xml', 'llms.txt']
           paths += [str(p.relative_to(DIST)) for p in sorted((DIST / 'blog').glob('*/article.md'))]
