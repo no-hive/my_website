@@ -10,7 +10,7 @@ Independent publishing in the age of AI-generated content, and the architecture 
 
 This is an interactive board where an algorithm plays tic-tac-toe with you. It's only a small example of what I can make inside my own articles. Medium wouldn't have let me do this. But let me tell you more about why I decided to move to my own blog. And if you'd rather go straight to how I'm building it, [click here](#architecture).
 
-For those of you willing to stay a little longer, let's start about two years ago, when I started working on my own projects, I realized that I needed to write about them. There were articles, X posts, and copy for landing pages. The more projects I worked on, the more text I wrote, and little by little I was learning how to write.
+For those of you willing to stay a little longer, let's start! About two years ago, when I started working on my own projects, I realized that I needed to write about them. There were articles, X posts, and copy for landing pages. The more projects I worked on, the more text I wrote, and little by little I was learning how to write.
 
 Around that time, I discovered Medium. I really loved its minimalism. I had a strange feeling that if I wrote there, it would look much more professional, as my text would be plain but powerful. In a way, that worked: at the very least, I started treating my work professionally after seeing what other people do on Medium. I can't say I published a lot. Over two years, I ended up with around ten pieces, from small to medium-sized ones.
 
