@@ -48,7 +48,7 @@ While testing [Pulse Hook](https://pulse-hook.mintlify.site/introduction) (my [U
 
 *My next article will include interactive charts like this.*
 
-On my own blog, I can combine text, interactive elements, and a design that fits each piece. AI tools make it faster for me to build them. The work of [Bartosz Ciechanowski](https://ciechanow.ski/cameras-and-lenses/) and [Red Blob Games](https://www.redblobgames.com/pathfinding/a-star/introduction.html) shows the kind of articles I would like to create.
+On my own blog, I can combine text, interactive elements, and a design that fits each piece. AI tools make it faster for me to build them. The work of [Bartosz Ciechanowski](https://ciechanow.ski/cameras-and-lenses/) and [Red Blob Games](https://www.redblobgames.com/pathfinding/a-star/introduction.html) shows the kind of articles I would like to create myself.
 
 ## Reason #4: Keep It Tidy
 
