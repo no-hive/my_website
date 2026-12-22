@@ -38,7 +38,7 @@ That made me think about who has access to my work and what they can do with it.
 
 With my own site, I can make those choices and take responsibility for them. I can publish my own terms (and already have), decide what access to permit where the infrastructure allows it, and test how different services treat my pages. The tradeoff is that I am also responsible for maintaining those settings and protecting my work.
 
-For now, my position is AI-neutral: AI can use my work, but I want to be credited and linked to when it does. I've put that request in the site's reuse policy and discovery files. If I find that something isn't working, I can experiment with my own response instead of waiting for a platform to make that decision for me.
+For now, my position is AI-neutral: AI can use my work, but I want to be credited and linked to when it does. I've put that request in the site's reuse policy and discovery files. If I find that something isn't working, I can experiment with my own response instead of waiting for a social media or publication platform to make that decision for me.
 
 ## Reason #3: Creative Freedom
 
