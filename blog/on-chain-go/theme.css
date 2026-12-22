@@ -1,0 +1,9 @@
+/* Match the interactive Go boards. */
+.go-article{--article-paper:#171717;--article-text:#ededed;--article-muted:#bbb;--article-border:#555;--article-accent:#8ab4f8;--article-link:#a9c9ff;--article-link-hover:#d4e5ff;--article-color-scheme:dark}
+.go-article .article-header{border-bottom:1px solid #8ab4f8}
+.go-article .article-header::before{content:"●  ○  ·  ON-CHAIN GO";display:block;margin-bottom:24px;color:#8ab4f8;font:700 11px/1.4 Arial,sans-serif;letter-spacing:.14em}
+.go-article .article-header h1{letter-spacing:-.035em}
+.go-article .article-content h2{border-color:#555;color:#8ab4f8}
+.go-article .go-demo{border:1px solid #666}
+.go-article .article-content pre{border:1px solid #666}
+.go-article .article-footer{border-color:#555}
