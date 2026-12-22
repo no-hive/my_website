@@ -1,0 +1,33 @@
+[data-article-theme="pulse"] {
+  --bg: #141416;
+  --text: #f2edf3;
+  --text-dim: #c5b7c7;
+  --line: #57445b;
+  --content-width: 690px;
+
+  --article-paper: var(--bg);
+  --article-topbar-surface: var(--bg);
+  --article-topbar-muted: var(--text-dim);
+  --article-topbar-link: var(--text);
+  --article-text: var(--text);
+  --article-muted: var(--text-dim);
+  --article-border: var(--line);
+  --article-color-scheme: dark;
+  --article-accent: #ff7bfb;
+  --article-link: #ff9ff9;
+  --article-link-hover: #ffd0fd;
+  --article-nav-accent: var(--article-accent);
+  --article-table-heading: #24212a;
+  --article-related-surface: var(--article-paper);
+  --article-related-text: var(--text);
+  --article-related-muted: var(--text-dim);
+
+  --pulse-control: var(--article-accent);
+  --pulse-control-text: #211025;
+  color-scheme: dark;
+}
+
+[data-article-theme="pulse"] ::selection {
+  color: var(--pulse-control-text);
+  background: var(--pulse-control);
+}
