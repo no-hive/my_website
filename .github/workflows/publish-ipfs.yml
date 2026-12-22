@@ -1,0 +1,117 @@
+name: Publish site to IPFS
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Run a safe build without uploading or publishing
+        type: choice
+        options: [build-only]
+        default: build-only
+permissions:
+  contents: read
+concurrency:
+  group: ipfs-site-publication
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate release and build
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == release && "$PRERELEASE" == true ]]; then
+            echo 'Pre-releases are not deployed.'
+            exit 1
+          fi
+          if [[ "$EVENT_NAME" == release ]]; then
+            git fetch --no-tags origin main
+            test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" || { echo 'Release tag must point to the current main commit.'; exit 1; }
+          fi
+          python3 blog/scripts/build.py
+          python3 -m unittest discover -s blog/tests -v
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Pack and verify CAR layout
+        run: |
+          set -euo pipefail
+          npm install --no-save --ignore-scripts ipfs-car@3.1.0
+          (cd dist && ../node_modules/.bin/ipfs-car pack . --no-wrap --output ../site.car)
+          mkdir -p car-check
+          npx --no-install ipfs-car unpack site.car --output car-check
+          diff -qr dist car-check
+      - name: Save validated CAR
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: site-car
+          path: site.car
+          retention-days: 14
+      - name: Upload clean build for review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: public-site
+          path: dist/
+          retention-days: 14
+  publish:
+    if: github.event_name == 'release' && !github.event.release.prerelease
+    needs: build
+    permissions:
+      contents: write # Attach deployment-report.json to the release.
+    runs-on: ubuntu-latest
+    environment: ipfs-production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: public-site
+          path: dist
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Install CAR tool
+        run: npm install --no-save --ignore-scripts ipfs-car@3.1.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: site-car
+      - name: Pin, verify and update IPNS
+        env:
+          FILEBASE_BUCKET: ${{ vars.FILEBASE_BUCKET }}
+          FILEBASE_IPNS_KEY: ${{ vars.FILEBASE_IPNS_KEY }}
+          FILEBASE_IPNS_NAME: ${{ vars.FILEBASE_IPNS_NAME }}
+          FILEBASE_RPC_TOKEN: ${{ secrets.FILEBASE_RPC_TOKEN }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.FILEBASE_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.FILEBASE_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: us-east-1
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_SHA: ${{ github.sha }}
+        run: python3 blog/scripts/publish.py
+      - name: Save deployment record
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ipfs-deployment-record
+          path: deployment-report.json
+          if-no-files-found: ignore
+          retention-days: 90
+      - name: Attach report to release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [[ -f deployment-report.json ]]; then
+            gh release upload "$RELEASE_TAG" deployment-report.json --clobber
+          fi

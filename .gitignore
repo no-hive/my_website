@@ -1,0 +1,8 @@
+/dist/
+/site.car
+/car-check/
+/node_modules/
+/deployment-report.json
+/rollback-report.json
+__pycache__/
+*.py[cod]

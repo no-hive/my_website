@@ -1,0 +1,14 @@
+# INACTIVE DESIGN TEMPLATE. Move to .github/workflows only after implementation.
+name: Publish blog
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: blog-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'TODO validate, build, pin, verify, publish IPNS'
