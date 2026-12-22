@@ -46,6 +46,7 @@ jobs:
         run: |
           set -euo pipefail
           npm install --no-save --ignore-scripts ipfs-car@3.1.0
+          find dist -depth -type d -empty -delete
           (cd dist && ../node_modules/.bin/ipfs-car pack . --no-wrap --output ../site.car)
           mkdir -p car-check
           npx --no-install ipfs-car unpack site.car --output car-check

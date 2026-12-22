@@ -82,7 +82,8 @@ def run():
     print('Previous CID:',previous,'New CID:',cid,'Release:',tag,'Commit:',sha,flush=True)
     subprocess.run(['aws','--endpoint-url','https://s3.filebase.com','s3','cp',str(car),f's3://{bucket}/{object_key}','--metadata','import=car','--no-progress'],check=True)
     head=subprocess.check_output(['aws','--endpoint-url','https://s3.filebase.com','s3api','head-object','--bucket',bucket,'--key',object_key],text=True)
-    server_cid=json.loads(head).get('Metadata',{}).get('cid')
+    metadata={k.lower():v for k,v in json.loads(head).get('Metadata',{}).items()}
+    server_cid=metadata.get('cid')
     if server_cid != cid: raise RuntimeError(f'Filebase returned unexpected root CID: {server_cid}')
     candidates=['index.html','blog/index.html','sitemap.xml','llms.txt']
     candidates += [str(p.relative_to(DIST)) for p in sorted((DIST/'blog').glob('*/article.md'))]

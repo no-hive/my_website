@@ -75,19 +75,23 @@ By then, I already had a small website on Gwei Domains, hosted on IPFS (pinned w
 
 Before publishing my blog, I needed to decide how to structure the site. GitHub is where I maintain the source: articles, code, images, and interactive elements. The website itself is a collection of static files. Each article has its own directory, URL, HTML, Markdown, and any assets or scripts it needs.
 
-The articles share a common structure, navigation, and recommendations, while each can have its own design. Open the [Liquid DAO whitepaper](../liquid-dao-whitepaper-v1/), for example, and you'll see a different design. The text should remain readable without JavaScript. Drafts are marked and given a noindex instruction, but they are still accessible by URL if deployed.
+The articles share a common structure, navigation, and recommendations, while each can have its own design. Open the [Liquid DAO whitepaper](../liquid-dao-whitepaper-v1/), for example, and you'll see a different design. The text remains readable without JavaScript. Drafts stay in the GitHub repository while I work on them, but the production build excludes their pages, cards, and related references.
 
 I also added page metadata, a sitemap, social previews, Markdown copies, and discovery files for AI tools. The reuse policy asks for attribution and a link to the original. These help people and services find my work, though they don't guarantee indexing or that an AI will credit me.
 
-The biggest challenge left was deployment. Until now, I published by setting an IPFS CID in my Gwei domain's website record. A changed site gets a new CID, so how could I automate updates without manually changing that record and paying for a transaction every time?
+The biggest challenge was deployment. I had been publishing by setting an IPFS CID in my Gwei domain's website record. A changed site gets a new CID, so I needed a way to update it without manually changing that record and paying for a transaction every time.
 
 ## Publishing with IPFS
 
-I update the files in GitHub, where their history remains available. The planned publishing workflow will check and build the site, pin the release to IPFS, and verify that it can be retrieved before updating IPNS. If a check fails, the previous verified release should remain available. GitHub Actions already handles some site tasks, but IPFS publishing is not implemented yet.
+I chose to publish the whole static site as a single IPFS directory. GitHub holds the source and its history; a published GitHub release starts an Actions workflow that builds the website and runs its checks. The build includes published articles and leaves drafts in the repository. That lets me work in public without putting unfinished articles on the website.
 
-[Diagram in the web version: planned publishing runs from GitHub through GitHub Actions QA and build, IPFS pinning, retrieval verification, and a signed IPNS update. If checks fail, the previous verified release remains available. Automated publishing is not implemented yet.]
+The workflow packs the build into a CAR archive, uploads it to an IPFS bucket on Filebase, and checks that Filebase returned the expected root CID. It then retrieves pages through a gateway and compares them with the build. Only after those checks does the publishing step request an IPNS update. The IPNS name stays the same; its signed record points to the new CID.
 
-Each IPFS release has a CID identifying its content. Change a file and the website directory gets a new CID; the old CID still identifies the old version. An IPNS name can stay the same while its signed record points to the latest CID. Releases also need to be pinned to remain available.
+[Diagram in the web version: a GitHub release starts checks and a build; Filebase pins the IPFS directory; the workflow verifies it before updating IPNS. Earlier pinned releases can be used for rollback.]
+
+Each CID identifies a particular version of the content. Change a file and the site gets a new CID; the old CID still identifies the old version, as long as the content remains available. Pinning keeps a copy available through the provider. The workflow records the old and new CIDs so an earlier pinned release can be restored if necessary.
+
+Before changing IPNS, the workflow checks that the configured key matches the expected public name and that the release still corresponds to the current `main` commit. The IPNS signing key is managed by Filebase; GitHub Actions uses credentials stored as secrets to communicate with the service. This setup is convenient, but it also means I depend on Filebase for pinning and key management, and on GitHub for this automation. IPFS alone does not guarantee permanent availability.
 
 Gwei Domains accepts both IPFS CIDs and IPNS names as website records:
 
@@ -99,11 +103,11 @@ Gwei Domains accepts both IPFS CIDs and IPNS names as website records:
 
 *Available website content formats on Gwei Domains.*
 
-I plan to set the .gwei record to an IPNS name. The gateway would resolve that name to the current website CID. I could then publish a new IPNS record when the site changes without paying Ethereum gas to update the onchain domain record each time. Setting or changing that domain record can require a transaction. The [Gwei documentation](https://github.com/lucadonnoh/gwei-names#ipfs-and-ipns-contenthash) describes IPNS support, but I still need to test this path with my name and gateway.
+I pointed the .gwei website record at the IPNS name. A gateway resolves that name to the current website CID, so subsequent IPNS updates do not require another Ethereum transaction to change the domain record. Setting or changing the on-chain record can require a transaction. The [Gwei documentation](https://github.com/lucadonnoh/gwei-names#ipfs-and-ipns-contenthash) describes the supported content records.
 
-One option is a fixed-CID website shell that loads separately published articles. The shell stays unchanged, but adding ordinary crawlable article URLs and updating the root sitemap is difficult. The other is to publish the complete static site as a new IPFS release whenever it changes, then use IPNS to keep the public name stable. This gives articles their own paths, but the website CID changes. The final setup still needs to be validated.
+I tested the complete path: a GitHub release triggers the build, Filebase pins the resulting site, and IPNS updates to the verified CID. The site then opens through my .gwei address. IPNS records can be cached, so a new release may not appear everywhere immediately.
 
-Next I need to choose and test the IPFS release setup, secure the IPNS key, verify gateway resolution and record refresh, and make sure I can restore an earlier release. Only then can I automate publication from GitHub.
+The result is a tradeoff I understand: ordinary article URLs and a complete sitemap, a new immutable CID for each release, and a stable name that can point readers to the latest version. I can change providers or revisit parts of this setup later; for now, it gives me a publishing flow I can inspect and maintain.
 
 ## Conclusion
 
