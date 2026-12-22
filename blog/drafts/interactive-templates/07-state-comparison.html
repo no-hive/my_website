@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>07. Switchable chart — Interactive Template</title><style>
+    :root { color-scheme:light; --ink:#1b1b1b; --muted:#666; --line:#d5d5d5; --accent:#2d5cda; --soft:#eff2f8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#fff; color:var(--ink); font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { max-width:760px; padding:54px 24px 100px; margin:0 auto; }
+    h2 { font-size:24px; letter-spacing:-.025em; line-height:1.2; margin:0 0 18px; }
+    p { margin:0 0 20px; } a { color:#264fb7; text-underline-offset:3px; }
+    .example { padding:38px 0 44px; border-bottom:1px solid var(--line); }
+    .example h2 { margin:0 0 24px; font-size:20px; }
+    .example small { color:var(--muted); font-weight:400; font-size:13px; }
+    .demo { max-width:560px; } .hint { color:var(--muted); font-size:13px; margin:12px 0 0; }
+    button, input { font:inherit; } button { color:inherit; cursor:pointer; }
+    button:focus-visible,input:focus-visible,[tabindex]:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:14px 0 0; }
+    .chip,.plain-button { border:1px solid #aaa; background:white; border-radius:6px; padding:5px 11px; font-size:13px; }
+    .chip[aria-pressed="true"] { color:white; background:#222; border-color:#222; }
+    input[type=range] { accent-color:var(--accent); cursor:pointer; }
+    .status { min-height:1.5em; font-size:13px; color:var(--muted); margin:10px 0 0; }
+    .bar-row { display:flex; gap:4px; width:100%; max-width:520px; height:74px; margin-top:20px; }
+    .bar-row span { min-width:0; flex-basis:0; transition:flex-grow .35s ease; border-radius:4px; }
+    .bar-row span:nth-child(1) { background:#b7c9f8; } .bar-row span:nth-child(2) { background:#e1e1e1; } .bar-row span:nth-child(3) { background:#c9dfd0; }
+    @media(max-width:520px) { main { padding:34px 18px 70px; } .builder { grid-template-columns:1fr; } }
+    @media(prefers-reduced-motion:reduce) { .bar-row span { transition:none; } }
+</style></head><body><main><section class="example" id="state-comparison"><h2>07. Switchable chart</h2><div class="demo">
+    <div class="controls" role="group" aria-label="Choose a view"><button class="chip" type="button" data-view="first" aria-pressed="true">First view</button><button class="chip" type="button" data-view="second" aria-pressed="false">Second view</button></div>
+    <div class="bar-row" aria-label="A generic visual comparison"><span style="flex-grow:1"></span><span style="flex-grow:3"></span><span style="flex-grow:0"></span></div>
+  </div></section></main><script>(() => {const s=document.querySelector('#state-comparison'),bars=[...s.querySelectorAll('.bar-row span')];s.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{const vals=b.dataset.view==='first'?[1,3,0]:[1,1,3];bars.forEach((bar,i)=>bar.style.flexGrow=vals[i]);s.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));})();</script></body></html>

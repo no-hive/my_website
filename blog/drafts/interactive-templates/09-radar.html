@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>09. Interactive radar — Interactive Template</title><style>
+    :root { color-scheme:light; --ink:#1b1b1b; --muted:#666; --line:#d5d5d5; --accent:#2d5cda; --soft:#eff2f8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#fff; color:var(--ink); font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { max-width:760px; padding:54px 24px 100px; margin:0 auto; }
+    h2 { font-size:24px; letter-spacing:-.025em; line-height:1.2; margin:0 0 18px; }
+    p { margin:0 0 20px; } a { color:#264fb7; text-underline-offset:3px; }
+    .example { padding:38px 0 44px; border-bottom:1px solid var(--line); }
+    .example h2 { margin:0 0 24px; font-size:20px; }
+    .example small { color:var(--muted); font-weight:400; font-size:13px; }
+    .demo { max-width:560px; } .hint { color:var(--muted); font-size:13px; margin:12px 0 0; }
+    button, input { font:inherit; } button { color:inherit; cursor:pointer; }
+    button:focus-visible,input:focus-visible,[tabindex]:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:14px 0 0; }
+    .chip,.plain-button { border:1px solid #aaa; background:white; border-radius:6px; padding:5px 11px; font-size:13px; }
+    .chip[aria-pressed="true"] { color:white; background:#222; border-color:#222; }
+    input[type=range] { accent-color:var(--accent); cursor:pointer; }
+    .status { min-height:1.5em; font-size:13px; color:var(--muted); margin:10px 0 0; }
+    .radar { display:block; width:min(100%,360px); height:auto; }
+    .radar .grid,.radar .axis { fill:none; stroke:#bbb; stroke-width:1; }
+    .radar .shape { fill:#2d5cda; fill-opacity:.16; stroke:#2d5cda; stroke-width:2; }
+    .radar .point { fill:#222; stroke:#fff; stroke-width:2; cursor:pointer; }
+    .radar .point.is-active { fill:#2d5cda; stroke:#2d5cda; }
+    .radar text { fill:#555; font:12px system-ui,sans-serif; text-anchor:middle; }
+    @media(max-width:520px) { main { padding:34px 18px 70px; } .builder { grid-template-columns:1fr; } }
+    @media(prefers-reduced-motion:reduce) { .bar-row span { transition:none; } }
+</style></head><body><main><section class="example" id="radar"><h2>09. Interactive radar</h2><div class="demo">
+    <svg class="radar" viewBox="0 0 360 300" role="group" aria-label="Generic radar chart with interactive dimensions">
+      <g class="radar-grid" aria-hidden="true"></g><polygon class="shape"/><g class="radar-points"></g><g class="radar-labels" aria-hidden="true"></g>
+    </svg>
+    <p class="status" aria-live="polite">Hover or focus on a point.</p>
+  </div></section></main><script>(() => {
+  const s=document.querySelector('#radar'),svg=s.querySelector('.radar'),grid=s.querySelector('.radar-grid'),shape=s.querySelector('.shape'),group=s.querySelector('.radar-points'),labels=s.querySelector('.radar-labels'),out=s.querySelector('.status'),ns='http://www.w3.org/2000/svg',cx=180,cy=145,r=98,count=8,values=[.7,.48,.8,.62,.75,.45,.68,.55];
+  function point(i,scale){const a=-Math.PI/2+i*Math.PI*2/count;return [cx+Math.cos(a)*r*scale,cy+Math.sin(a)*r*scale]}
+  function node(name,attrs,parent){const el=document.createElementNS(ns,name);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));parent.append(el);return el}
+  for(const scale of [.33,.66,1])node('polygon',{class:'grid',points:Array.from({length:count},(_,i)=>point(i,scale).join(',')).join(' ')},grid);
+  for(let i=0;i<count;i++){const outer=point(i,1),p=point(i,values[i]),label=point(i,1.2);node('line',{class:'axis',x1:cx,y1:cy,x2:outer[0],y2:outer[1]},grid);const t=node('text',{x:label[0],y:label[1]+4},labels);t.textContent=String.fromCharCode(65+i);const dot=node('circle',{class:'point',cx:p[0],cy:p[1],r:7,tabindex:0,role:'button','aria-label':'Dimension '+String.fromCharCode(65+i)},group);const show=()=>{group.querySelectorAll('.point').forEach(x=>x.classList.toggle('is-active',x===dot));out.textContent='Dimension '+String.fromCharCode(65+i)};dot.addEventListener('pointerenter',show);dot.addEventListener('focus',show);dot.addEventListener('click',show)}
+  shape.setAttribute('points',values.map((v,i)=>point(i,v).join(',')).join(' '));
+})();</script></body></html>

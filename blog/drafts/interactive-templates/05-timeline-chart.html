@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>05. Chart with a timeline — Interactive Template</title><style>
+    :root { color-scheme:light; --ink:#1b1b1b; --muted:#666; --line:#d5d5d5; --accent:#2d5cda; --soft:#eff2f8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#fff; color:var(--ink); font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { max-width:760px; padding:54px 24px 100px; margin:0 auto; }
+    h2 { font-size:24px; letter-spacing:-.025em; line-height:1.2; margin:0 0 18px; }
+    p { margin:0 0 20px; } a { color:#264fb7; text-underline-offset:3px; }
+    .example { padding:38px 0 44px; border-bottom:1px solid var(--line); }
+    .example h2 { margin:0 0 24px; font-size:20px; }
+    .example small { color:var(--muted); font-weight:400; font-size:13px; }
+    .demo { max-width:560px; } .hint { color:var(--muted); font-size:13px; margin:12px 0 0; }
+    button, input { font:inherit; } button { color:inherit; cursor:pointer; }
+    button:focus-visible,input:focus-visible,[tabindex]:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:14px 0 0; }
+    .chip,.plain-button { border:1px solid #aaa; background:white; border-radius:6px; padding:5px 11px; font-size:13px; }
+    .chip[aria-pressed="true"] { color:white; background:#222; border-color:#222; }
+    input[type=range] { accent-color:var(--accent); cursor:pointer; }
+    .status { min-height:1.5em; font-size:13px; color:var(--muted); margin:10px 0 0; }
+    .timeline-chart { display:block; width:100%; max-width:520px; height:auto; }
+    .timeline-chart .axis { stroke:#888; stroke-width:1; fill:none; }
+    .timeline-chart .line { stroke:var(--accent); stroke-width:2; fill:none; }
+    .timeline-chart circle { fill:var(--accent); } .timeline-chart .future { opacity:.12; }
+    .timeline-chart .cursor { stroke:#555; stroke-width:1; stroke-dasharray:3 3; }
+    .timeline-controls { display:flex; gap:12px; align-items:center; margin-top:12px; max-width:520px; }
+    .timeline-controls input { flex:1; min-width:0; }
+    @media(max-width:520px) { main { padding:34px 18px 70px; } .builder { grid-template-columns:1fr; } }
+    @media(prefers-reduced-motion:reduce) { .bar-row span { transition:none; } }
+</style></head><body><main><section class="example" id="timeline-chart"><h2>05. Chart with a timeline</h2><div class="demo">
+    <svg class="timeline-chart" viewBox="0 0 520 180" role="img" aria-label="Generic chart with an adjustable timeline">
+      <defs><clipPath id="timeline-clip"><rect x="0" y="0" width="461" height="180"/></clipPath></defs>
+      <path class="axis" d="M24 15 V150 H500"/><path class="line" clip-path="url(#timeline-clip)" d="M40 120 L100 102 L160 110 L220 78 L280 90 L340 55 L400 68 L460 35"/>
+      <g class="timeline-points"><circle cx="40" cy="120" r="4"/><circle cx="100" cy="102" r="4"/><circle cx="160" cy="110" r="4"/><circle cx="220" cy="78" r="4"/><circle cx="280" cy="90" r="4"/><circle cx="340" cy="55" r="4"/><circle cx="400" cy="68" r="4"/><circle cx="460" cy="35" r="4"/></g>
+      <path class="cursor" d="M460 15 V150"/>
+    </svg>
+    <div class="timeline-controls"><button class="plain-button play" type="button">Play</button><input type="range" min="1" max="8" value="8" step="1" aria-label="Explore the timeline"></div>
+  </div></section></main><script>(() => {
+  const s=document.querySelector('#timeline-chart'),range=s.querySelector('input'),button=s.querySelector('.play'),dots=[...s.querySelectorAll('.timeline-points circle')],cursor=s.querySelector('.cursor'),clip=s.querySelector('#timeline-clip rect');let timer=null;
+  function draw(){const step=Number(range.value);dots.forEach((d,i)=>d.classList.toggle('future',i>=step));const x=40+(step-1)*60;cursor.setAttribute('d','M'+x+' 15 V150');clip.setAttribute('width',String(x+1));range.setAttribute('aria-valuetext','Step '+step+' of '+dots.length)}
+  function pause(){if(timer!==null)clearInterval(timer);timer=null;button.textContent='Play'}
+  button.addEventListener('click',()=>{if(timer!==null){pause();return}if(Number(range.value)===dots.length)range.value='1';draw();button.textContent='Pause';timer=setInterval(()=>{const n=Number(range.value);range.value=String(n===dots.length?1:n+1);draw()},500)});
+  range.addEventListener('input',()=>{pause();draw()});draw();
+})();</script></body></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>08. Design playground — Interactive Template</title><style>
+    :root { color-scheme:light; --ink:#1b1b1b; --muted:#666; --line:#d5d5d5; --accent:#2d5cda; --soft:#eff2f8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#fff; color:var(--ink); font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { max-width:760px; padding:54px 24px 100px; margin:0 auto; }
+    h2 { font-size:24px; letter-spacing:-.025em; line-height:1.2; margin:0 0 18px; }
+    p { margin:0 0 20px; } a { color:#264fb7; text-underline-offset:3px; }
+    .example { padding:38px 0 44px; border-bottom:1px solid var(--line); }
+    .example h2 { margin:0 0 24px; font-size:20px; }
+    .example small { color:var(--muted); font-weight:400; font-size:13px; }
+    .demo { max-width:560px; } .hint { color:var(--muted); font-size:13px; margin:12px 0 0; }
+    button, input { font:inherit; } button { color:inherit; cursor:pointer; }
+    button:focus-visible,input:focus-visible,[tabindex]:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:14px 0 0; }
+    .chip,.plain-button { border:1px solid #aaa; background:white; border-radius:6px; padding:5px 11px; font-size:13px; }
+    .chip[aria-pressed="true"] { color:white; background:#222; border-color:#222; }
+    input[type=range] { accent-color:var(--accent); cursor:pointer; }
+    .status { min-height:1.5em; font-size:13px; color:var(--muted); margin:10px 0 0; }
+    .builder { display:grid; gap:20px; grid-template-columns:1fr 1fr; align-items:start; }
+    .builder-controls label { display:block; color:var(--muted); font-size:12px; margin:0 0 5px; }
+    .builder-controls .controls { margin:0 0 16px; }
+    .mockup { --mock-bg:#f0eee8; --mock-radius:4px; --mock-space:14px; --mock-font:system-ui,sans-serif; padding:var(--mock-space); border:1px solid #bbb; border-radius:var(--mock-radius); background:var(--mock-bg); font-family:var(--mock-font); }
+    .mockup .mock-nav { border-bottom:1px solid #aaa; padding-bottom:var(--mock-space); font-size:11px; }
+    .mockup strong { display:block; font-size:21px; margin:var(--mock-space) 0 6px; line-height:1.2; }
+    .mockup p { font-size:12px; line-height:1.4; margin:0; }
+    @media(max-width:520px) { main { padding:34px 18px 70px; } .builder { grid-template-columns:1fr; } }
+    @media(prefers-reduced-motion:reduce) { .bar-row span { transition:none; } }
+</style></head><body><main><section class="example" id="design-playground"><h2>08. Design playground</h2><div class="demo builder">
+    <div class="builder-controls">
+      <label>Palette</label><div class="controls" role="group" aria-label="Palette"><button class="chip" type="button" data-setting="palette" data-value="sand" aria-pressed="true">Sand</button><button class="chip" type="button" data-setting="palette" data-value="blue" aria-pressed="false">Blue</button><button class="chip" type="button" data-setting="palette" data-value="green" aria-pressed="false">Green</button></div>
+      <label>Font</label><div class="controls" role="group" aria-label="Font"><button class="chip" type="button" data-setting="font" data-value="sans" aria-pressed="true">Sans</button><button class="chip" type="button" data-setting="font" data-value="serif" aria-pressed="false">Serif</button><button class="chip" type="button" data-setting="font" data-value="mono" aria-pressed="false">Mono</button></div>
+      <label>Spacing</label><div class="controls" role="group" aria-label="Spacing"><button class="chip" type="button" data-setting="spacing" data-value="compact" aria-pressed="true">Compact</button><button class="chip" type="button" data-setting="spacing" data-value="airy" aria-pressed="false">Airy</button></div>
+      <label>Corners</label><div class="controls" role="group" aria-label="Corners"><button class="chip" type="button" data-setting="corners" data-value="sharp" aria-pressed="true">Sharp</button><button class="chip" type="button" data-setting="corners" data-value="round" aria-pressed="false">Round</button></div>
+    </div>
+    <div class="mockup"><div class="mock-nav">A PERSONAL SITE &nbsp; · &nbsp; ABOUT &nbsp; · &nbsp; BLOG</div><strong>A place for ideas.</strong><p>A small preview to experiment with the look and feel.</p></div>
+  </div></section></main><script>(() => {
+  const s=document.querySelector('#design-playground'),mock=s.querySelector('.mockup'),values={palette:{sand:'#f0eee8',blue:'#e4edff',green:'#e2eee4'},font:{sans:'system-ui,sans-serif',serif:'Georgia,serif',mono:'ui-monospace,monospace'},spacing:{compact:'14px',airy:'26px'},corners:{sharp:'4px',round:'22px'}},props={palette:'--mock-bg',font:'--mock-font',spacing:'--mock-space',corners:'--mock-radius'};
+  s.querySelectorAll('[data-setting]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.setting;mock.style.setProperty(props[key],values[key][b.dataset.value]);s.querySelectorAll('[data-setting="'+key+'"]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
+})();</script></body></html>

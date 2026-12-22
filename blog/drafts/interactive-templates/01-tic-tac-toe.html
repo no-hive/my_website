@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>01. Tic-tac-toe — Interactive Template</title><style>
+    :root { color-scheme:light; --ink:#1b1b1b; --muted:#666; --line:#d5d5d5; --accent:#2d5cda; --soft:#eff2f8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#fff; color:var(--ink); font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { max-width:760px; padding:54px 24px 100px; margin:0 auto; }
+    h2 { font-size:24px; letter-spacing:-.025em; line-height:1.2; margin:0 0 18px; }
+    p { margin:0 0 20px; } a { color:#264fb7; text-underline-offset:3px; }
+    .example { padding:38px 0 44px; border-bottom:1px solid var(--line); }
+    .example h2 { margin:0 0 24px; font-size:20px; }
+    .example small { color:var(--muted); font-weight:400; font-size:13px; }
+    .demo { max-width:560px; } .hint { color:var(--muted); font-size:13px; margin:12px 0 0; }
+    button, input { font:inherit; } button { color:inherit; cursor:pointer; }
+    button:focus-visible,input:focus-visible,[tabindex]:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:14px 0 0; }
+    .chip,.plain-button { border:1px solid #aaa; background:white; border-radius:6px; padding:5px 11px; font-size:13px; }
+    .chip[aria-pressed="true"] { color:white; background:#222; border-color:#222; }
+    input[type=range] { accent-color:var(--accent); cursor:pointer; }
+    .status { min-height:1.5em; font-size:13px; color:var(--muted); margin:10px 0 0; }
+    .ttt { display:grid; grid-template-columns:repeat(3,1fr); width:min(100%,240px); aspect-ratio:1; border-top:1px solid #222; border-left:1px solid #222; }
+    .ttt button { border:0; border-right:1px solid #222; border-bottom:1px solid #222; background:white; font-size:32px; line-height:1; }
+    .ttt button:hover,.go-board button:hover { background:#edf1fb; }
+    @media(max-width:520px) { main { padding:34px 18px 70px; } .builder { grid-template-columns:1fr; } }
+    @media(prefers-reduced-motion:reduce) { .bar-row span { transition:none; } }
+</style></head><body><main><section class="example" id="tic-tac-toe"><h2>01. Tic-tac-toe</h2><div class="demo">
+    <div class="ttt" role="group" aria-label="Tic-tac-toe against the computer"></div>
+    <p class="status" aria-live="polite"></p><button class="plain-button reset" type="button">Reset</button>
+  </div></section></main><script>(() => {
+  const section=document.querySelector('#tic-tac-toe'),board=section.querySelector('.ttt'),status=section.querySelector('.status');
+  const cells=Array(9).fill(''),wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  let locked=false,timer=null;
+  const winner=()=>wins.map(line=>line.map(i=>cells[i])).find(x=>x[0]&&x.every(v=>v===x[0]))?.[0]||(!cells.includes('')?'draw':'');
+  function draw(){const result=winner();board.querySelectorAll('button').forEach((b,i)=>{b.textContent=cells[i];b.disabled=locked||!!result||!!cells[i];b.setAttribute('aria-label','Square '+(i+1)+(cells[i]?', '+cells[i]:' empty'))});status.textContent=result==='draw'?'Draw.':result?result+' wins.':locked?'Computer is thinking.':'Your turn.'}
+  function bot(){const free=cells.map((v,i)=>v?-1:i).filter(i=>i>=0);let pick;for(const mark of ['O','X']){pick=free.find(i=>{cells[i]=mark;const won=winner()===mark;cells[i]='';return won});if(pick!==undefined)break}if(pick===undefined)pick=free[Math.floor(Math.random()*free.length)];if(pick!==undefined)cells[pick]='O';locked=false;draw()}
+  for(let i=0;i<9;i++){const b=document.createElement('button');b.type='button';b.addEventListener('click',()=>{if(locked||winner()||cells[i])return;cells[i]='X';if(winner()){draw();return}locked=true;draw();timer=setTimeout(bot,300)});board.append(b)}
+  section.querySelector('.reset').addEventListener('click',()=>{clearTimeout(timer);cells.fill('');locked=false;draw()});draw();
+})();</script></body></html>
