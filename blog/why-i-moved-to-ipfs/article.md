@@ -10,7 +10,7 @@ Independent publishing in the age of AI-generated content, and the architecture 
 
 This is an interactive board where an algorithm plays tic-tac-toe with you. It's only a small example of what I can make inside my own articles. Medium wouldn't have let me do this. But let me tell you more about why I decided to move to my own blog. And if you'd rather go straight to how I'm building it, [click here](#architecture).
 
-For those of you willing to stay a little longer, let's start at the beginning. I've always written down my ideas, but for a long time I never published them. About two years ago, when I started working on my own projects, I realized that I needed to write about them. There were articles, X posts, and copy for landing pages. The more projects I worked on, the more text I wrote, and little by little I was learning how to write.
+For those of you willing to stay a little longer, let's start! About two years ago, when I started working on my own projects, I realized that I needed to write about them. There were articles, X posts, and copy for landing pages. The more projects I worked on, the more text I wrote, and little by little I was learning how to write.
 
 Around that time, I discovered Medium. I really loved its minimalism. I had a strange feeling that if I wrote there, it would look much more professional, as my text would be plain but powerful. In a way, that worked: at the very least, I started treating my work professionally after seeing what other people do on Medium. I can't say I published a lot. Over two years, I ended up with around ten pieces, from small to medium-sized ones.
 
@@ -20,38 +20,35 @@ So here are the four reasons I finally decided to move away from Medium:
 
 ## Reason #1: Content Factories
 
-I hoped Medium would help my original work find its readers. When AI slop first appeared, I imagined the future split in two: 80% cheap AI content and 20% distinctive, human-made premium work. I thought I could stay in that 20% by simply continuing to make good work and avoiding slop.
+I hoped Medium would help my original work find its readers. When AI slop first appeared, we all imagined the future split in two: cheap AI mass content on one side and distinctive, human-made premium work on the other. I thought I could stay in that second group simply by continuing to make good work and avoiding slop.
 
-But AI became good enough to enter our daily routines, and the boundary started to blur. Human-made, AI-assisted, and AI-generated content increasingly compete side by side. What I expected to be obvious slop can become polished enough to blend into that shared market.
+Then I [saw](https://t.me/disruptors_official/4209) an interesting idea: the two worlds may not stay separate. Obvious, low-quality AI slop and content explicitly valued for being human-made may each occupy a relatively small niche, while the broad middle becomes a shared market for human and high-quality AI content:
 
-So now I picture a different split: 1% content explicitly valued for being human-made, 98% human and AI content side by side, and 1% obvious AI slop. These aren't measured statistics; they're a way to show how I see the shift.
-
-<!-- EDITORIAL TODO: Insert a selected paragraph from the Disruptor post “Is AI Slop Dying Out? Mostly Yes, But There Is a Very Big Caveat” about expectations versus reality for human and AI content. Credit the author and link directly to the original post. Channel: https://t.me/+l7boXXsrK8diZDIy (invite link only; find and verify the exact post URL before publication). Select the paragraph with the author; do not treat illustrative chart percentages as the source's data. -->
 [Interactive chart in the web version: Expectation shows 20% human-made premium and 80% obvious AI slop. Reality shows 1% human-made premium, 98% human and AI content side by side, and 1% obvious AI slop. These figures are illustrative.]
 
-I use AI myself, and I don't think human-made work is automatically better. But the ideas, their order, and the story are mine. AI is a tool I use to express them, not a source of disconnected artifacts. I don't want to compete with content factories or shape everything I make around an algorithm.
+I use AI myself, and I don't think human-made work is automatically better. But I believe that the more you write yourself, the more you care about your work, and the better the result. So yes, I aim to be in that 1% of this harsh reality.
 
-I want to spend more time on each piece, aim for the best quality I can, and make things for myself first. This blog gives people interested in my ideas a place to find them.
+Also I simply don't want to compete with content factories or shape everything I make around an algorithm. I want to spend more time on each piece, aim for the best quality I can, and make things for myself first. This blog gives people interested in my ideas a place to find them.
 
 ## Reason #2: AI & Attribution
 
-More and more, AI systems sit between people and the information they are looking for. I think we are moving toward a world where, especially when someone actively searches for an answer, an AI assistant may read and summarize the sources before the person ever sees them. As I said above, I don't want to compete with recommendation feeds and content factories. But search raises a different question: even if I have written the best answer to someone's question, how will that person find me if an AI gives them the answer?
+More and more, AI systems sit between people and the information they are looking for. As I said above, I don't want to compete with recommendation feeds and content factories. But search raises a different question: even if I have written the best answer to someone's question, how will that person find me if an AI gives them the answer?
 
 That made me think about who has access to my work and what they can do with it. Can an AI system read it? Can it use the content in an answer? Can a model be trained on it? When my work is on a platform, I can choose one whose rules I prefer, but I don't control those rules myself. I also don't necessarily know which outside services crawl the platform or whether every party follows its terms.
 
-With my own site, I can make those choices and take responsibility for them. I can publish my own terms, decide what access to permit where the infrastructure allows it, and test how different services treat my pages. The tradeoff is that I am also responsible for maintaining those settings and protecting my work. And a public site — especially content distributed through IPFS — cannot guarantee that everyone will obey a policy or prevent someone from making copies.
+With my own site, I can make those choices and take responsibility for them. I can publish my own terms (and already have), decide what access to permit where the infrastructure allows it, and test how different services treat my pages. The tradeoff is that I am also responsible for maintaining those settings and protecting my work.
 
-For now, my position is simple: AI can use my work, but I want to be credited and linked to when it does. I've put that request in the site's reuse policy and discovery files. I don't expect it to work perfectly, and I don't know whether every system will follow it, but now I have a starting point that I can test and improve. If I find that something isn't working, I can experiment with my own response instead of waiting for a platform to make that decision for me.
+For now, my position is AI-neutral: AI can use my work, but I want to be credited and linked to when it does. I've put that request in the site's reuse policy and discovery files. If I find that something isn't working, I can experiment with my own response instead of waiting for a social media or publication platform to make that decision for me.
 
 ## Reason #3: Creative Freedom
 
-While testing [Pulse Hook](https://pulse-hook.mintlify.site/introduction) (my Uniswap Hook Incubator capstone project), I wanted readers to explore the results through interactive charts. I started writing the article on Medium, but I would have had to rely on GIFs or video. That felt like a workaround. A GIF plays on its own, so readers can't control it or pause when they need to. With infographics, being able to see the changes and stop at any moment matters; otherwise it can all become visual noise.
+While testing [Pulse Hook](https://pulse-hook.mintlify.site/introduction) (my [Uniswap Hook Incubator](https://atrium.academy/uniswap) capstone project), I wanted readers to explore the results through interactive charts. I started writing the article on Medium, but I would have had to rely on GIFs or video. However, a GIF plays on its own, so readers can't control it or pause when they need to. With infographics, being able to see the changes and stop at any moment matters; otherwise it can all become visual noise.
 
 [Interactive illustration in the web version: an illustrative pool-fee chart with ordinary and high-tip swaps. Press Play or use the slider to explore the blocks. The dots are examples, not test results.]
 
 *My next article will include interactive charts like this.*
 
-On my own blog, I can combine text, interactive elements, and a design that fits each piece. AI tools make it faster for me to build them. The work of [Bartosz Ciechanowski](https://ciechanow.ski/cameras-and-lenses/) and [Red Blob Games](https://www.redblobgames.com/pathfinding/a-star/introduction.html) shows the kind of articles I would like to create.
+On my own blog, I can combine text, interactive elements, and a design that fits each piece. AI tools make it faster for me to build them. The work of [Bartosz Ciechanowski](https://ciechanow.ski/cameras-and-lenses/) and [Red Blob Games](https://www.redblobgames.com/pathfinding/a-star/introduction.html) shows the kind of articles I would like to create myself.
 
 ## Reason #4: Keep It Tidy
 
@@ -59,19 +56,19 @@ When my work is scattered across platforms, even a changed project link can mean
 
 [Interactive illustration in the web version: “Treat all your career as a monorepo.” Drag the labels connected to GitHub.]
 
-I can update references or create another version of an article from the same source. Alongside GitHub, I use X for short ideas and conversations. Together, they cover most of my online presence.
+I can update references or create another version of an article from the same source. Alongside GitHub, I use X for short ideas and conversations. Together, they cover my online presence, and I love the new setup.
 
 ## Finally leaving Medium
 
-Just as I was about to leave Medium, I started getting invited to write for several publications at once. Those invitations could have improved my reach, but by then I was already clear on these four reasons. They didn't change my mind, so I left.
+Just as I was about to leave Medium, I started getting invited to write for several publications at once. Those invitations could have improved my reach, but by then I was already clear on these four reasons. They didn't change my mind, and I left.
 
 <a id="architecture"></a>
 
 ## Blog Architecture
 
-By then, I already had a small website on Gwei Domains, hosted on IPFS (pinned with Pinata). It had already been mentioned in a lot of places, so I wanted to keep it there. I also enjoyed publishing through Gwei Domains: it was fast and convenient, and the address was short and beautiful without feeling overused.
+By then, I already had a small website on Gwei Domains, hosted on IPFS (pinned with Pinata). The domain had already been mentioned in a lot of places, so I wanted to keep it there. I also enjoyed publishing through Gwei Domains: it was fast and convenient, and the address was short and beautiful without feeling overused.
 
-> *[Gwei Domains](https://gwei.domains/) provides names on Ethereum that can point to website content. A gateway makes a .gwei name accessible in an ordinary browser — in my case, at [no-hive.gwei.limo](https://no-hive.gwei.limo/).*
+> *[Gwei Domains](https://gwei.domains/) is an Ethereum naming project where people can register .gwei names represented by NFTs. A name can point to a wallet address or website content stored on IPFS, IPNS, or Swarm. Its core naming contract has no administrator and cannot be upgraded. Since .gwei names do not resolve directly in most browsers, a gateway looks up the name and serves its content over the web — in my case, at [no-hive.gwei.limo](https://no-hive.gwei.limo/).*
 
 Before publishing my blog, I needed to decide how to structure the site. GitHub is where I maintain the source: articles, code, images, and interactive elements. The website itself is a collection of static files. Each article has its own directory, URL, HTML, Markdown, and any assets or scripts it needs.
 
@@ -105,13 +102,15 @@ Gwei Domains accepts both IPFS CIDs and IPNS names as website records:
 
 I pointed the .gwei website record at the IPNS name. A gateway resolves that name to the current website CID, so subsequent IPNS updates do not require another Ethereum transaction to change the domain record. Setting or changing the on-chain record can require a transaction. The [Gwei documentation](https://github.com/lucadonnoh/gwei-names#ipfs-and-ipns-contenthash) describes the supported content records.
 
-I tested the complete path: a GitHub release triggers the build, Filebase pins the resulting site, and IPNS updates to the verified CID. The site then opens through my .gwei address. IPNS records can be cached, so a new release may not appear everywhere immediately.
+I tested the complete path: a GitHub release triggers the build, Filebase pins the resulting site, and IPNS updates to the verified CID. The site then opens through my .gwei address. IPNS records can be cached, so a new release may not appear everywhere immediately. However, that's fine, considering I'm expecting a few dozen readers for now.
 
-The result is a tradeoff I understand: ordinary article URLs and a complete sitemap, a new immutable CID for each release, and a stable name that can point readers to the latest version. I can change providers or revisit parts of this setup later; for now, it gives me a publishing flow I can inspect and maintain.
+As a result, I get ordinary article URLs and a complete sitemap, a new immutable CID for each release, and a stable name that points readers to the latest version. I can change providers or revisit parts of this setup later; for now, it gives me a publishing flow I can inspect and maintain.
 
 ## Conclusion
 
-Beyond the reasons for moving and the technical details of how I'm building this blog, there is something else. Making a place for my work has given me a feeling that's become rare on the internet: having a small, warm corner of my own. I really value that, and that's why I want to stay here for a really long time.
+I moved my writing into one place that I can shape myself: away from the pressure to compete with content factories, with my own approach to AI access and attribution, and with the freedom to build interactive articles. Keeping the website and its content together on GitHub, then publishing them through IPFS and IPNS, gives me a setup I can maintain and develop alongside my work.
+
+Beyond the reasons for moving and the technical details of how I built this blog, there is something else. Creating a space of my own for my writing has given me a feeling that has become rare in an era when the Dead Internet Theory feels closer to reality: I have a warm, lively, protected corner of the internet that is mine.
 
 ![An animated monkey.](https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExanZxaTIxZHNha3F2NXc3OTNod3lkYzRncDBwOGN6cGZ2bDUwZnBmZyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/OiC5BKaPVLl60/giphy.gif)
 
