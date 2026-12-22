@@ -2,6 +2,9 @@ name: Publish site to IPFS
 on:
   release:
     types: [published]
+  push:
+    branches: [staging]
+    paths: [.github/workflows/publish-ipfs.yml]
   workflow_dispatch:
     inputs:
       mode:
@@ -16,6 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: github.event_name != 'push' || github.event.head_commit.message == '[ipfs-test-once]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -116,7 +120,7 @@ jobs:
             gh release upload "$RELEASE_TAG" deployment-report.json --clobber
           fi
   test-upload:
-    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'test-upload'
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'test-upload') || (github.event_name == 'push' && github.event.head_commit.message == '[ipfs-test-once]')
     needs: build
     runs-on: ubuntu-latest
     environment: ipfs-production
