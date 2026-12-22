@@ -60,15 +60,15 @@ I can update references or create another version of an article from the same so
 
 ## Finally leaving Medium
 
-Just as I was about to leave Medium, I started getting invited to write for several publications at once. Those invitations could have improved my reach, but by then I was already clear on these four reasons. They didn't change my mind, so I left.
+Just as I was about to leave Medium, I started getting invited to write for several publications at once. Those invitations could have improved my reach, but by then I was already clear on these four reasons. They didn't change my mind, and I left.
 
 <a id="architecture"></a>
 
 ## Blog Architecture
 
-By then, I already had a small website on Gwei Domains, hosted on IPFS (pinned with Pinata). It had already been mentioned in a lot of places, so I wanted to keep it there. I also enjoyed publishing through Gwei Domains: it was fast and convenient, and the address was short and beautiful without feeling overused.
+By then, I already had a small website on Gwei Domains, hosted on IPFS (pinned with Pinata). The domain had already been mentioned in a lot of places, so I wanted to keep it there. I also enjoyed publishing through Gwei Domains: it was fast and convenient, and the address was short and beautiful without feeling overused.
 
-> *[Gwei Domains](https://gwei.domains/) provides names on Ethereum that can point to website content. A gateway makes a .gwei name accessible in an ordinary browser — in my case, at [no-hive.gwei.limo](https://no-hive.gwei.limo/).*
+> *[Gwei Domains](https://gwei.domains/) is an Ethereum naming project where people can register .gwei names represented by NFTs. A name can point to a wallet address or website content stored on IPFS, IPNS, or Swarm. Its core naming contract has no administrator and cannot be upgraded. Since .gwei names do not resolve directly in most browsers, a gateway looks up the name and serves its content over the web — in my case, at [no-hive.gwei.limo](https://no-hive.gwei.limo/).*
 
 Before publishing my blog, I needed to decide how to structure the site. GitHub is where I maintain the source: articles, code, images, and interactive elements. The website itself is a collection of static files. Each article has its own directory, URL, HTML, Markdown, and any assets or scripts it needs.
 
