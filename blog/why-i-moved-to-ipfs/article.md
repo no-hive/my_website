@@ -26,7 +26,7 @@ Then I [saw](https://t.me/disruptors_official/4209) an interesting idea: the two
 
 [Interactive chart in the web version: Expectation shows 20% human-made premium and 80% obvious AI slop. Reality shows 1% human-made premium, 98% human and AI content side by side, and 1% obvious AI slop. These figures are illustrative.]
 
-I use AI myself, and I don't think human-made work is automatically better. But the ideas, their order, and the story are mine. AI is a tool I use to express them, not a source of disconnected artifacts. I don't want to compete with content factories or shape everything I make around an algorithm.
+I use AI myself, and I don't think human-made work is automatically better. But I believe that the more you write yourself, the more you care about your work, and the better the result. So yes, I aim to be in that 1% of this harsh reality.
 
 I want to spend more time on each piece, aim for the best quality I can, and make things for myself first. This blog gives people interested in my ideas a place to find them.
 
