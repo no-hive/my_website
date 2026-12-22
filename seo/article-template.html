@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Build-time template only. Escape all substitutions; serialize JSON-LD safely. -->
+<title>no-hive - {{title}}</title><meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:title" content="{{title}}"><meta property="og:description" content="{{description}}"><meta property="og:url" content="{{canonical}}"><meta property="og:image" content="{{image}}">
+<meta property="article:published_time" content="{{datePublished}}"><meta property="article:modified_time" content="{{dateModified}}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{{title}}"><meta name="twitter:description" content="{{description}}"><meta name="twitter:image" content="{{image}}">
+<script type="application/ld+json">{{jsonLd}}</script><link rel="license" href="https://no-hive.gwei.limo/license.html"><link rel="license" type="application/rsl+xml" href="https://no-hive.gwei.limo/license.xml"><link rel="alternate" type="text/markdown" href="{{canonical}}article.md"><link rel="stylesheet" href="../../components/article-header/style.css"><link rel="stylesheet" href="../../components/content-card/style.css">
+<link rel="stylesheet" href="../../components/typography/style.css">
+<link rel="stylesheet" href="../../components/design-system/tokens.css">
+<link rel="stylesheet" href="../../components/article-related/style.css">
+</head><body>
+<div class="article-topbar">
+  <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="{{articles}}">&lt; Blog</a></nav>
+  <div class="article-meta"><a rel="author" href="{{home}}">no-hive</a><span aria-hidden="true">·</span><time datetime="{{datePublished}}">{{displayDate}}</time></div>
+</div>
+<nav class="article-toc" aria-label="Article contents" hidden><div class="toc-title">On this page</div><ol></ol></nav><main class="article-page"><article>
+<header class="article-header">
+  <h1>{{title}}</h1>
+  <p class="article-summary">{{description}}</p>
+</header>
+<div class="article-content">{{renderedArticleHtml}}</div></article></main><footer class="article-attribution"><a href="../../license.html">Reuse with attribution</a><a href="{{canonical}}article.md">Markdown version</a></footer>
+<!-- related-articles:start -->
+<!-- related-articles:end -->
+<script>(()=>{const nav=document.querySelector('.article-toc'),list=nav.querySelector('ol'),heads=[...document.querySelectorAll('.article-content h2')],used=new Set([...document.querySelectorAll('[id]')].map(e=>e.id));if(!heads.length)return;const links=heads.map((h,i)=>{if(!h.id){let base=h.textContent.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'section',id=base,n=2;while(used.has(id))id=base+'-'+n++;h.id=id;used.add(id)}const li=document.createElement('li'),a=document.createElement('a');a.href='#'+encodeURIComponent(h.id);a.textContent=h.textContent;li.append(a);list.append(li);return a});nav.hidden=false;function sync(){let active=0;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<=100)active=i});links.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}addEventListener('scroll',sync,{passive:true});sync()})();</script></body></html>

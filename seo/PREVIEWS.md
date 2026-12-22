@@ -1,0 +1,3 @@
+# Social link previews
+
+Run `python -m pip install Pillow==11.3.0` and `python seo/generate-previews.py` on Linux with DejaVu Sans installed. GitHub Actions runs this on HTML or image changes and commits the generated PNGs and metadata. Each canonical page and article gets a 1200 × 630 PNG, with article artwork from the blog card when available. Redirect aliases use their destination. Preview images and HTML must be deployed together; the canonical domain must resolve publicly for social crawlers. The static 404 page must be configured as the fallback by the hosting gateway; IPFS gateways may not support custom HTTP 404 handling.

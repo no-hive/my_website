@@ -1,0 +1,27 @@
+name: Social previews
+on:
+  push:
+    branches: [feature/interactive-blog, main]
+    paths: ['**/*.html', 'images/**', 'seo/generate-previews.py', 'blog/scripts/sync-related.py', '.github/workflows/social-previews.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==11.3.0
+      - run: python blog/scripts/sync-related.py
+      - run: python seo/generate-previews.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/previews '*.html'
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate social link previews"
+            git push
+          fi

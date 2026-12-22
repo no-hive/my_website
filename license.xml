@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rsl xmlns="https://rslstandard.org/rsl">
+  <content url="/articles/">
+    <license><payment type="attribution"><standard>https://no-hive.gwei.limo/license.html</standard></payment></license>
+    <copyright type="person" contactUrl="https://no-hive.gwei.limo/contact/">no-hive</copyright>
+  </content>
+  <content url="/llms-full.txt">
+    <license><payment type="attribution"><standard>https://no-hive.gwei.limo/license.html</standard></payment></license>
+  </content>
+</rsl>
