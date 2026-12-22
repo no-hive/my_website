@@ -42,7 +42,7 @@ For now, my position is AI-neutral: AI can use my work, but I want to be credite
 
 ## Reason #3: Creative Freedom
 
-While testing [Pulse Hook](https://pulse-hook.mintlify.site/introduction) (my Uniswap Hook Incubator capstone project), I wanted readers to explore the results through interactive charts. I started writing the article on Medium, but I would have had to rely on GIFs or video. That felt like a workaround. A GIF plays on its own, so readers can't control it or pause when they need to. With infographics, being able to see the changes and stop at any moment matters; otherwise it can all become visual noise.
+While testing [Pulse Hook](https://pulse-hook.mintlify.site/introduction) (my [Uniswap Hook Incubator](https://atrium.academy/uniswap) capstone project), I wanted readers to explore the results through interactive charts. I started writing the article on Medium, but I would have had to rely on GIFs or video. That felt like a workaround. A GIF plays on its own, so readers can't control it or pause when they need to. With infographics, being able to see the changes and stop at any moment matters; otherwise it can all become visual noise.
 
 [Interactive illustration in the web version: an illustrative pool-fee chart with ordinary and high-tip swaps. Press Play or use the slider to explore the blocks. The dots are examples, not test results.]
 
