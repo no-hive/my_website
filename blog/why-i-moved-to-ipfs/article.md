@@ -28,7 +28,7 @@ Then I [saw](https://t.me/disruptors_official/4209) an interesting idea: the two
 
 I use AI myself, and I don't think human-made work is automatically better. But I believe that the more you write yourself, the more you care about your work, and the better the result. So yes, I aim to be in that 1% of this harsh reality.
 
-I want to spend more time on each piece, aim for the best quality I can, and make things for myself first. This blog gives people interested in my ideas a place to find them.
+Also I simply don't want to compete with content factories or shape everything I make around an algorithm. I want to spend more time on each piece, aim for the best quality I can, and make things for myself first. This blog gives people interested in my ideas a place to find them.
 
 ## Reason #2: AI & Attribution
 
