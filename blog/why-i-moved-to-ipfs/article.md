@@ -32,7 +32,7 @@ Also I simply don't want to compete with content factories or shape everything I
 
 ## Reason #2: AI & Attribution
 
-More and more, AI systems sit between people and the information they are looking for. I think we are moving toward a world where, especially when someone actively searches for an answer, an AI assistant may read and summarize the sources before the person ever sees them. As I said above, I don't want to compete with recommendation feeds and content factories. But search raises a different question: even if I have written the best answer to someone's question, how will that person find me if an AI gives them the answer?
+More and more, AI systems sit between people and the information they are looking for. As I said above, I don't want to compete with recommendation feeds and content factories. But search raises a different question: even if I have written the best answer to someone's question, how will that person find me if an AI gives them the answer?
 
 That made me think about who has access to my work and what they can do with it. Can an AI system read it? Can it use the content in an answer? Can a model be trained on it? When my work is on a platform, I can choose one whose rules I prefer, but I don't control those rules myself. I also don't necessarily know which outside services crawl the platform or whether every party follows its terms.
 
