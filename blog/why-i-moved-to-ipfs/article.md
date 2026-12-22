@@ -108,6 +108,8 @@ As a result, I get ordinary article URLs and a complete sitemap, a new immutable
 
 ## Conclusion
 
+I moved my writing into one place that I can shape myself: away from the pressure to compete with content factories, with my own approach to AI access and attribution, and with the freedom to build interactive articles. Keeping the website and its content together on GitHub, then publishing them through IPFS and IPNS, gives me a setup I can maintain and develop alongside my work.
+
 Beyond the reasons for moving and the technical details of how I built this blog, there is something else. Creating a space of my own for my writing has given me a feeling that has become rare in an era when the Dead Internet Theory feels closer to reality: I have a warm, lively, protected corner of the internet that is mine.
 
 ![An animated monkey.](https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExanZxaTIxZHNha3F2NXc3OTNod3lkYzRncDBwOGN6cGZ2bDUwZnBmZyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/OiC5BKaPVLl60/giphy.gif)
