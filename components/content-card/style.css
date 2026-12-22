@@ -45,3 +45,12 @@
   html:not(:has(.article-page)) .project-name{font-size:18px;line-height:1.2}
   html:not(:has(.article-page)) .project-desc,html:not(:has(.article-page)) .project-cta{font-size:12px;line-height:1.4}
 }
+
+/* Project cards: image and title above a full-width description on phones. */
+@media(max-width:556px){
+  #page-experience .project-card{grid-template-columns:min(34%,120px) minmax(0,1fr);grid-template-rows:auto auto;min-height:0}
+  #page-experience .project-icon{grid-column:1;grid-row:1;width:100%;height:auto;aspect-ratio:1}
+  #page-experience .project-body{display:contents}
+  #page-experience .project-name{grid-column:2;grid-row:1;align-self:center;padding:var(--space-3) var(--space-5) var(--space-3) var(--space-3)}
+  #page-experience :is(.project-desc,.project-cta){grid-column:1 / -1;grid-row:2;align-self:start;padding:var(--space-3) var(--space-3) 28px;margin:0}
+}
