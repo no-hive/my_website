@@ -1,0 +1,38 @@
+.projects{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--card-gap)}
+.project-card{--card-size:var(--card-height);--cover-color:#efa0ed;display:grid;grid-template-columns:var(--card-size) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:var(--card-size);position:relative;background:#fff;color:#111;border:0;outline:0;box-shadow:none;text-decoration:none;transition:background-color .2s ease;overflow:hidden}
+.project-card:hover,.project-card:focus-visible{background:var(--cover-color)}
+.project-card:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.project-card::after{content:"";position:absolute;top:var(--space-3);right:var(--space-3);width:var(--card-corner);height:var(--card-corner);box-sizing:border-box;border-top:4.5px solid var(--cover-color);border-right:4.5px solid var(--cover-color);transition:border-color .2s ease;pointer-events:none}
+.project-icon{display:block;width:var(--card-size);height:var(--card-size);min-width:0;min-height:0;grid-row:1;object-fit:cover;aspect-ratio:1;background:var(--cover-color);filter:none}
+.project-card{isolation:isolate}
+
+.project-body{display:flex;flex-direction:column;justify-content:center;justify-content:safe center;grid-column:2;grid-row:1;gap:var(--space-2);min-width:0;min-height:0;padding:var(--space-4) var(--space-5) var(--space-4) var(--space-4);overflow:auto}
+.project-name{font-size:var(--fs-heading);font-weight:500;color:#111}
+.project-desc,.project-cta{font-size:var(--fs-body);line-height:1.5;color:#444;margin:0}
+.project-year{position:absolute;right:var(--space-3);bottom:var(--space-2);margin:0;font-size:var(--fs-body);color:#555;pointer-events:none}
+
+@media(max-width:506px){.project-card{--card-size:var(--card-height)}.project-body{padding:var(--space-3) var(--space-5) var(--space-4) var(--space-3);gap:var(--space-1)}.project-year{right:var(--space-2);bottom:var(--space-1)}}
+@media(prefers-reduced-motion:reduce){.project-card{transition:none}}
+
+.project-card:hover :is(.project-name,.project-desc,.project-cta,.project-year),.project-card:focus-visible :is(.project-name,.project-desc,.project-cta,.project-year){color:var(--hover-text,#111)}
+.project-card:hover::after,.project-card:focus-visible::after{border-color:var(--cover-dark,#222)}
+
+@media(min-width:507px) and (max-width:556px){html:not(:has(.article-page)) .project-card{--card-size:var(--card-height)}html:not(:has(.article-page)) .project-body{padding:var(--space-3) var(--space-5) var(--space-4) var(--space-3);gap:var(--space-1)}html:not(:has(.article-page)) .project-year{right:var(--space-2);bottom:var(--space-1)}}
+
+/* Blend the MIT cover into its card when its hover color is visible. */
+.project-card[href$="/how-mit-license-became-the-super-power-of-crypto/"]::before {
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0 auto 0 calc(var(--card-size) * .72);
+  width:calc(var(--card-size) * .28);
+  background:linear-gradient(to right,transparent,var(--cover-color));
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease;
+}
+.project-card[href$="/how-mit-license-became-the-super-power-of-crypto/"]:hover::before,
+.project-card[href$="/how-mit-license-became-the-super-power-of-crypto/"]:focus-visible::before { opacity:1; }
+@media(prefers-reduced-motion:reduce) {
+  .project-card[href$="/how-mit-license-became-the-super-power-of-crypto/"]::before { transition:none; }
+}
