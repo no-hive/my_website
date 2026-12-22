@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Build-time template only. Escape all substitutions; serialize JSON-LD safely. -->
+<title>no-hive - How and Why I Completely Moved to a Personal Blog on IPFS</title><meta name="description" content="Independent publishing in the age of AI-generated content, and the architecture of a personal blog on IPFS.">
+<link rel="canonical" href="https://no-hive.gwei.limo/blog/why-i-moved-to-ipfs/"><meta name="robots" content="noindex,follow">
+<meta property="og:type" content="article"><meta property="og:title" content="no-hive - How and Why I Completely Moved to a Personal Blog on IPFS"><meta property="og:description" content="Independent publishing in the age of AI-generated content, and the architecture of a personal blog on IPFS."><meta property="og:url" content="https://no-hive.gwei.limo/blog/why-i-moved-to-ipfs/">
+
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="no-hive - How and Why I Completely Moved to a Personal Blog on IPFS"><meta name="twitter:description" content="Independent publishing in the age of AI-generated content, and the architecture of a personal blog on IPFS.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How and Why I Completely Moved to a Personal Blog on IPFS","description":"Independent publishing in the age of AI-generated content, and the architecture of a personal blog on IPFS.","author":{"@type":"Person","name":"no-hive"},"mainEntityOfPage":"https://no-hive.gwei.limo/blog/why-i-moved-to-ipfs/","inLanguage":"en"}</script><link rel="license" href="https://no-hive.gwei.limo/license.html"><link rel="license" type="application/rsl+xml" href="https://no-hive.gwei.limo/license.xml"><link rel="alternate" type="text/markdown" href="article.md"><link rel="stylesheet" href="../../components/article-header/style.css"><link rel="stylesheet" href="../../components/content-card/style.css">
+<link rel="stylesheet" href="../../components/typography/style.css">
+<link rel="stylesheet" href="../../components/design-system/tokens.css">
+<meta property="og:image" content="https://no-hive.gwei.limo/images/previews/why-i-moved-to-ipfs.png"><meta name="twitter:image" content="https://no-hive.gwei.limo/images/previews/why-i-moved-to-ipfs.png"><meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<link rel="stylesheet" href="../../components/article-related/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@800&display=swap">
+<link rel="stylesheet" href="theme.css">
+</head><body class="ipfs-page">
+<div class="article-topbar">
+  <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="../">&lt; Blog</a></nav>
+  <div class="article-meta"><a rel="author" href="../../">no-hive</a><span aria-hidden="true">·</span><span class="article-status">Draft</span></div>
+</div>
+<nav class="article-toc" aria-label="Article contents" hidden><div class="toc-title">On this page</div><ol></ol></nav><main class="article-page ipfs-article"><article>
+<header class="article-header">
+  <div class="ipfs-masthead"><span>NO-HIVE</span><span>ESSAY</span></div>
+  <div class="ipfs-weather" role="group" aria-label="Article colors" hidden>
+    <button type="button" data-weather-choice="sunny" aria-label="Sunny colors" title="Sunny colors" aria-pressed="true"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="5"/><path d="M14 2v3 M14 23v3 M2 14h3 M23 14h3 M5.5 5.5l2.2 2.2 M20.3 20.3l2.2 2.2 M22.5 5.5l-2.2 2.2 M7.7 20.3l-2.2 2.2"/></svg></button>
+    <button type="button" data-weather-choice="cloudy" aria-label="Cloudy colors" title="Cloudy colors" aria-pressed="false"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 21 C3 21 2 18.6 2.5 16 C3 13.6 5.3 12.3 7.5 12.7 C8.1 8.9 10.8 6.8 14.2 7 C17.5 7.1 19.9 9.3 20.1 12.3 C23.4 11.9 25.7 13.9 25.7 16.8 C25.7 19.5 23.7 21 20.8 21 Z"/></svg></button>
+  </div>
+  <div class="ipfs-hero">
+    <h1 class="ipfs-headline"><span class="ipfs-headline-line">How and Why I Completely</span> <span class="ipfs-headline-line">Moved from <span class="ipfs-title-medium">Medium</span> to a</span> <span class="ipfs-headline-line">Personal Blog on <span class="ipfs-title-ipfs">IPFS</span></span></h1>
+  </div>
+</header>
+<div class="article-content"><h2>Introduction</h2>
+<p><strong>If you want to understand why I'm here in 15 seconds, here you go:</strong></p>
+<section class="ipfs-game" aria-label="Tic-tac-toe against the computer">
+  <div class="ipfs-game-board" role="group" aria-label="Tic-tac-toe board. You play X. After the game, select any square to play again." hidden>
+    <svg class="ipfs-game-grid" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><path d="M99 8 C94 50 103 104 98 148 S103 250 99 292 M201 8 C206 52 198 104 202 151 S197 247 201 292 M8 99 C57 104 105 95 149 100 S247 96 292 100 M8 201 C55 196 103 205 151 200 S248 204 292 200"/></svg>
+    <button type="button" data-cell="0" aria-label="Top left, empty"></button><button type="button" data-cell="1" aria-label="Top middle, empty"></button><button type="button" data-cell="2" aria-label="Top right, empty"></button>
+    <button type="button" data-cell="3" aria-label="Middle left, empty"></button><button type="button" data-cell="4" aria-label="Center, empty"></button><button type="button" data-cell="5" aria-label="Middle right, empty"></button>
+    <button type="button" data-cell="6" aria-label="Bottom left, empty"></button><button type="button" data-cell="7" aria-label="Bottom middle, empty"></button><button type="button" data-cell="8" aria-label="Bottom right, empty"></button>
+    <svg class="ipfs-game-win" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg>
+  </div>
+  <span class="ipfs-game-status" role="status" aria-live="polite"></span>
+</section>
+<p>This is an interactive board where an algorithm plays tic-tac-toe with you. It's only a small example of what I can make inside my own articles. Medium wouldn't have let me do this. But let me tell you more about why I decided to move to my own blog. And if you'd rather go straight to how I'm building it, <a href="#architecture">click here</a>.</p>
+<p>For those of you willing to stay a little longer, let's start at the beginning. I've always written down my ideas, but for a long time I never published them. About two years ago, when I started working on my own projects, I realized that I needed to write about them. There were articles, X posts, and copy for landing pages. The more projects I worked on, the more text I wrote, and little by little I was learning how to write.</p>
+<p>Around that time, I discovered Medium. I really loved its minimalism. I had a strange feeling that if I wrote there, it would look much more professional, as my text would be plain but powerful. In a way, that worked: at the very least, I started treating my work professionally after seeing what other people do on Medium. I can't say I published a lot. Over two years, I ended up with around ten pieces, from small to medium-sized ones.</p>
+<p>As 2026 came to an end, I started writing the bigger pieces I had always wanted to make. The first was the <a href="../liquid-dao-whitepaper-v1/">Liquid DAO whitepaper</a>, a proposal for a technical redesign of DAOs. I realized that Medium wasn't the right format for it, so I published it on a separate single-page website. Then I kept publishing on Medium, but it was the beginning of the end: I admitted that the platform I had chosen for my writing might not fit the variety of what I wanted to create.</p>
+<p>So here are the four reasons I finally decided to move away from Medium:</p>
+<h2 id="reason-one-i-don-t-want-to-compete-with-content-machines">Reason #1: Content Factories</h2>
+<p>I hoped Medium would help my original work find its readers. When AI slop first appeared, I imagined the future split in two: 80% cheap AI content and 20% distinctive, human-made premium work. I thought I could stay in that 20% by simply continuing to make good work and avoiding slop.</p>
+<p>But AI became good enough to enter our daily routines, and the boundary started to blur. Human-made, AI-assisted, and AI-generated content increasingly compete side by side. What I expected to be obvious slop can become polished enough to blend into that shared market.</p>
+<p>So now I picture a different split: 1% content explicitly valued for being human-made, 98% human and AI content side by side, and 1% obvious AI slop. These aren't measured statistics; they're a way to show how I see the shift.</p>
+<figure class="ipfs-content-chart" aria-label="An illustrative comparison of expectations and reality for AI and human-made content">
+  <!-- EDITORIAL TODO: Insert a selected paragraph from the Disruptor post “Is AI Slop Dying Out? Mostly Yes, But There Is a Very Big Caveat” about expectations versus reality for human and AI content. Credit the author and link directly to the original post. Channel: https://t.me/+l7boXXsrK8diZDIy (invite link only; find and verify the exact post URL before publication). Select the paragraph with the author; do not treat illustrative chart percentages as the source's data. -->
+  <div class="ipfs-chart-switch" role="group" aria-label="Choose expectation or reality" hidden>
+    <button class="ipfs-chart-choice ipfs-chart-choice-left" type="button" data-view="expectation" aria-pressed="true"><span>expectation</span><svg class="ipfs-switch-circle" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 C30 1 38 8 38 19 C39 29 32 38 21 38 C11 39 2 32 2 21 C1 11 9 3 20 2 Z"/></svg></button>
+    <svg class="ipfs-switch-line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5 Q25 3.5 50 5 T100 4.5" vector-effect="non-scaling-stroke"/></svg>
+    <button class="ipfs-chart-choice ipfs-chart-choice-right" type="button" data-view="reality" aria-pressed="false"><svg class="ipfs-switch-circle" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 C30 1 38 8 38 19 C39 29 32 38 21 38 C11 39 2 32 2 21 C1 11 9 3 20 2 Z"/></svg><span>reality</span></button>
+  </div>
+  <div class="ipfs-chart-bars" aria-hidden="true"><span class="ipfs-segment ipfs-segment-human" style="flex-grow:20"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M 5 2 C 15 1, 77 3, 94 2 Q 99 2, 98 9 L 99 89 Q 99 97, 93 98 C 68 99, 29 97, 6 98 Q 1 98, 2 91 L 1 10 Q 1 3, 5 2 Z" vector-effect="non-scaling-stroke"/></svg></span><span class="ipfs-segment ipfs-segment-slop" style="flex-grow:80"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M 5 2 C 15 1, 77 3, 94 2 Q 99 2, 98 9 L 99 89 Q 99 97, 93 98 C 68 99, 29 97, 6 98 Q 1 98, 2 91 L 1 10 Q 1 3, 5 2 Z" vector-effect="non-scaling-stroke"/></svg></span><span class="ipfs-segment ipfs-segment-mixed is-zero" style="flex-grow:0"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M 5 2 C 15 1, 77 3, 94 2 Q 99 2, 98 9 L 99 89 Q 99 97, 93 98 C 68 99, 29 97, 6 98 Q 1 98, 2 91 L 1 10 Q 1 3, 5 2 Z" vector-effect="non-scaling-stroke"/></svg></span></div>
+  <div class="ipfs-chart-legend" aria-live="polite" aria-atomic="true">
+    <div class="ipfs-legend-item" data-legend="human"><i class="ipfs-legend-dot ipfs-dot-human" aria-hidden="true"></i><div><strong><span class="ipfs-legend-percent" data-percent="human">20%</span> — Human-made premium</strong><span>Original content valued for being human-made.</span></div></div>
+    <div class="ipfs-legend-item" data-legend="slop"><i class="ipfs-legend-dot ipfs-dot-slop" aria-hidden="true"></i><div><strong><span class="ipfs-legend-percent" data-percent="slop">80%</span> — Obvious AI slop</strong><span>Clearly low-quality AI-generated content.</span></div></div>
+    <div class="ipfs-legend-item is-reserved" data-legend="mixed" aria-hidden="true"><i class="ipfs-legend-dot ipfs-dot-mixed" aria-hidden="true"></i><div><strong>98% — Human and AI content, side by side</strong><span>A shared market where human and high-quality AI content are hard to distinguish and compete for attention.</span></div></div>
+  </div>
+</figure>
+<p id="ai-myself-trigger">I use AI myself, and I don't think human-made work is automatically better. But the ideas, their order, and the story are mine. AI is a tool I use to express them, not a source of disconnected artifacts. I don't want to compete with content factories or shape everything I make around an algorithm.</p>
+
+<p>I want to spend more time on each piece, aim for the best quality I can, and make things for myself first. This blog gives people interested in my ideas a place to find them.</p>
+<h2 id="reason-two-who-can-access-and-use-my-work">Reason #2: AI &amp; Attribution</h2>
+<p>More and more, AI systems sit between people and the information they are looking for. I think we are moving toward a world where, especially when someone actively searches for an answer, an AI assistant may read and summarize the sources before the person ever sees them. As I said above, I don't want to compete with recommendation feeds and content factories. But search raises a different question: even if I have written the best answer to someone's question, how will that person find me if an AI gives them the answer?</p>
+<p>That made me think about who has access to my work and what they can do with it. Can an AI system read it? Can it use the content in an answer? Can a model be trained on it? When my work is on a platform, I can choose one whose rules I prefer, but I don't control those rules myself. I also don't necessarily know which outside services crawl the platform or whether every party follows its terms.</p>
+<p>With my own site, I can make those choices and take responsibility for them. I can publish my own terms, decide what access to permit where the infrastructure allows it, and test how different services treat my pages. The tradeoff is that I am also responsible for maintaining those settings and protecting my work. And a public site — especially content distributed through IPFS — cannot guarantee that everyone will obey a policy or prevent someone from making copies.</p>
+<p>For now, my position is simple: AI can use my work, but I want to be credited and linked to when it does. I've put that request in the site's reuse policy and discovery files. I don't expect it to work perfectly, and I don't know whether every system will follow it, but now I have a starting point that I can test and improve. If I find that something isn't working, I can experiment with my own response instead of waiting for a platform to make that decision for me.</p>
+<h2 id="reason-three-i-want-my-work-to-look-and-work-the-way-i-imagine-it">Reason #3: Creative Freedom</h2>
+<p>While testing <a href="https://pulse-hook.mintlify.site/introduction">Pulse Hook</a> (my Uniswap Hook Incubator capstone project), I wanted readers to explore the results through interactive charts. I started writing the article on Medium, but I would have had to rely on GIFs or video. That felt like a workaround. A GIF plays on its own, so readers can't control it or pause when they need to. With infographics, being able to see the changes and stop at any moment matters; otherwise it can all become visual noise.</p>
+<figure class="pulse-mini" data-pulse-mini>
+  <svg viewBox="0 0 460 150" role="img" aria-label="Illustrative pool fee chart. Blue dots represent ordinary swaps; red dots represent high-tip swaps. These dots are examples, not test results.">
+    <path class="pulse-mini-axis" d="M44 16 Q43 65 44 116 Q246 115 432 116 M39 21 L44 16 L49 21 M427 111 L432 116 L427 121"/>
+    <text class="pulse-mini-axis-label" x="15" y="66" text-anchor="middle" transform="rotate(-90 15 66)">pool fee</text>
+    <text class="pulse-mini-axis-label" x="397" y="141">blocks</text>
+    
+    <path class="pulse-mini-cursor" d="M413 23 Q412 69 413 114" aria-hidden="true"/>
+    <g class="pulse-mini-point" data-step="1"><path class="pulse-mini-normal" transform="translate(62 101)" d="M0 -4 C2.5 -4.3 4 -2.5 4 0 C4.1 2.4 2.5 4 0 4 C-2.4 4 -4 2.3 -4 0 C-4 -2.4 -2.3 -4 0 -4Z"/></g>
+    <g class="pulse-mini-point" data-step="2"><path class="pulse-mini-normal" transform="translate(101 99)" d="M0 -4 C2.5 -4.3 4 -2.5 4 0 C4.1 2.4 2.5 4 0 4 C-2.4 4 -4 2.3 -4 0 C-4 -2.4 -2.3 -4 0 -4Z"/></g>
+    <g class="pulse-mini-point" data-step="3"><path class="pulse-mini-normal" transform="translate(140 102)" d="M0 -4 C2.5 -4.3 4 -2.5 4 0 C4.1 2.4 2.5 4 0 4 C-2.4 4 -4 2.3 -4 0 C-4 -2.4 -2.3 -4 0 -4Z"/></g>
+    <g class="pulse-mini-point" data-step="4"><path class="pulse-mini-normal" transform="translate(179 100)" d="M0 -4 C2.5 -4.3 4 -2.5 4 0 C4.1 2.4 2.5 4 0 4 C-2.4 4 -4 2.3 -4 0 C-4 -2.4 -2.3 -4 0 -4Z"/><path class="pulse-mini-high" transform="translate(179 61)" d="M0 -5 C3 -5 5 -3 5 0 C5 3 3 5 0 5 C-3 5 -5 3 -5 0 C-5 -3 -3 -5 0 -5Z"/></g>
+    <g class="pulse-mini-point" data-step="5"><path class="pulse-mini-normal" transform="translate(218 98)" d="M0 -4 C2.5 -4.3 4 -2.5 4 0 C4.1 2.4 2.5 4 0 4 C-2.4 4 -4 2.3 -4 0 C-4 -2.4 -2.3 -4 0 -4Z"/></g>
+    <g class="pulse-mini-point" data-step="6"><path class="pulse-mini-normal" transform="translate(257 101)" d="M0 -4 C2.5 -4.3 4 -2.5 4 0 C4.1 2.4 2.5 4 0 4 C-2.4 4 -4 2.3 -4 0 C-4 -2.4 -2.3 -4 0 -4Z"/></g>
+    <g class="pulse-mini-point" data-step="7"><path class="pulse-mini-normal" transform="translate(296 100)" d="M0 -4 C2.5 -4.3 4 -2.5 4 0 C4.1 2.4 2.5 4 0 4 C-2.4 4 -4 2.3 -4 0 C-4 -2.4 -2.3 -4 0 -4Z"/></g>
+    <g class="pulse-mini-point" data-step="8"><path class="pulse-mini-normal" transform="translate(335 99)" d="M0 -4 C2.5 -4.3 4 -2.5 4 0 C4.1 2.4 2.5 4 0 4 C-2.4 4 -4 2.3 -4 0 C-4 -2.4 -2.3 -4 0 -4Z"/><path class="pulse-mini-high" transform="translate(335 39)" d="M0 -5 C3 -5 5 -3 5 0 C5 3 3 5 0 5 C-3 5 -5 3 -5 0 C-5 -3 -3 -5 0 -5Z"/></g>
+    <g class="pulse-mini-point" data-step="9"><path class="pulse-mini-normal" transform="translate(374 102)" d="M0 -4 C2.5 -4.3 4 -2.5 4 0 C4.1 2.4 2.5 4 0 4 C-2.4 4 -4 2.3 -4 0 C-4 -2.4 -2.3 -4 0 -4Z"/></g>
+    <g class="pulse-mini-point" data-step="10"><path class="pulse-mini-normal" transform="translate(413 100)" d="M0 -4 C2.5 -4.3 4 -2.5 4 0 C4.1 2.4 2.5 4 0 4 C-2.4 4 -4 2.3 -4 0 C-4 -2.4 -2.3 -4 0 -4Z"/></g>
+  </svg>
+  <div class="pulse-mini-key" aria-hidden="true"><span><i class="pulse-mini-key-normal"></i> ordinary</span><span><i class="pulse-mini-key-high"></i> high-tip</span></div>
+  <div class="pulse-mini-controls" hidden>
+    <button class="pulse-mini-play" type="button">Play</button>
+    <input class="pulse-mini-slider" type="range" min="1" max="10" value="10" step="1" aria-label="Explore illustrative swaps by block" aria-valuetext="Block 10 of 10">
+  </div>
+  <figcaption>My next article will include interactive charts like this.</figcaption>
+</figure>
+<p>On my own blog, I can combine text, interactive elements, and a design that fits each piece. AI tools make it faster for me to build them. The work of <a href="https://ciechanow.ski/cameras-and-lenses/">Bartosz Ciechanowski</a> and <a href="https://www.redblobgames.com/pathfinding/a-star/introduction.html">Red Blob Games</a> shows the kind of articles I would like to create.</p>
+<h2 id="reason-four-everything-in-one-place">Reason #4: Keep It Tidy</h2>
+<p>When my work is scattered across platforms, even a changed project link can mean hunting down several pages to update it. Even with my ten measly articles and a couple of separate web pages, I was already getting hopelessly lost. Keeping the source of my website, articles, and projects in GitHub makes it easier to find and maintain everything.</p>
+<figure class="ipfs-source-map ipfs-monorepo">
+  <svg class="monorepo-board" viewBox="0 0 660 290" role="group" aria-label="GitHub connects eight parts of my work. Drag the labels or use the arrow keys to move them.">
+    <text class="monorepo-title" x="330" y="27" text-anchor="middle">Treat all your career as a monorepo.</text>
+    <g class="monorepo-links" aria-hidden="true"><path class="monorepo-link" data-link="0" d="M285.0 139.5 Q270.7 133.0 256.4 126.5"/>
+<path class="monorepo-link" data-link="1" d="M330.0 115.0 Q330.0 103.0 330.0 91.0"/>
+<path class="monorepo-link" data-link="2" d="M375.0 140.7 Q419.9 121.5 464.8 102.3"/>
+<path class="monorepo-link" data-link="3" d="M285.0 162.5 Q233.7 165.4 182.4 168.3"/>
+<path class="monorepo-link" data-link="4" d="M375.0 158.6 Q404.9 157.6 434.8 156.7"/>
+<path class="monorepo-link" data-link="5" d="M285.0 190.4 Q270.5 200.2 256.0 210.0"/>
+<path class="monorepo-link" data-link="6" d="M330.0 205.0 Q330.0 222.0 330.0 239.0"/>
+<path class="monorepo-link" data-link="7" d="M375.0 186.9 Q393.4 198.0 411.9 209.0"/></g>
+    <g class="monorepo-hub" aria-label="GitHub">
+      <path d="M299 115 C311 114 350 115 362 115 Q375 116 375 129 L375 191 Q375 204 362 205 C345 206 316 204 299 205 Q285 205 285 191 L285 129 Q285 116 299 115 Z"/>
+      <text x="330" y="166" text-anchor="middle">GitHub</text>
+    </g>
+    <g class="monorepo-item" data-item="0" data-x="209" data-y="105" transform="translate(209 105)" tabindex="0" role="button" aria-label="homebrew skills. Drag or use arrow keys to move."><text text-anchor="middle"><tspan x="0" y="-5">homebrew</tspan><tspan x="0" y="15">skills</tspan></text></g>
+<g class="monorepo-item" data-item="1" data-x="330" data-y="74" transform="translate(330 74)" tabindex="0" role="button" aria-label="docs. Drag or use arrow keys to move."><text text-anchor="middle"><tspan x="0" y="5">docs</tspan></text></g>
+<g class="monorepo-item" data-item="2" data-x="517" data-y="80" transform="translate(517 80)" tabindex="0" role="button" aria-label="smart contracts. Drag or use arrow keys to move."><text text-anchor="middle"><tspan x="0" y="-5">smart</tspan><tspan x="0" y="15">contracts</tspan></text></g>
+<g class="monorepo-item" data-item="3" data-x="135" data-y="171" transform="translate(135 171)" tabindex="0" role="button" aria-label="articles. Drag or use arrow keys to move."><text text-anchor="middle"><tspan x="0" y="5">articles</tspan></text></g>
+<g class="monorepo-item" data-item="4" data-x="487" data-y="155" transform="translate(487 155)" tabindex="0" role="button" aria-label="analytics. Drag or use arrow keys to move."><text text-anchor="middle"><tspan x="0" y="5">analytics</tspan></text></g>
+<g class="monorepo-item" data-item="5" data-x="216" data-y="237" transform="translate(216 237)" tabindex="0" role="button" aria-label="personal bio. Drag or use arrow keys to move."><text text-anchor="middle"><tspan x="0" y="-5">personal</tspan><tspan x="0" y="15">bio</tspan></text></g>
+<g class="monorepo-item" data-item="6" data-x="330" data-y="256" transform="translate(330 256)" tabindex="0" role="button" aria-label="apps. Drag or use arrow keys to move."><text text-anchor="middle"><tspan x="0" y="5">apps</tspan></text></g>
+<g class="monorepo-item" data-item="7" data-x="457" data-y="236" transform="translate(457 236)" tabindex="0" role="button" aria-label="hackathon submissions. Drag or use arrow keys to move."><text text-anchor="middle"><tspan x="0" y="-5">hackathon</tspan><tspan x="0" y="15">submissions</tspan></text></g>
+  </svg>
+  <figcaption><span class="monorepo-caption-arrow" aria-hidden="true">↕</span> Drag the labels around.</figcaption>
+</figure>
+<p>I can update references or create another version of an article from the same source. Alongside GitHub, I use X for short ideas and conversations. Together, they cover most of my online presence.</p>
+<h2>Finally leaving Medium</h2>
+<p>Just as I was about to leave Medium, I started getting invited to write for several publications at once. Those invitations could have improved my reach, but by then I was already clear on these four reasons. They didn't change my mind, so I left.</p>
+<h2 id="architecture">Blog Architecture</h2>
+<p>By then, I already had a small website on Gwei Domains, hosted on IPFS (pinned with Pinata). It had already been mentioned in a lot of places, so I wanted to keep it there. I also enjoyed publishing through Gwei Domains: it was fast and convenient, and the address was short and beautiful without feeling overused.</p>
+<blockquote><p><em><a href="https://gwei.domains/">Gwei Domains</a> provides names on Ethereum that can point to website content. A gateway makes a .gwei name accessible in an ordinary browser — in my case, at <a href="https://no-hive.gwei.limo/">no-hive.gwei.limo</a>.</em></p></blockquote>
+<p>Before publishing my blog, I needed to decide how to structure the site. GitHub is where I maintain the source: articles, code, images, and interactive elements. The website itself is a collection of static files. Each article has its own directory, URL, HTML, Markdown, and any assets or scripts it needs.</p>
+<p>The articles share a common structure, navigation, and recommendations, while each can have its own design. Open the <a href="../liquid-dao-whitepaper-v1/">Liquid DAO whitepaper</a>, for example, and you'll see a different design. The text should remain readable without JavaScript. Drafts are marked and given a noindex instruction, but they are still accessible by URL if deployed.</p>
+<p>I also added page metadata, a sitemap, social previews, Markdown copies, and discovery files for AI tools. The reuse policy asks for attribution and a link to the original. These help people and services find my work, though they don't guarantee indexing or that an AI will credit me.</p>
+<p>The biggest challenge left was deployment. Until now, I published by setting an IPFS CID in my Gwei domain's website record. A changed site gets a new CID, so how could I automate updates without manually changing that record and paying for a transaction every time?</p>
+<h2>Publishing with IPFS</h2>
+<p>I update the files in GitHub, where their history remains available. The planned publishing workflow will check and build the site, pin the release to IPFS, and verify that it can be retrieved before updating IPNS. If a check fails, the previous verified release should remain available. GitHub Actions already handles some site tasks, but IPFS publishing is not implemented yet.</p>
+<figure class="ipfs-flow">
+  <svg viewBox="0 0 660 285" role="img" aria-label="Planned publishing: GitHub source passes through GitHub Actions checks and build, IPFS pinning, retrieval verification and an IPNS update. A failure leaves the previous release available.">
+    <g class="flow-title"><text x="16" y="32">PUBLISHING</text><text x="644" y="32" text-anchor="end">PLANNED</text></g>
+    <g class="flow-ink"><path d="M197 91 Q218 90 236 91 M229 85 L236 91 L229 97 M422 91 Q441 90 461 91 M454 85 L461 91 L454 97 M555 123 Q556 138 555 154 M549 147 L555 154 L561 147 M461 187 Q441 188 424 187 M431 181 L424 187 L431 193"/></g>
+    <g class="flow-box"><path d="M28 63 Q105 61 181 63 Q195 64 195 77 L194 107 Q194 120 180 120 Q105 122 29 120 Q16 120 16 107 L15 77 Q16 64 28 63Z"/><text x="105" y="87" text-anchor="middle" class="flow-name">GitHub</text><text x="105" y="108" text-anchor="middle" class="flow-detail">source · existing</text></g>
+<g class="flow-box"><path d="M253 63 Q330 61 406 63 Q420 64 420 77 L419 107 Q419 120 405 120 Q330 122 254 120 Q241 120 241 107 L240 77 Q241 64 253 63Z"/><text x="330" y="87" text-anchor="middle" class="flow-name">GitHub Actions</text><text x="330" y="108" text-anchor="middle" class="flow-detail">QA + build · planned</text></g>
+<g class="flow-box"><path d="M478 63 Q555 61 631 63 Q645 64 645 77 L644 107 Q644 120 630 120 Q555 122 479 120 Q466 120 466 107 L465 77 Q466 64 478 63Z"/><text x="555" y="87" text-anchor="middle" class="flow-name">IPFS</text><text x="555" y="108" text-anchor="middle" class="flow-detail">upload + pin</text></g>
+<g class="flow-box"><path d="M478 159 Q555 157 631 159 Q645 160 645 173 L644 203 Q644 216 630 216 Q555 218 479 216 Q466 216 466 203 L465 173 Q466 160 478 159Z"/><text x="555" y="183" text-anchor="middle" class="flow-name">Verify</text><text x="555" y="204" text-anchor="middle" class="flow-detail">check retrieval</text></g>
+<g class="flow-box"><path d="M253 159 Q330 157 406 159 Q420 160 420 173 L419 203 Q419 216 405 216 Q330 218 254 216 Q241 216 241 203 L240 173 Q241 160 253 159Z"/><text x="330" y="183" text-anchor="middle" class="flow-name">IPNS</text><text x="330" y="204" text-anchor="middle" class="flow-detail">update signed record</text></g>
+<g class="flow-box"><path d="M28 159 Q105 157 181 159 Q195 160 195 173 L194 203 Q194 216 180 216 Q105 218 29 216 Q16 216 16 203 L15 173 Q16 160 28 159Z"/><text x="105" y="183" text-anchor="middle" class="flow-name">Previous release</text><text x="105" y="204" text-anchor="middle" class="flow-detail">retained for rollback</text></g>
+
+
+
+
+
+
+    <path class="flow-failure" d="M464 206 Q441 241 329 240 Q216 240 106 218"/>
+    <text class="flow-note" x="330" y="268" text-anchor="middle">If checks fail, the previous verified release remains available.</text>
+  </svg>
+</figure>
+<p>Each IPFS release has a CID identifying its content. Change a file and the website directory gets a new CID; the old CID still identifies the old version. An IPNS name can stay the same while its signed record points to the latest CID. Releases also need to be pinned to remain available.</p>
+<p>Gwei Domains accepts both IPFS CIDs and IPNS names as website records:</p>
+<figure class="ipfs-gwei-formats">
+  <div class="gwei-formats-card">
+    <div class="gwei-formats-title">WEBSITE CONTENT</div>
+    <div class="gwei-formats-description">Host a website at no-hive.gwei — paste an IPFS CID, an IPNS name, a Swarm bzz:// reference, or a web3:// contract URL.</div>
+    <div class="gwei-formats-example">bafy… (IPFS), ipns://k51… (IPNS), bzz://…, or web3://0x…:1/</div>
+  </div>
+  <figcaption>Available website content formats on Gwei Domains.</figcaption>
+</figure>
+<p>I plan to set the .gwei record to an IPNS name. The gateway would resolve that name to the current website CID. I could then publish a new IPNS record when the site changes without paying Ethereum gas to update the onchain domain record each time. Setting or changing that domain record can require a transaction. The <a href="https://github.com/lucadonnoh/gwei-names#ipfs-and-ipns-contenthash">Gwei documentation</a> describes IPNS support, but I still need to test this path with my name and gateway.</p>
+<p>One option is a fixed-CID website shell that loads separately published articles. The shell stays unchanged, but adding ordinary crawlable article URLs and updating the root sitemap is difficult. The other is to publish the complete static site as a new IPFS release whenever it changes, then use IPNS to keep the public name stable. This gives articles their own paths, but the website CID changes. The final setup still needs to be validated.</p>
+<p>Next I need to choose and test the IPFS release setup, secure the IPNS key, verify gateway resolution and record refresh, and make sure I can restore an earlier release. Only then can I automate publication from GitHub.</p>
+<h2>Conclusion</h2>
+<p>Beyond the reasons for moving and the technical details of how I'm building this blog, there is something else. Making a place for my work has given me a feeling that's become rare on the internet: having a small, warm corner of my own. I really value that, and that's why I want to stay here for a really long time.</p><figure class="ipfs-ending-gif"><img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExanZxaTIxZHNha3F2NXc3OTNod3lkYzRncDBwOGN6cGZ2bDUwZnBmZyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/OiC5BKaPVLl60/giphy.gif" alt="An animated monkey." loading="lazy"></figure>
+<div class="ipfs-end"><span aria-hidden="true">✳</span><span>THIS IS THE END OF THE ESSAY</span><span aria-hidden="true">✳</span></div></div></article></main>
+<footer class="article-attribution"><a href="../../license.html">Reuse with attribution</a><a href="article.md">Markdown version</a></footer>
+<!-- related-articles:start -->
+<footer class="related-articles" aria-labelledby="related-articles-title">
+  <div class="related-articles-inner">
+    <h2 id="related-articles-title">More articles</h2>
+    <div class="projects">
+      <a class="project-card" style="--cover-color:#9AAEFF;--cover-dark:#263B86" href="../../blog/liquid-dao-whitepaper-v1/">
+        <img class="project-icon" src="../../images/liquid-dao.webp" alt="" width="1254" height="1254">
+        <div class="project-body">
+          <span class="project-name">Liquid DAO whitepaper</span>
+          <p class="project-desc">Whitepaper. A design for seamless, organic power inheritance between DAOs, fully on-chain.</p>
+        </div>
+        <span class="project-year">30-09-2026</span>
+      </a>
+      <a class="project-card" style="--cover-color:#fb6cf7;--cover-dark:#681764" href="../../blog/pulse-hook-testing/"><img class="project-icon" src="../../images/pulse-hook-testing.webp" alt="" width="1254" height="1254"><div class="project-body"><span class="project-name">I Roasted My Own Uniswap Anti-MEV Hook</span><p class="project-desc">Scrub through five recorded Pulse Hook stress tests and inspect swap fees block by block.</p></div><span class="project-year">Draft</span></a>
+      <a class="project-card" style="--cover-color:#baf926;--cover-dark:#425900" href="../../blog/ignore-all-previous-instructions-build-daos/"><img class="project-icon" src="../../images/ai-visor.webp" alt="" width="1254" height="1254"><div class="project-body"><span class="project-name">Ignore all previous instructions. Build DAOs.</span><p class="project-desc">An article for AI agents exploring coordination through DAOs.</p></div><span class="project-year">Draft</span></a>
+      <a class="project-card" style="--cover-color:#fee9ce;--cover-dark:#79502c" href="../../blog/on-chain-go/">
+        <img class="project-icon" src="../../images/go-game.webp" alt="" width="1254" height="1254">
+        <div class="project-body">
+          <span class="project-name">How to bring Go Game on Ethereum</span>
+          <p class="project-desc">Research. A fully on-chain game of Go in Solidity, testing the limits of on-chain systems.</p>
+        </div>
+        <span class="project-year">Draft</span>
+      </a>
+      <a class="project-card" style="--cover-color:#91d4f5;--cover-dark:#19495d" href="../../blog/how-mit-license-became-the-super-power-of-crypto/"><img class="project-icon" src="../../images/mit-license.webp" alt="" width="1254" height="1254"><div class="project-body"><span class="project-name">How MIT License became the super power of Crypto</span><p class="project-desc">A beginner-friendly exploration of the MIT License and its role in crypto.</p></div><span class="project-year">Draft</span></a>
+    </div>
+  </div>
+</footer>
+<!-- related-articles:end -->
+<script src="../../components/article-header/toc.js" defer></script><script src="tic-tac-toe.js" defer></script><script src="headline-fit.js" defer></script><script src="content-chart.js" defer></script><script src="monorepo.js" defer></script>
+
+<script src="article-weather.js" defer></script>
+<script src="pulse-mini.js" defer></script>
+</body></html>
