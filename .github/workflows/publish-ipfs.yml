@@ -173,3 +173,54 @@ jobs:
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
               summary.write('### Verified IPFS test upload\\n\\n- CID: `' + cid + '`\\n- [Open test site](https://ipfs.filebase.io/ipfs/' + cid + '/)\\n- IPNS was not changed.\\n')
           PY
+  test-ipns:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/staging' && github.event.head_commit.message == '[ipns-test-once]'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: ipfs-production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: public-site
+          path: dist
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: site-car
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts ipfs-car@3.1.0
+      - name: Test publication to the authorized IPNS name
+        env:
+          FILEBASE_BUCKET: ${{ vars.FILEBASE_BUCKET }}
+          FILEBASE_IPNS_KEY: ${{ vars.FILEBASE_IPNS_KEY }}
+          FILEBASE_IPNS_NAME: ${{ vars.FILEBASE_IPNS_NAME }}
+          FILEBASE_RPC_TOKEN: ${{ secrets.FILEBASE_RPC_TOKEN }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.FILEBASE_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.FILEBASE_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: us-east-1
+          RELEASE_SHA: ${{ github.sha }}
+          RELEASE_TAG: test-${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('blog/scripts/publish.py')
+          s = p.read_text()
+          before = "['git','fetch','--no-tags','origin','main']"
+          after = "['git','fetch','--no-tags','origin','staging']"
+          if s.count(before) != 1: raise RuntimeError('Unexpected publisher; refusing test')
+          p.write_text(s.replace(before, after))
+          PY
+          python3 blog/scripts/publish.py
+      - name: Save test deployment record
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ipns-test-record
+          path: deployment-report.json
+          if-no-files-found: ignore
+          retention-days: 90
