@@ -120,7 +120,7 @@ jobs:
           if [[ -f deployment-report.json ]]; then
             gh release upload "$RELEASE_TAG" deployment-report.json --clobber
           fi
-  # Test upload includes final mobile layout and article interactions.
+  # Test upload includes redesigned mobile project cards.
   test-upload:
     if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'test-upload') || (github.event_name == 'push' && github.event.head_commit.message == '[ipfs-test-once]')
     needs: build
