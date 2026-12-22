@@ -20,13 +20,12 @@ So here are the four reasons I finally decided to move away from Medium:
 
 ## Reason #1: Content Factories
 
-I hoped Medium would help my original work find its readers. When AI slop first appeared, I imagined the future split in two: 80% cheap AI content and 20% distinctive, human-made premium work. I thought I could stay in that 20% by simply continuing to make good work and avoiding slop.
+I hoped Medium would help my original work find its readers. When AI slop first appeared, I imagined the future split in two: cheap AI mass content on one side and distinctive, human-made premium work on the other. I thought I could stay in that second group simply by continuing to make good work and avoiding slop.
 
-But AI became good enough to enter our daily routines, and the boundary started to blur. Human-made, AI-assisted, and AI-generated content increasingly compete side by side. What I expected to be obvious slop can become polished enough to blend into that shared market.
+Then I [saw](https://t.me/disruptors_official/4209) an interesting idea in a post by Disruptor: the two worlds may not stay separate. Obvious, low-quality AI slop and content explicitly valued for being human-made may each occupy a relatively small niche, while the broad middle becomes a shared market for human and high-quality AI content. As AI-generated work becomes harder to recognize, both compete side by side for our attention.
 
-So now I picture a different split: 1% content explicitly valued for being human-made, 98% human and AI content side by side, and 1% obvious AI slop. These aren't measured statistics; they're a way to show how I see the shift.
+The chart below is my way of visualizing that idea. The percentages in both views are illustrative, not measured statistics or figures from the original post.
 
-<!-- EDITORIAL TODO: Insert a selected paragraph from the Disruptor post “Is AI Slop Dying Out? Mostly Yes, But There Is a Very Big Caveat” about expectations versus reality for human and AI content. Credit the author and link directly to the original post. Channel: https://t.me/+l7boXXsrK8diZDIy (invite link only; find and verify the exact post URL before publication). Select the paragraph with the author; do not treat illustrative chart percentages as the source's data. -->
 [Interactive chart in the web version: Expectation shows 20% human-made premium and 80% obvious AI slop. Reality shows 1% human-made premium, 98% human and AI content side by side, and 1% obvious AI slop. These figures are illustrative.]
 
 I use AI myself, and I don't think human-made work is automatically better. But the ideas, their order, and the story are mine. AI is a tool I use to express them, not a source of disconnected artifacts. I don't want to compete with content factories or shape everything I make around an algorithm.
