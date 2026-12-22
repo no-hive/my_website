@@ -56,7 +56,7 @@ When my work is scattered across platforms, even a changed project link can mean
 
 [Interactive illustration in the web version: “Treat all your career as a monorepo.” Drag the labels connected to GitHub.]
 
-I can update references or create another version of an article from the same source. Alongside GitHub, I use X for short ideas and conversations. Together, they cover most of my online presence.
+I can update references or create another version of an article from the same source. Alongside GitHub, I use X for short ideas and conversations. Together, they cover my online presence, and I love the new setup.
 
 ## Finally leaving Medium
 
