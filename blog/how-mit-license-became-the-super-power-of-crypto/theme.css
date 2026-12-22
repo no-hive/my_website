@@ -1,0 +1,9 @@
+/* Open-source as an editorial document. */
+.mit-article{--article-paper:#d5edfa;--article-text:#111d28;--article-muted:#385668;--article-border:#6d9ab0;--article-accent:#193f61;--article-link:#164f78;--article-link-hover:#082b43}
+.mit-article .article-header{position:relative;border-top:3px solid #183c55;border-bottom:1px solid #183c55;padding-top:18px}
+.mit-article .article-header::before{content:"OPEN SOURCE / AN ESSAY";display:block;margin-bottom:28px;font:700 11px/1.4 Arial,sans-serif;letter-spacing:.16em;color:#31566d}
+.mit-article .article-header h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,4.8vw,44px);line-height:1.08;letter-spacing:-.025em}
+.mit-article .article-content h2{font-family:Georgia,"Times New Roman",serif;border-color:#88adbf}
+.mit-article .article-content blockquote{border-left:3px solid #275b7d;background:rgba(255,255,255,.3);padding:16px 20px}
+.mit-article .article-content blockquote p:last-child{margin-bottom:0}
+.mit-article .article-footer{border-color:#88adbf}
