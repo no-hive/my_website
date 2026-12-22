@@ -103,9 +103,9 @@ Gwei Domains accepts both IPFS CIDs and IPNS names as website records:
 
 *Available website content formats on Gwei Domains.*
 
-The intended domain setup points the .gwei website record at the IPNS name. A gateway can then resolve that name to the current website CID, so subsequent IPNS updates do not require another Ethereum transaction to change the domain record. Setting or changing the on-chain record can require a transaction. The [Gwei documentation](https://github.com/lucadonnoh/gwei-names#ipfs-and-ipns-contenthash) describes the supported content records.
+I pointed the .gwei website record at the IPNS name. A gateway resolves that name to the current website CID, so subsequent IPNS updates do not require another Ethereum transaction to change the domain record. Setting or changing the on-chain record can require a transaction. The [Gwei documentation](https://github.com/lucadonnoh/gwei-names#ipfs-and-ipns-contenthash) describes the supported content records.
 
-I tested the IPFS upload and retrieval with a production-style build. The IPNS update and .gwei resolution still need an end-to-end check before I can call the entire publishing path verified. IPNS records can also be cached, so a new release may not appear everywhere immediately.
+I tested the complete path: a GitHub release triggers the build, Filebase pins the resulting site, and IPNS updates to the verified CID. The site then opens through my .gwei address. IPNS records can be cached, so a new release may not appear everywhere immediately.
 
 The result is a tradeoff I understand: ordinary article URLs and a complete sitemap, a new immutable CID for each release, and a stable name that can point readers to the latest version. I can change providers or revisit parts of this setup later; for now, it gives me a publishing flow I can inspect and maintain.
 
