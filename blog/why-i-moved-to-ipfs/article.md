@@ -85,7 +85,7 @@ The biggest challenge was deployment. I had been publishing by setting an IPFS C
 
 I chose to publish the whole static site as a single IPFS directory. GitHub holds the source and its history; a published GitHub release starts an Actions workflow that builds the website and runs its checks. The build includes published articles and leaves drafts in the repository. That lets me work in public without putting unfinished articles on the website.
 
-The workflow packs the build into a CAR archive, uploads it to an IPFS bucket on Filebase, and checks that Filebase pinned the expected root CID. It then retrieves pages through a gateway and compares them with the build. Only after those checks does the publishing step request an IPNS update. The IPNS name stays the same; its signed record points to the new CID.
+The workflow packs the build into a CAR archive, uploads it to an IPFS bucket on Filebase, and checks that Filebase returned the expected root CID. It then retrieves pages through a gateway and compares them with the build. Only after those checks does the publishing step request an IPNS update. The IPNS name stays the same; its signed record points to the new CID.
 
 [Diagram in the web version: a GitHub release starts checks and a build; Filebase pins the IPFS directory; the workflow verifies it before updating IPNS. Earlier pinned releases can be used for rollback.]
 
