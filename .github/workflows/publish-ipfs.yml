@@ -2,12 +2,15 @@ name: Publish site to IPFS
 on:
   release:
     types: [published]
+  push:
+    branches: [staging]
+    paths: [.github/workflows/publish-ipfs.yml]
   workflow_dispatch:
     inputs:
       mode:
-        description: Run a safe build without uploading or publishing
+        description: Build only or upload a test without updating IPNS
         type: choice
-        options: [build-only]
+        options: [build-only, test-upload]
         default: build-only
 permissions:
   contents: read
@@ -16,6 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: github.event_name != 'push' || github.event.head_commit.message == '[ipfs-test-once]' || github.event.head_commit.message == '[ipns-test-once]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -116,3 +120,107 @@ jobs:
           if [[ -f deployment-report.json ]]; then
             gh release upload "$RELEASE_TAG" deployment-report.json --clobber
           fi
+  # Test upload includes redesigned mobile project cards.
+  test-upload:
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'test-upload') || (github.event_name == 'push' && github.event.head_commit.message == '[ipfs-test-once]')
+    needs: build
+    runs-on: ubuntu-latest
+    environment: ipfs-production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: public-site
+          path: dist
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: site-car
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Install CAR tool
+        run: npm install --no-save --ignore-scripts ipfs-car@3.1.0
+      - name: Upload and verify test without changing IPNS
+        env:
+          FILEBASE_BUCKET: ${{ vars.FILEBASE_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.FILEBASE_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.FILEBASE_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: us-east-1
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, sys
+          sys.path.insert(0, 'blog/scripts')
+          from publish import CID_RE, NAME_RE, required, verify_content, DIST
+          bucket = required('FILEBASE_BUCKET')
+          required('AWS_ACCESS_KEY_ID'); required('AWS_SECRET_ACCESS_KEY')
+          if not NAME_RE.fullmatch(bucket): raise RuntimeError('Invalid bucket name')
+          roots = subprocess.check_output(['npx', '--no-install', 'ipfs-car', 'roots', 'site.car'], text=True).strip().splitlines()
+          if len(roots) != 1 or not CID_RE.fullmatch(roots[0].strip()): raise RuntimeError('CAR must have one root')
+          cid = roots[0].strip()
+          object_key = 'tests/site-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'] + '.car'
+          print('Test CID:', cid, flush=True)
+          subprocess.run(['aws', '--endpoint-url', 'https://s3.filebase.com', 's3', 'cp', 'site.car', f's3://{bucket}/{object_key}', '--metadata', 'import=car', '--no-progress'], check=True)
+          head = json.loads(subprocess.check_output(['aws', '--endpoint-url', 'https://s3.filebase.com', 's3api', 'head-object', '--bucket', bucket, '--key', object_key], text=True))
+          metadata = {k.lower(): v for k, v in head.get('Metadata', {}).items()}
+          if metadata.get('cid') != cid: raise RuntimeError('Filebase CID does not match CAR root')
+          paths = ['index.html', 'blog/index.html', 'sitemap.xml', 'llms.txt']
+          paths += [str(p.relative_to(DIST)) for p in sorted((DIST / 'blog').glob('*/article.md'))]
+          paths += [str(p.relative_to(DIST)) for p in sorted((DIST / 'blog').glob('*/index.html'))]
+          verify_content(cid, paths)
+          print('Verified test site: https://ipfs.filebase.io/ipfs/' + cid + '/', flush=True)
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('### Verified IPFS test upload\\n\\n- CID: `' + cid + '`\\n- [Open test site](https://ipfs.filebase.io/ipfs/' + cid + '/)\\n- IPNS was not changed.\\n')
+          PY
+  test-ipns:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/staging' && github.event.head_commit.message == '[ipns-test-once]'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: ipfs-production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: public-site
+          path: dist
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: site-car
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts ipfs-car@3.1.0
+      - name: Test publication to the authorized IPNS name
+        env:
+          FILEBASE_BUCKET: ${{ vars.FILEBASE_BUCKET }}
+          FILEBASE_IPNS_KEY: ${{ vars.FILEBASE_IPNS_KEY }}
+          FILEBASE_IPNS_NAME: ${{ vars.FILEBASE_IPNS_NAME }}
+          FILEBASE_RPC_TOKEN: ${{ secrets.FILEBASE_RPC_TOKEN }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.FILEBASE_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.FILEBASE_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: us-east-1
+          RELEASE_SHA: ${{ github.sha }}
+          RELEASE_TAG: test-${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('blog/scripts/publish.py')
+          s = p.read_text()
+          before = "['git','fetch','--no-tags','origin','main']"
+          after = "['git','fetch','--no-tags','origin','staging']"
+          if s.count(before) != 1: raise RuntimeError('Unexpected publisher; refusing test')
+          p.write_text(s.replace(before, after))
+          PY
+          python3 blog/scripts/publish.py
+      - name: Save test deployment record
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ipns-test-record
+          path: deployment-report.json
+          if-no-files-found: ignore
+          retention-days: 90

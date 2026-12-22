@@ -228,3 +228,18 @@ body.ipfs-page { --article-nav-accent:#8ce5d7; }
 .pulse-mini-slider[hidden] { display:none; }
 .pulse-mini-slider:focus-visible { outline:2px solid #145d97; outline-offset:4px; }
 
+
+/* Keep interactive illustrations readable and touch-friendly on phones. */
+@media(max-width:556px){
+  .ipfs-article .ipfs-game{width:min(192px,100%)}
+  .ipfs-article .pulse-mini-axis-label{font-size:15px}
+  .ipfs-article .pulse-mini-key{font-size:13px}
+  .ipfs-article .pulse-mini-controls:not([hidden]){display:flex;align-items:center;gap:12px;margin-top:8px}
+  .ipfs-article .pulse-mini-play{position:static;transform:none;flex:none;width:auto;min-width:48px;min-height:44px;padding:6px;font-size:12px}
+  .ipfs-article .pulse-mini-slider{flex:1;min-width:0;width:auto;height:44px;margin:0}
+  .ipfs-article .monorepo-item text{font-size:22px}
+  .ipfs-article .monorepo-hub text{font-size:24px}
+  .ipfs-article .ipfs-flow{overflow-x:auto;overscroll-behavior-x:contain}
+  .ipfs-article .ipfs-flow::after{content:'Swipe to see the full diagram →';position:sticky;left:0;display:block;width:max-content;max-width:100%;padding-top:8px;font:12px/1.4 Arial,sans-serif;color:#304b47}
+  .ipfs-article .ipfs-flow svg{min-width:540px}
+}

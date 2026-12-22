@@ -276,7 +276,7 @@
   h1,h2 { font-size:var(--fs-heading); font-weight:500; margin:0 0 20px; }
   .blog-note { margin-top:24px; }
   
-  @media(max-width:792px) { .site-layout { grid-template-columns:minmax(0,var(--content-width)); gap:var(--space-5); } .side-menu { position:static; flex-direction:row; flex-wrap:wrap; gap:var(--menu-gap); } .menu-link { font-size:16px; } .menu-dot { width:34px; } .menu-dot::after { width:12px;height:10.3923px;transform:translateY(-1.73205px) rotate(var(--menu-rotation,0deg)); } .menu-label { padding:0 var(--space-2); min-height:34px; } }
+  @media(max-width:792px) { .site-layout { grid-template-columns:minmax(0,var(--content-width)); gap:var(--space-5); } .side-menu { position:static; flex-direction:row; flex-wrap:wrap; justify-content:center; gap:var(--menu-gap); } .menu-link { font-size:16px; } .menu-dot { width:34px; } .menu-dot::after { width:12px;height:10.3923px;transform:translateY(-1.73205px) rotate(var(--menu-rotation,0deg)); } .menu-label { padding:0 var(--space-2); min-height:34px; } }
   .visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
   @media(min-width:1210px) {
     .site-layout { position:relative; display:block; width:min(100%,var(--content-width)); }
@@ -332,11 +332,11 @@
       </a>
 
 
-      <a class="project-card" style="--cover-color:#71cbfc;--cover-dark:#175479" href="https://noirname.mintlify.site" target="_blank" rel="noopener">
+      <a class="project-card" style="--cover-color:#71cbfc;--cover-dark:#175479" href="https://github.com/no-hive/noirname" target="_blank" rel="noopener">
         <img class="project-icon" src="images/noirname.webp" alt="" width="1254" height="1254">
         <div class="project-body">
           <span class="project-name">NoirName</span>
-          <p class="project-desc">Privacy Infrastructure. Private ownership proofs of ENS names, built for Aztec dApps on native Aztec L1-L2 messaging.</p>
+          <p class="project-desc">Privacy infrastructure. An integration for apps to privately verify ENS ownership on Aztec, powered by native L1-to-L2 messaging.</p>
         </div>
         <span class="project-year">2026</span>
       </a>

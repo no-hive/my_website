@@ -11,3 +11,11 @@
 .diagram-lightbox-image{max-height:calc(94vh - 65px);overflow:auto;text-align:center;background:#fff}
 .diagram-lightbox-image img{display:block;max-width:100%;max-height:calc(94vh - 65px);width:auto;height:auto;margin:auto;cursor:pointer}
 @media(max-width:600px){.diagram-lightbox{width:96vw}.diagram-lightbox-image{max-height:75vh}.diagram-lightbox-image img{max-height:75vh}}
+
+/* Show diagrams large enough to read; the image area can be swiped horizontally. */
+@media(max-width:600px){
+  .diagram-lightbox-bar>span::after{content:" · Swipe to explore";letter-spacing:normal}
+  .diagram-lightbox-close{min-height:44px}
+  .diagram-lightbox-image{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .diagram-lightbox-image img{width:900px;max-width:none;height:auto;max-height:none;margin:0}
+}
