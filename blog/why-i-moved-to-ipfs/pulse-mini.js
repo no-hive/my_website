@@ -28,8 +28,9 @@
       button.textContent = 'Pause';
       if (Number(slider.value) >= 10) { slider.value = '1'; render(); }
       timer = setInterval(() => {
-        slider.value = String(Number(slider.value) >= 10 ? 1 : Number(slider.value) + 1);
+        slider.value = String(Math.min(10, Number(slider.value) + 1));
         render();
+        if (Number(slider.value) >= 10) pause();
       }, 500);
     });
     slider.addEventListener('input', () => { pause(); render(); });
