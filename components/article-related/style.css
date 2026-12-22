@@ -1,0 +1,25 @@
+/* Keep the reading surface separate from the dark article directory. */
+.related-articles {
+  --fs-heading: 16.5px;
+  --fs-body: 14.3px;
+  background: var(--article-related-surface, #000);
+  color: var(--article-related-text, #fff);
+  color-scheme: dark;
+  padding: var(--space-6) var(--space-5) var(--space-7);
+}
+.related-articles, .related-articles * { box-sizing: border-box; }
+.related-articles-inner {
+  width: 100%;
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+.related-articles h2 {
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  margin: 0 0 var(--space-4);
+}
+.related-articles .project-name { overflow-wrap: anywhere; }
+@media (max-width: 506px) {
+  .related-articles { padding: var(--space-5) var(--space-4) var(--space-6); }
+}
