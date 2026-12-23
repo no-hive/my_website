@@ -26,11 +26,11 @@ For more on what Pulse builds on, see [Ethereum.org’s explanation of MEV](http
 
 **Base fee, tip, and pool fee.** Pulse looks at the **tip** (the priority fee you pay on top of Ethereum’s base fee) and uses it to set the **pool fee**. That’s why your gas bill can go up while the pool still charges the usual **0.1%**. [Ethereum.org’s guide to gas](https://ethereum.org/developers/docs/gas/)
 
-**The typical tip.** Pulse estimates the median of the tips it accepts across its pools and saves that estimate at most once per block. It averages up to 15 of those saved readings. That average is the **reference** on my original curve. I’ll call it the *typical tip* here.
+**What does Pulse consider a typical tip?** Pulse estimates the median of the tips it accepts across its pools and saves that estimate at most once per block. It averages up to 15 of those saved readings. That average is the **reference** on my original curve. I’ll call it the *typical tip* here.
 
-**Which tips count.** The pool must contain a token Pulse accepts, and its price must have moved far enough. Pulse measures that move in **ticks**, the steps on Uniswap’s price scale. A **dust swap** is a tiny trade, often too small to move the price by even one tick.
+**Which tips count?** A pool must contain a token Pulse accepts, and its price must have moved far enough since the last accepted reading. Pulse measures that movement in **ticks**, steps on Uniswap’s price scale. A **dust swap** is a tiny trade that may not move the price far enough for its tip to count. I’ll come back to this filter in the dust test.
 
-## The curve I started with
+## When does the pool fee rise?
 
 Start with the pool fee. Say you press **Fast** in your wallet. You’re happy to tip more because you want the swap to go through sooner. I wanted to give you some room to do that.
 
@@ -48,7 +48,7 @@ My earlier tests told me the fee math worked and that swaps went through. The bi
 
 ## What we’ll do
 
-Read each run from left to right. The height of a dot is the total pool fee, including the usual 0.1%. A bigger dot groups more swaps that paid the same fee in that block. The cursor marks the current block, and the counters show how many swaps have appeared so far.
+These charts replay recorded test runs: you can move through the blocks, but you can’t change the experiment’s inputs here. Read each run from left to right. The height of a dot is the total pool fee, including the usual 0.1%. A bigger dot groups more swaps that paid the same fee in that block. The cursor marks the current block, and the counters show how many swaps have appeared so far.
 
 ![Chart legend. Blue dots show ordinary swaps, red dots show high-tip test swaps, and yellow dots show the lower-tip test group. A larger dot groups swaps. An outlined diamond marks the final large swap in the dust test. Shading highlights a cold start or burst. Purple and blue lines in the gas panel show the network base fee and median ordinary tip. Pink, yellow, and blue marks on the timeline flag a burst, a change, and ordinary traffic.](chart-legend.png)
 
@@ -68,53 +68,57 @@ I started with three short bursts in one pool, then increased the share of high-
 
 [Explore the interactive chart](./#timeline-targeted)
 
-The three bursts were the plan. The first thing I saw was the blue dots on the left. Pulse starts with no tip history. To run on its own, it has to learn what a typical tip looks like from the trades coming in.
+**Question and setup.** What happens when three short bursts of high-tip swaps hit a pool? I also kept the cold start in this replay. The first thing I saw was the blue dots on the left. Pulse starts with no tip history. To run on its own, it has to learn what a typical tip looks like from the trades coming in.
 
-Before Pulse has a typical tip, the pool charges **0.1%**. Then Pulse gets its first reading, and that number is tiny. Even a perfectly ordinary tip looks huge next to it. In this run, **436 ordinary swaps** paid an extra fee while the hook was learning. Some paid **10.1%** in total. That’s why the blue dots jump before any of the high-tip swaps show up.
+**Result.** Before Pulse has a typical tip, the pool charges **0.1%**. Then Pulse gets its first reading, and that number is tiny. Even a perfectly ordinary tip looks huge next to it. In this run, **436 ordinary swaps** paid an extra fee while the hook was learning. Some paid **10.1%** in total. That’s why the blue dots jump before any of the high-tip swaps show up.
 
 I’m fine with Pulse having to learn from scratch. I’d give it more time to learn before letting those early readings set the fee.
 
 Once Pulse had a history to work with, I added three short bursts in the shallow USDC/WETH pool. All **24** high-tip swaps paid an extra fee. Pulse skipped all 24 tips when it worked out its typical tip, and ordinary swaps stayed at **0.1%**.
 
+**Takeaway.** The warmed-up hook charged the test bursts, but the cold start exposed ordinary traders to high fees. These results describe the swaps I sent, not a measured reduction in real-world attacks.
+
 ## 2. What if high-tip swaps are about a quarter of the traffic?
 
 [Explore the interactive chart](./#timeline-mass_fixed)
 
-Three short bursts were a start. I also wanted to see what happened when high-tip swaps made up a sizeable share of the traffic. At the top of this chart, yellow and red sit along the same line. The yellow group tipped less, and both groups still paid the maximum pool fee.
+**Question and setup.** What happens when high-tip swaps make up a sizeable share of the traffic? This burst uses two high-tip groups, with the yellow group tipping less than the red group. At the top of this chart, yellow and red sit along the same line. The yellow group tipped less, and both groups still paid the maximum pool fee.
 
-High-tip swaps made up **27.3%** of the trades during the burst. All **576** paid **10.1%**. The **1,536** ordinary trades all went through at **0.1%**. Once the pool fee hits its limit, a bigger tip only adds to your gas bill.
+**Result.** High-tip swaps made up **27.3%** of the trades during the burst. All **576** paid **10.1%**. The **1,536** ordinary trades all went through at **0.1%**. Once the pool fee hits its limit, a bigger tip only adds to your gas bill.
+
+**Takeaway.** In this run, both high-tip groups reached the fee cap while ordinary swaps kept the usual fee. That does not establish how the same traffic would affect traders in other market conditions.
 
 ## 3. What if they just keep coming?
 
 [Explore the interactive chart](./#timeline-mass)
 
-In the heavier run, high-tip swaps made up **75%** of trades during the burst. Now look at the red dots down near the blue line. Pulse’s typical tip rose, so some big tips started to look ordinary. **101 out of 4,608** high-tip swaps paid the usual **0.1%**. Ordinary trades kept going through at that fee.
+**Question and setup.** What if high-tip swaps keep coming? In this heavier run, they made up **75%** of trades during the burst. **Result.** Look at the red dots down near the blue line. Pulse’s typical tip rose, so some big tips started to look ordinary. **101 out of 4,608** high-tip swaps paid the usual **0.1%**. Ordinary trades kept going through at that fee.
 
-Those two runs started at different blocks and used different tips, so there’s only so much I can put down to the share of high-tip trades. I set up the next comparison to change just one thing.
+**Takeaway.** The reference rose enough for some high-tip test swaps to avoid the extra fee. The two runs started at different blocks and used different tips, so I can’t attribute the difference to the share of high-tip trades alone. I set up the next comparison to change just one thing.
 
 ## 4. What if the swaps are dust?
 
 [Explore the interactive chart](./#timeline-mass_dust)
 
-This time the question was whether the size of a trade mattered. A tiny swap can come with a huge tip. I wanted Pulse to leave that tip out when it learns what’s normal. The hard part was telling how much a trade mattered using the price the pool already had. This was where my on-chain rule made the design interesting.
+**Question and setup.** Can tiny, high-tip swaps change the reference? I compared them with regular-sized swaps, keeping the starting block, tips and order the same. A tiny swap can come with a huge tip. I wanted Pulse to leave that tip out when it learns what’s normal. The hard part was telling how much a trade mattered using the price the pool already had. This was where my on-chain rule made the design interesting.
 
 So Pulse looks at where the price is now and where it was the last time a tip counted. The number of ticks between them tells it how far the price moved.
 
-Small price changes can add up over several trades. How far the price needs to move depends on how much is available to trade at the current price. Once the price has moved far enough, the tip counts once, however big the trade was.
+Small price changes can add up over several trades. For example, if the price stays on the same tick after a tiny swap, that swap alone has not added a tick of movement. If later swaps move the price far enough from the last accepted reading, a tip can count then. The required movement depends on how much liquidity is available at the current price; once the threshold is reached, the tip counts once, however big that trade was.
 
-High-tip test swaps made up **75%** of the burst again. **4,607** were tiny. The price stayed on the same tick through each of those swaps, and Pulse skipped all their tips. The diamond marks the one large swap. It moved the price far enough for its tip to count once. All **1,536** ordinary swaps went through at **0.1%**.
+**Result.** High-tip test swaps made up **75%** of the burst again. **4,607** were tiny. The price stayed on the same tick through each of those swaps, and Pulse skipped all their tips. The diamond marks the one large swap. It moved the price far enough for its tip to count once. All **1,536** ordinary swaps went through at **0.1%**.
 
-I ran it again with regular-sized test swaps. I kept the starting block, tips, and order the same, and all four pools could feed tips into Pulse in both runs. At the end, Pulse’s typical tip was **21.37 gwei** with regular-sized swaps and **1.01 gwei** with tiny ones. The price check decides which tips Pulse learns from. The tiny trades still paid a pool fee.
+I ran it again with regular-sized test swaps. I kept the starting block, tips, and order the same, and all four pools could feed tips into Pulse in both runs. At the end, Pulse’s typical tip was **21.37 gwei** with regular-sized swaps and **1.01 gwei** with tiny ones. **Takeaway.** In this comparison, the price check made a large difference to which tips Pulse learned from. The tiny trades still paid a pool fee. This does not mean every small trade will always be excluded: accumulated price movement matters too.
 
 ## 5. Keep the pressure on while base fee jumps
 
 [Explore the interactive chart](./#timeline-congestion)
 
-So far I’d changed the trades. This time I kept the high-tip swaps coming and changed the base fee directly in the test to see what a busier network would do to the pool fee. The top chart still shows the pool fee. Below it, the purple line is the base fee. It rises quickly, stays high for a while, then comes back down. The blue line shows the median tip on ordinary swaps. At each of the three changes, the moving line pauses for 1.5 seconds and a label points to the base fee for that block.
+**Question and setup.** What happens to the pool fee when the network’s base fee rises? I kept the high-tip swaps coming and changed the base fee directly, then ran the same swaps again with a fixed base fee. The top chart still shows the pool fee. Below it, the purple line is the base fee. It rises quickly, stays high for a while, then comes back down. The blue line shows the median tip on ordinary swaps. At each of the three changes, the moving line pauses for 1.5 seconds and a label points to the base fee for that block.
 
-If you were one of the blue dots, your gas bill went up even though you were still tipping about the same. All **5,376** ordinary swaps shown on the chart went through at **0.1%**, and the high-tip swaps shown still paid an extra pool fee.
+**Result.** If you were one of the blue dots, your gas bill went up even though you were still tipping about the same. All **5,376** ordinary swaps shown on the chart went through at **0.1%**, and the high-tip swaps shown still paid an extra pool fee.
 
-I ran the same swaps again with a fixed base fee. I matched each of the **10,752 swaps** with its counterpart in the other run, including the blocks before the chart starts. Every pool fee matched, the same trades went through, and Pulse’s typical tip followed the same path. Pulse uses the tips to set the pool fee, and those stayed the same in both runs. A network-wide rise in tips is still an open test.
+I matched each of the **10,752 swaps** with its counterpart in the other run, including the blocks before the chart starts. Every pool fee matched, the same trades went through, and Pulse’s typical tip followed the same path. Pulse uses the tips to set the pool fee, and those stayed the same in both runs. **Takeaway.** Changing the base fee alone did not change the pool fees in these matched runs. A network-wide rise in tips is still an open test.
 
 ## How much does a sandwich usually make?
 
