@@ -2,6 +2,8 @@
 
 *I came to Web3 looking for work I could enjoy. I found something I wanted to build even if it never made me money.*
 
+> **Editorial note: Consider reframing this essay around where on-chain coordination is headed and why it matters to people, using my personal journey and the decision to build a nonprofit protocol as the lens.**
+
 ## I came here looking for work I could enjoy
 
 Work used to be how I paid for the life I wanted outside it. I never expected the two to have much in common.
