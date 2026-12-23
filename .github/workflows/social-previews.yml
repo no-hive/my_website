@@ -1,7 +1,7 @@
 name: Social previews
 on:
   push:
-    branches: [feature/interactive-blog, main]
+    branches: [feature/interactive-blog]
     paths: ['**/*.html', 'images/**', 'seo/generate-previews.py', 'blog/scripts/sync-related.py', '.github/workflows/social-previews.yml']
   workflow_dispatch:
 permissions:
