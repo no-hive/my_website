@@ -22,6 +22,16 @@ I spent months thinking about new ideas: donations, private identity, crowdfundi
 
 I had come here hoping to make money doing something I enjoyed. But I enjoyed it so much that making money from my own project had moved surprisingly far down the list.
 
+> **Draft note — idea to weave into the essay:**
+>
+> I've always cared about politics, philosophy and where humanity is going. Those questions motivated me long before I found Web3. Over time, I began to see on-chain coordination and ideas like d/acc as a promising path for people to organize and solve shared problems — a direction I feel is still underexplored.
+>
+> The rise of AI makes that direction feel even more important to me. As more people and agents need to coordinate around increasingly complex decisions, I see potential in shared on-chain systems. This is a belief and an idea to explore, not a claim that every problem should be solved on-chain.
+>
+> That is another reason for the 200% happiness. I didn't just find a technology I enjoy working with every day. I found a way to work on questions that resonate with my broader values and my hopes for humanity.
+>
+> I genuinely enjoy using DeFi, learning how it works and building it. But as a direction for my own long-term work, it doesn't connect to my values in quite the same way. That doesn't make DeFi less valuable; it helps explain why coordination and public goods feel more personal to me.
+
 ## The project I wanted to build anyway
 
 That search led me to a nonprofit scientific protocol. It's still early. I believe the problem matters and that making the tools freely available could help people use them. I still have to build it and find out whether I'm right.
