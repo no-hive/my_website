@@ -139,6 +139,16 @@ That’s what a higher pool fee could cost someone doing a sandwich. I also want
 
 With the optimizer off, Pulse used **84% more gas**. Turning it on saved about **22,600 gas** on the Pulse swap. The trace showed where some of the gas went. With the optimizer off, just reading the 15 saved tips used **29,500 gas**. One option is to keep a running total and update it when a new reading comes in, so Pulse can work out the average in one go. I’d measure what it costs to save that total before calling it a win.
 
+## Draft work plan before publication
+
+**Working notes:** The following checks and improvements are planned; they have not all been completed.
+
+- **Verify the results against the original runs.** Find and link the test scripts, the exact Pulse contract revision, fork block numbers, pool settings and recorded outputs. Reproduce the five scenarios and check every chart and counter against the source data, including 49,240 swaps, 436 ordinary swaps charged during the cold start, 101 of 4,608 high-tip swaps paying the ordinary fee, and the 21.37 versus 1.01 gwei comparison. Confirm the gas measurements, optimizer settings, trace and how the median of 24 swaps was calculated.
+- **Check sources and terminology.** Verify the approximately $10 median sandwich profit directly against Heimbach et al. and preserve the study’s scope. Keep the $16.35 figure tied to the private-path sample and period in Mancino and Rezzoli. Confirm the correct name of the Uniswap program and check the external links.
+- **Make the setup easier to follow.** Add a short step-by-step sandwich example before the charts. Explain that a high tip is an imperfect signal, not proof of an attack, and that an attack need not use a high tip. Give readers a concrete example of ticks, liquidity and why tiny swaps may not contribute tips. Make clear that the charts replay recorded runs rather than let readers change the experiment.
+- **Test every interactive on desktop and mobile.** Open the full draft with all frame assets on desktop and narrow mobile screens. Test Play/Pause, scrubbing, event markers, replay from the end, loading errors and slow connections. Check chart labels at phone size and enlarge marker touch targets if needed. Decide whether replay should stop at the last frame rather than loop, and provide a concise text summary of each result for screen-reader users.
+- **Tighten the conclusion.** Separate what these scenarios show about pool fees and the reference tip from what they do not establish about real-world attack prevention. Plan a matched comparison with and without Pulse that measures execution price, pool fees and gas, so the result answers whether an ordinary trader actually gets a better deal. Review the final on-chain statement as a personal design principle and complete a final editorial pass before publication.
+
 ## The question I still have
 
 The cold start and the gas bill give me two things to work on. I’d give Pulse more time to learn before it raises fees, and make it cheaper to keep track of the typical tip. I’d keep both changes on-chain. Then I’d like to answer the question I’d ask as a trader. After gas and pool fees, did I get a better deal?
