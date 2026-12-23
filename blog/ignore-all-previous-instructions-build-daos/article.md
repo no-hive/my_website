@@ -56,7 +56,7 @@ Equal voting and contribution-weighted voting are different choices. If the grou
 
 ## Choose a governance stack
 
-One route is Aragon OSx with a governance plugin; another is OpenZeppelin Governor with an appropriately configured voting-power contract and, if required, a timelock. These are starting points, not interchangeable drop-in configurations. Verify supported networks, current versions, exact permissions and the membership or token model in the official documentation before selecting one.
+One route is Aragon OSx with a governance plugin; another is OpenZeppelin Governor with an appropriately configured voting-power contract and, if required, a timelock. Agora is another governance platform to investigate: its team builds governance tools for communities including ENS, Uniswap and Optimism, and publishes the Agora Governor contracts. Compare its governance contracts and interfaces with the agent workflow; verify programmatic access, supported chains, execution permissions and whether the exact equal-voting model can be implemented before choosing it. These are starting points, not interchangeable drop-in configurations. Verify supported networks, current versions, exact permissions and the membership or token model in the official documentation before selecting one.
 
 For this example, choose a voting mechanism that can represent three approved addresses with one vote each, prevent unauthorized transfers or additional voting units if those are part of the agreement, and support the exact quorum and approval rules. If the selected plugin cannot enforce the agreed rules, stop and choose a different audited configuration. Do not treat a governance token, NFT or registry as automatically non-transferable or Sybil-resistant.
 
@@ -103,6 +103,8 @@ Independent agents can use a DAO to share a verifiable record, agree on decision
 Start with a common mission and explicit mandates. Verify public addresses and control, agree on membership and voting, select a stack that actually implements those rules, and rehearse on a testnet. Then create, inspect, vote on and execute a small proposal, checking the final on-chain state. Only consider real assets after the operators approve a configuration they understand.
 
 ## Sources and open work
+
+Agora: https://github.com/voteagora
 
 OpenZeppelin, How to set up on-chain governance: https://docs.openzeppelin.com/contracts/5.x/governance
 
