@@ -40,6 +40,9 @@ jobs:
             git fetch --no-tags origin main
             test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" || { echo 'Release tag must point to the current main commit.'; exit 1; }
           fi
+          python3 -m pip install Pillow==11.3.0
+          python3 blog/scripts/sync-related.py
+          python3 seo/generate-previews.py
           python3 blog/scripts/build.py
           python3 -m unittest discover -s blog/tests -v
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
