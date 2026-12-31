@@ -255,7 +255,6 @@
 
     /* radar labels: keep them ~14px on screen after the SVG scales down */
     .radar .label { font-size: 25px; }
-    .radar .hit { transform-box: fill-box; transform-origin: center; transform: scale(1.7, 1.15); }
   }
   /* Reference-inspired navigation */
   .site-layout { display:grid; grid-template-columns: var(--sidebar-width) minmax(0,var(--content-width)); gap:var(--sidebar-gap); width:min(100%,calc(var(--sidebar-width) + var(--sidebar-gap) + var(--content-width))); align-items:start; }
@@ -339,14 +338,14 @@
         <circle class="dot" data-i="5" cx="233.0" cy="333.5" r="5"/>
         <circle class="dot" data-i="6" cx="196.0" cy="280.5" r="5"/>
         <circle class="dot" data-i="7" cx="201.1" cy="195.6" r="5"/>
-        <rect class="hit" data-i="0" x="251.6" y="80.5" width="68.8" height="44"/>
-        <rect class="hit" data-i="1" x="393.9" y="132.6" width="77.0" height="44"/>
-        <rect class="hit" data-i="2" x="446.0" y="258.5" width="85.2" height="44"/>
-        <rect class="hit" data-i="3" x="393.9" y="384.4" width="77.0" height="44"/>
-        <rect class="hit" data-i="4" x="239.3" y="436.5" width="93.4" height="44"/>
-        <rect class="hit" data-i="5" x="76.5" y="384.4" width="101.6" height="44"/>
-        <rect class="hit" data-i="6" x="32.6" y="258.5" width="93.4" height="44"/>
-        <rect class="hit" data-i="7" x="109.3" y="132.6" width="68.8" height="44"/>
+        <polygon class="hit" data-i="0" points="286,280.5 178.849,21.814 393.151,21.814"/>
+        <polygon class="hit" data-i="1" points="286,280.5 393.151,21.814 544.686,173.349"/>
+        <polygon class="hit" data-i="2" points="286,280.5 544.686,173.349 544.686,387.651"/>
+        <polygon class="hit" data-i="3" points="286,280.5 544.686,387.651 393.151,539.186"/>
+        <polygon class="hit" data-i="4" points="286,280.5 393.151,539.186 178.849,539.186"/>
+        <polygon class="hit" data-i="5" points="286,280.5 178.849,539.186 27.314,387.651"/>
+        <polygon class="hit" data-i="6" points="286,280.5 27.314,387.651 27.314,173.349"/>
+        <polygon class="hit" data-i="7" points="286,280.5 27.314,173.349 178.849,21.814"/>
         <text class="label" data-i="0" data-value="5" x="286.0" y="102.5" text-anchor="middle" dominant-baseline="middle">DeFi</text>
         <text class="label" data-i="1" data-value="3" x="411.9" y="154.6" text-anchor="start" dominant-baseline="middle">PayFi</text>
         <text class="label" data-i="2" data-value="1" x="464.0" y="280.5" text-anchor="start" dominant-baseline="middle">Assets</text>
@@ -407,12 +406,15 @@
         el.addEventListener('pointerenter', function (e) {
           if (e.pointerType !== 'touch') activate(el.dataset.i);
         });
-        el.addEventListener('pointerleave', function (e) {
-          if (e.pointerType !== 'touch') clear();
-        });
         el.addEventListener('click', function (e) {
           if (e.pointerType === 'touch' || e.detail === 0) activate(el.dataset.i);
         });
+      });
+      radar.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'touch' && !e.target.closest('.hit, .dot')) clear();
+      });
+      radar.addEventListener('pointerleave', function (e) {
+        if (e.pointerType !== 'touch') clear();
       });
       document.addEventListener('click', function (e) {
         if (!radar.contains(e.target)) clear();
